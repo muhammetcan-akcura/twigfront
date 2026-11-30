@@ -809,6 +809,14 @@
                     <button id="sidebar-toggle" class="lg:hidden text-gray-600 hover:text-gray-900 w-8 h-8 flex items-center justify-center rounded-full border border-gray-200/80 hover:bg-gray-100 transition-colors">
                         <i class="ri-menu-line text-lg"></i>
                     </button>
+                    <!-- Mobile logo (sidebar is replaced by bottom nav on mobile) -->
+                    <a href="{{ page_url('index') }}" class="lg:hidden flex items-center shrink-0" aria-label="{{ site['name'] }}">
+                        {% if site['logo'] %}
+                            <img src="{{ site['logo'] }}" alt="{{ site['name'] }}" class="mobile-header-logo h-7 w-auto max-w-[110px] object-contain">
+                        {% else %}
+                            <span class="text-sm font-bold text-gray-800">{{ site['name'] }}</span>
+                        {% endif %}
+                    </a>
                     <!-- Breadcrumb -->
                     <div class="text-xs hidden lg:block">
                         <nav class="flex items-center font-medium text-gray-500">
@@ -890,7 +898,7 @@
 
 
                     <!-- Separator -->
-                    <div class="h-6 w-px bg-gray-200/80"></div>
+                    <div class="h-6 w-px bg-gray-200/80 hidden sm:block"></div>
 
                     <!-- Action Buttons -->
                     <div class="flex items-center gap-x-2.5">
@@ -2052,6 +2060,172 @@ $(document).ready(function() {
     });
     </script>
     {% endif %}
+
+    {# ===== Mobile Bottom Navigation (replaces sidebar on < lg) ===== #}
+    {% set mbActive = '' %}
+    {% for menu in site['menu'] %}{% if menu['active'] %}{% set mbActive = menu['link'] %}{% endif %}{% endfor %}
+
+    <style>
+        @media (max-width: 1023px) {
+            #sidebar-toggle, #sidebar, #sidebar-overlay { display: none !important; }
+            #main-content { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+        }
+        #mobile-bottom-nav {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid #e5e7eb;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        #mobile-bottom-nav .mb-item { color: #6b7280; }
+        #mobile-bottom-nav .mb-item.mb-active { color: #134de2; }
+        #mobile-bottom-nav .mb-item.mb-active .mb-dot { opacity: 1; }
+        #mobile-bottom-nav .mb-center {
+            background: linear-gradient(0deg, rgba(255,255,255,0.16) 6.48%, rgba(255,255,255,0) 100%), #134de2;
+            border: 1px solid #4580f7;
+            box-shadow: 0 6px 16px rgba(19,77,226,0.35);
+            color: #fff;
+        }
+        #mb-sheet-backdrop { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+        #mb-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+        #mb-sheet { transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom); }
+        #mb-sheet.open { transform: translateY(0); }
+        #mb-sheet .mb-sheet-item { color: #374151; border: 1px solid #f1f5f9; background: #f8fafc; }
+        #mb-sheet .mb-sheet-item i { color: #4b5563; }
+        #mb-sheet .mb-sheet-item.mb-active { border-color: #c7d7fe; background: #eef3ff; color: #134de2; }
+        #mb-sheet .mb-sheet-item.mb-active i { color: #134de2; }
+
+        /* Desktop: sidebar 10% bigger (216px -> ~238px), content shifted to match */
+        @media (min-width: 1024px) {
+            #sidebar { zoom: 1.1; height: calc(100vh / 1.1) !important; }
+            #main-content { margin-left: 238px !important; }
+        }
+        @media (max-width: 1023px) {
+            /* Keep the mobile header tidy: logo left, actions right */
+            #top-bar header { gap: 8px; }
+            #top-bar header > div:last-child { gap: 8px; min-width: 0; }
+        }
+        html.dark-mode .mobile-header-logo { filter: brightness(1.2) contrast(1.1); }
+        html.dark-mode #mobile-bottom-nav { background: rgba(15,23,42,0.96); border-top-color: #1f2a3c; }
+        html.dark-mode #mobile-bottom-nav .mb-item { color: #94a3b8; }
+        html.dark-mode #mobile-bottom-nav .mb-item.mb-active { color: #7aa2fa; }
+        html.dark-mode #mb-sheet { background: #0f172a; border-color: #1f2a3c; }
+        html.dark-mode #mb-sheet .mb-sheet-title { color: #e2e8f0; }
+        html.dark-mode #mb-sheet .mb-sheet-item { background: #111827; border-color: #1f2a3c; color: #cbd5e1; }
+        html.dark-mode #mb-sheet .mb-sheet-item i { color: #94a3b8; }
+        html.dark-mode #mb-sheet .mb-sheet-item.mb-active { background: rgba(69,128,247,0.15); border-color: rgba(69,128,247,0.4); color: #9db8fb; }
+        html.dark-mode #mb-sheet .mb-sheet-item.mb-active i { color: #9db8fb; }
+    </style>
+
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-[70]" aria-label="Mobile navigation" data-active="{{ mbActive }}">
+        <div class="grid grid-cols-5 items-end h-[64px] px-1">
+            <a href="/" class="mb-item {% if mbActive == '/' %}mb-active{% endif %} flex flex-col items-center justify-center gap-0.5 h-full">
+                <i class="ri-shopping-cart-line text-[20px] leading-none"></i>
+                <span class="text-[10px] font-medium">New Order</span>
+                <span class="mb-dot w-1 h-1 rounded-full bg-current opacity-0"></span>
+            </a>
+            <a href="/orders" class="mb-item {% if mbActive == '/orders' %}mb-active{% endif %} flex flex-col items-center justify-center gap-0.5 h-full">
+                <i class="ri-file-list-3-line text-[20px] leading-none"></i>
+                <span class="text-[10px] font-medium">Orders</span>
+                <span class="mb-dot w-1 h-1 rounded-full bg-current opacity-0"></span>
+            </a>
+            <a href="/addfunds" class="mb-item {% if mbActive == '/addfunds' %}mb-active{% endif %} flex flex-col items-center justify-end gap-0.5 h-full pb-1.5">
+                <span class="mb-center w-12 h-12 -mt-5 rounded-full flex items-center justify-center">
+                    <i class="ri-add-line text-[24px] leading-none"></i>
+                </span>
+                <span class="text-[10px] font-medium">Add Funds</span>
+            </a>
+            <a href="/services" class="mb-item {% if mbActive == '/services' %}mb-active{% endif %} flex flex-col items-center justify-center gap-0.5 h-full">
+                <i class="ri-list-check-2 text-[20px] leading-none"></i>
+                <span class="text-[10px] font-medium">Services</span>
+                <span class="mb-dot w-1 h-1 rounded-full bg-current opacity-0"></span>
+            </a>
+            <button type="button" id="mb-more-btn" class="mb-item flex flex-col items-center justify-center gap-0.5 h-full" aria-haspopup="dialog" aria-controls="mb-sheet" aria-expanded="false">
+                <i class="ri-apps-2-line text-[20px] leading-none"></i>
+                <span class="text-[10px] font-medium">More</span>
+                <span class="mb-dot w-1 h-1 rounded-full bg-current opacity-0"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- "More" bottom sheet (filled from the sidebar menu so every page stays reachable) -->
+    <div id="mb-sheet-backdrop" class="lg:hidden fixed inset-0 bg-black/40 z-[80]"></div>
+    <div id="mb-sheet" class="lg:hidden fixed bottom-0 inset-x-0 z-[90] bg-white rounded-t-2xl border-t border-gray-200 max-h-[75vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="sticky top-0 bg-inherit pt-2 pb-3 px-4">
+            <div class="w-10 h-1 rounded-full bg-gray-300 mx-auto mb-3"></div>
+            <div class="flex items-center justify-between">
+                <span class="mb-sheet-title text-sm font-semibold text-gray-800">Menu</span>
+                <button type="button" id="mb-sheet-close" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100" aria-label="Close">
+                    <i class="ri-close-line text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mb-sheet-grid" class="grid grid-cols-3 gap-2 px-4"></div>
+        <div class="px-4 pt-3 pb-4">
+            <a href="/logout" class="flex items-center justify-center gap-2 h-10 rounded-xl text-sm font-medium text-red-600 bg-red-50 border border-red-100">
+                <i class="ri-logout-box-r-line"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var grid = document.getElementById('mb-sheet-grid');
+        var sheet = document.getElementById('mb-sheet');
+        var backdrop = document.getElementById('mb-sheet-backdrop');
+        var moreBtn = document.getElementById('mb-more-btn');
+        var closeBtn = document.getElementById('mb-sheet-close');
+        if (!grid || !sheet || !moreBtn) return;
+
+        // Build sheet items from the sidebar menu links (keeps menu in one place)
+        var links = document.querySelectorAll('#sidebar nav a[href]');
+        var anyActiveInSheet = false;
+        links.forEach(function(a) {
+            var icon = a.querySelector('i');
+            var label = a.querySelector('span');
+            var item = document.createElement('a');
+            item.href = a.getAttribute('href');
+            if (a.getAttribute('target')) { item.target = a.getAttribute('target'); item.rel = 'noopener'; }
+            var isActive = a.classList.contains('btn-custom-active');
+            if (isActive) anyActiveInSheet = true;
+            item.className = 'mb-sheet-item flex flex-col items-center justify-center gap-1.5 h-[76px] rounded-xl text-center px-1' + (isActive ? ' mb-active' : '');
+            var iconCls = icon ? icon.className.replace(/text-\[\d+px\]/g, '').replace(/shrink-0/g, '') : 'ri-menu-line';
+            item.innerHTML = '<i class="' + iconCls + ' text-[20px] leading-none"></i>' +
+                             '<span class="text-[11px] font-medium leading-tight line-clamp-2"></span>';
+            item.querySelector('span').textContent = label ? label.textContent.trim() : a.textContent.trim();
+            grid.appendChild(item);
+        });
+
+        // Highlight "More" when the current page is only reachable from the sheet
+        var mainLinks = ['/', '/orders', '/addfunds', '/services'];
+        var bottomNav = document.getElementById('mobile-bottom-nav');
+        var current = bottomNav ? (bottomNav.getAttribute('data-active') || '') : '';
+        if (anyActiveInSheet && mainLinks.indexOf(current) === -1) {
+            moreBtn.classList.add('mb-active');
+        }
+
+        function openSheet() {
+            sheet.classList.add('open');
+            backdrop.classList.add('open');
+            moreBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSheet() {
+            sheet.classList.remove('open');
+            backdrop.classList.remove('open');
+            moreBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+        moreBtn.addEventListener('click', function() {
+            sheet.classList.contains('open') ? closeSheet() : openSheet();
+        });
+        backdrop.addEventListener('click', closeSheet);
+        if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSheet(); });
+        window.addEventListener('resize', function() { if (window.innerWidth >= 1024) closeSheet(); });
+    })();
+    </script>
 </body>
 {% else %}
 
@@ -2369,6 +2543,7 @@ $(document).ready(function() {
                             <li><a href="{{ page_url('terms') }}">Terms</a></li>
                             <li><a href="{{ page_url('howitworks') }}">How it Works</a></li>
                             <li><a href="{{ page_url('blog') }}">Blogs</a></li>
+                            <li><a href="https://smmexclusive.net" target="_blank" rel="noopener">SMMExclusive.net</a></li>
                         </ul>
                         <div class="footer-payment-logos" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
                             <div class="payment-logo-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; justify-content: center; height: 38px;">

@@ -1,4 +1,13 @@
-<div class="relative z-10 pb-16 md:pb-15 bg-white pt-6">
+{# Status labels in the active language (same texts as the status tabs) - used to color badges in any language #}
+{% set stL = {
+    'pending':    lang('orders.status.pending')|lower|trim,
+    'inprogress': lang('orders.status.inprogress')|lower|trim,
+    'processing': lang('orders.status.processing')|lower|trim,
+    'completed':  lang('orders.status.completed')|lower|trim,
+    'partial':    lang('orders.status.partial')|lower|trim,
+    'canceled':   lang('orders.status.canceled')|lower|trim
+} %}
+<div class="orders-page relative z-10 pb-16 md:pb-15 bg-white pt-6">
     <div class="mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Top Status Tabs & Full-Width Search Card -->
         <div class="mb-6">
@@ -167,44 +176,20 @@
                                 </div>
                             </td>
                             <td class="px-1.5 xl:px-2.5 py-2.5 text-center">
-                                {% if order['status'] == 'Pending' %}
-                                <div class="inline-flex items-center max-w-full px-2 py-0.5 bg-yellow-100 border border-yellow-400 rounded-full">
-                                    <i class="ri-time-line text-yellow-700 mr-1 text-[10px] xl:text-[11px] shrink-0"></i>
-                                    <span class="text-yellow-800 text-[9.5px] xl:text-[10.5px] font-semibold truncate">{{ order['status'] }}</span>
-                                </div>
-                                {% elseif order['status'] == 'Completed' %}
-                                <div class="inline-flex items-center max-w-full px-2 py-0.5 bg-green-100 border border-green-500 rounded-full">
-                                    <i class="ri-check-line text-green-700 mr-1 text-[10px] xl:text-[11px] shrink-0"></i>
-                                    <span class="text-green-800 text-[9.5px] xl:text-[10.5px] font-semibold truncate">{{ order['status'] }}</span>
-                                </div>
-                                {% elseif order['status'] == 'In Progress' %}
-                                <div class="flex flex-col items-center">
-                                    <span class="text-blue-700 text-[9.5px] xl:text-[10.5px] font-semibold mb-0.5 truncate max-w-full">{{ order['status'] }}</span>
-                                    <div class="w-12 xl:w-16 bg-gray-200 rounded-full h-1">
-                                        <div class="bg-blue-600 h-1 rounded-full" style="width: 60%"></div>
-                                    </div>
-                                </div>
-                                {% elseif order['status'] == 'Processing' %}
-                                <div class="inline-flex items-center max-w-full px-2 py-0.5 bg-blue-100 border border-blue-500 rounded-full">
-                                    <i class="ri-loader-4-line text-blue-700 mr-1 text-[10px] xl:text-[11px] shrink-0"></i>
-                                    <span class="text-blue-800 text-[9.5px] xl:text-[10.5px] font-semibold truncate">{{ order['status'] }}</span>
-                                </div>
-                                {% elseif order['status'] == 'Partial' %}
-                                <div class="inline-flex items-center max-w-full px-2 py-0.5 bg-orange-100 border border-orange-500 rounded-full">
-                                    <i class="ri-pie-chart-line text-orange-700 mr-1 text-[10px] xl:text-[11px] shrink-0"></i>
-                                    <div class="flex flex-col items-center leading-tight min-w-0">
-                                        <span class="text-orange-800 text-[9.5px] xl:text-[10.5px] font-semibold truncate">{{ order['status'] }}</span>
-                                        <span class="text-orange-800 text-[9px] xl:text-[10px] font-bold">{{ order['remains'] }}</span>
-                                    </div>
-                                </div>
-                                {% elseif order['status'] == 'Canceled' %}
-                                <div class="inline-flex items-center max-w-full px-2 py-0.5 bg-red-100 border border-red-500 rounded-full">
-                                    <i class="ri-close-circle-line text-red-700 mr-1 text-[10px] xl:text-[11px] shrink-0"></i>
-                                    <span class="text-red-800 text-[9.5px] xl:text-[10.5px] font-semibold truncate">{{ order['status'] }}</span>
-                                </div>
-                                {% else %}
-                                <span class="text-gray-900 text-[9.5px] xl:text-[10.5px] font-semibold break-words">{{ order['status'] }}</span>
+                                {% set stTxt = order['status']|lower|trim %}
+                                {% set st = 'default' %}
+                                {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt %}{% set st = 'pending' %}
+                                {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt %}{% set st = 'inprogress' %}
+                                {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt %}{% set st = 'processing' %}
+                                {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt %}{% set st = 'completed' %}
+                                {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt %}{% set st = 'partial' %}
+                                {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt %}{% set st = 'canceled' %}
                                 {% endif %}
+                                <span class="st-badge st-{{ st }}" title="{{ order['status'] }}">
+                                    <span class="st-dot"></span>
+                                    <span class="st-text">{{ order['status'] }}</span>
+                                </span>
+                                {% if st == 'partial' and order['remains'] != '' %}<div class="st-remains">{{ order['remains'] }} left</div>{% endif %}
                                 {% if order['cancelReason'] %}<i class="fas fa-comment-alt-lines ml-1 text-[10px]" data-toggle="tooltip" data-placement="top" title="{{ order['cancelReason'] }}"></i>{% endif %}
                             </td>
                             {% if task == 1 %}
@@ -328,43 +313,25 @@
                     </div>
 
                     <!-- Charge and Status -->
-                    <div class="flex justify-center mb-2.5">
-                        <div class="flex items-center border border-gray-300 px-3 py-1.5 text-xs rounded-l-[25px]">
+                    <div class="flex justify-center items-center flex-wrap gap-y-2 mb-2.5">
+                        <div class="flex items-center border border-gray-300 px-3 py-1.5 text-xs rounded-full">
                             <i class="ri-money-dollar-circle-line text-green-600 mr-1.5 text-sm"></i>
                             <span class="text-gray-600 font-medium">Charge:</span>
                             <span class="text-gray-900 font-bold ml-1">{{ order['charge'] }}</span>
                         </div>
-                        {% if order['status'] == 'Pending' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-yellow-100 border border-yellow-400 text-yellow-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-time-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
-                        {% elseif order['status'] == 'Completed' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-green-100 border border-green-500 text-green-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-check-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
-                        {% elseif order['status'] == 'In Progress' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-blue-100 border border-blue-500 text-blue-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-loader-4-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
-                        {% elseif order['status'] == 'Processing' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-indigo-100 border border-indigo-500 text-indigo-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-settings-3-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
-                        {% elseif order['status'] == 'Partial' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-orange-100 border border-orange-500 text-orange-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-pie-chart-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
-                        {% elseif order['status'] == 'Canceled' %}
-                        <div class="inline-flex items-center px-2.5 py-1.5 bg-red-100 border border-red-500 text-red-800 rounded-r-[25px] text-xs font-semibold">
-                            <i class="ri-close-circle-line mr-1.5"></i>
-                            <span>{{ order['status'] }}</span>
-                        </div>
+                        {% set stTxt = order['status']|lower|trim %}
+                        {% set st = 'default' %}
+                        {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt %}{% set st = 'pending' %}
+                        {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt %}{% set st = 'inprogress' %}
+                        {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt %}{% set st = 'processing' %}
+                        {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt %}{% set st = 'completed' %}
+                        {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt %}{% set st = 'partial' %}
+                        {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt %}{% set st = 'canceled' %}
                         {% endif %}
+                        <span class="st-badge st-badge-lg st-{{ st }} ml-2">
+                            <span class="st-dot"></span>
+                            <span class="st-text">{{ order['status'] }}</span>
+                        </span>
                     </div>
 
                     <!-- Details Grid: Start, Remains, Date, Quantity -->
@@ -799,6 +766,47 @@
 </script>
 
 <style>
+/* Orders page: 10% bigger on desktop, layout unchanged */
+@media (min-width: 1024px) {
+    .orders-page { zoom: 1.1; }
+    /* Sticky table header: keep it right under the 72px top bar despite the zoom */
+    .orders-page .orders-desktop-table thead { top: calc(72px / 1.1) !important; }
+}
+
+/* ===== Order status badges: soft tint + colored dot, one color per status ===== */
+.st-badge {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    padding: 3px 9px 3px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+    border: 1px solid transparent;
+}
+.st-badge .st-text { overflow: hidden; text-overflow: ellipsis; }
+.st-badge .st-dot { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; background: currentColor; }
+.st-badge-lg { font-size: 12px; padding: 5px 11px 5px 10px; }
+.st-remains { margin-top: 3px; font-size: 10px; font-weight: 500; color: #9a3412; }
+
+.st-pending    { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.st-inprogress { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.st-processing { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
+.st-completed  { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.st-partial    { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+.st-canceled   { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.st-default    { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
+
+/* Live statuses get a soft pulsing dot */
+.st-inprogress .st-dot, .st-processing .st-dot, .st-pending .st-dot { animation: st-pulse 1.8s ease-in-out infinite; }
+@keyframes st-pulse { 0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 0 3px transparent; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .st-badge .st-dot { animation: none !important; } }
+
+html.dark-mode .st-pending    { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.30); color: #fbbf24; }
+html.dark-mode .st-inprogress { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.30); color: #93c5fd; }
+html.dark-mode .st-processing { background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.32); color: #c4b5fd; }
+html.dark-mode .st-completed  { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.30); color: #6ee7b7; }
+html.dark-mode .st-partial    { background: rgba(249,115,22,.12); border-color: rgba(249,115,22,.30); color: #fdba74; }
+html.dark-mode .st-canceled   { background: rgba(239,68,68,.12);  border-color: rgba(239,68,68,.30);  color: #fca5a5; }
+html.dark-mode .st-default    { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+html.dark-mode .st-remains    { color: #fdba74; }
+
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
