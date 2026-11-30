@@ -1,7 +1,7 @@
         <section class="page-header-ui">
             <div class="container mx-auto px-4 text-center pb-8">
-                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">Our Blog</h1>
-                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Latest news, updates, and articles from our team.</p>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight" data-t>Our Blog</h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto" data-t>Latest news, updates, and articles from our team.</p>
             </div>
         </section>
 
@@ -42,7 +42,7 @@
                                         <a href="{{ page['url'] }}{% if pagination['last'] %}?page={{ pagination['last'] }}{% endif %}" 
                                            class="flex items-center justify-center w-8 h-8 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700"
                                            aria-label="Previous">
-                                            <span aria-hidden="true">&laquo;</span>
+                                            <span aria-hidden="true" data-t>&laquo;</span>
                                         </a>
                                     </li>
                                 {% endif %}
@@ -74,7 +74,7 @@
                                         <a href="{{ page['url'] }}{% if pagination['next'] %}?page={{ pagination['next'] }}{% endif %}" 
                                            class="flex items-center justify-center w-8 h-8 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700"
                                            aria-label="Next">
-                                            <span aria-hidden="true">&raquo;</span>
+                                            <span aria-hidden="true" data-t>&raquo;</span>
                                         </a>
                                     </li>
                                 {% endif %}

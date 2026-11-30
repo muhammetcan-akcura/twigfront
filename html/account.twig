@@ -19,7 +19,7 @@
                             {{ user['username']|first|upper }}
                         </div>
                         <h3 class="text-lg font-semibold mb-1 text-gray-800">{{ user['username'] }}</h3>
-                        <span class="text-sm text-gray-600">SMM Member</span>
+                        <span class="text-sm text-gray-600" data-t>SMM Member</span>
                     </div>
 
                     <!-- Navigation Menu -->
@@ -54,7 +54,7 @@
                                         <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
                                             <i class="ri-user-line text-blue-600 text-lg"></i>
                                         </div>
-                                        <span class="flex-1">Profile Information</span>
+                                        <span class="flex-1" data-t>Profile Information</span>
                                         <div class="w-2 h-2 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                     </button>
                                 </li>
@@ -64,7 +64,7 @@
                                         <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-gray-200 transition-colors">
                                             <i class="ri-lock-line text-gray-600 text-lg"></i>
                                         </div>
-                                        <span class="flex-1">Change Password</span>
+                                        <span class="flex-1" data-t>Change Password</span>
                                         <div class="w-2 h-2 rounded-full bg-gray-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                     </button>
                                 </li>
@@ -74,7 +74,7 @@
                                         <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-gray-200 transition-colors">
                                             <i class="ri-settings-3-line text-gray-600 text-lg"></i>
                                         </div>
-                                        <span class="flex-1">Preferences</span>
+                                        <span class="flex-1" data-t>Preferences</span>
                                         <div class="w-2 h-2 rounded-full bg-gray-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                     </button>
                                 </li>
@@ -96,11 +96,11 @@
                     <div class="border-t border-gray-100 p-4 bg-gray-50">
                         <div class="space-y-3">
                             <div class="flex justify-between items-center">
-                                <span class="text-sm text-gray-600">Balance</span>
+                                <span class="text-sm text-gray-600" data-t>Balance</span>
                                 <span class="text-sm font-semibold text-green-600">${{ user.funds|number_format(2) }}</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span class="text-sm text-gray-600">Total Spent</span>
+                                <span class="text-sm text-gray-600" data-t>Total Spent</span>
                                 <span class="text-sm font-semibold text-gray-800">${{ user.spent|number_format(2) }}</span>
                             </div>
                         </div>
@@ -116,7 +116,7 @@
                     <div class="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
                         <div class="flex items-center gap-3 mb-6">
                             <i class="ri-user-line text-2xl text-blue-600"></i>
-                            <h2 class="text-2xl font-bold text-gray-800">Profile Information</h2>
+                            <h2 class="text-2xl font-bold text-gray-800" data-t>Profile Information</h2>
                         </div>
                         
                         <!-- Success/Error Messages -->
@@ -160,10 +160,13 @@
                             <div class="flex items-center gap-3 mb-4">
                                 <i class="ri-shield-check-line text-2xl text-blue-600"></i>
                                 <h3 class="text-xl font-semibold text-gray-800">{{ lang('2fa.title') }}
+                                    {# Panel returns the key itself when a language has no translation -> fall back to our own text #}
+                                    {% set tfaOff = lang('account.2fa.disabled') %}
+                                    {% set tfaOn = lang('account.2fa.enabled') %}
                                     {% if twofactorauth.activated %}
-                                        - {{ lang('account.2fa.disabled') }}
+                                        - {% if tfaOff == 'account.2fa.disabled' %}<span data-t>Disabled</span>{% else %}{{ tfaOff }}{% endif %}
                                     {% else %}
-                                        - {{ lang('account.2fa.enabled') }}
+                                        - {% if tfaOn == 'account.2fa.enabled' %}<span data-t>Enabled</span>{% else %}{{ tfaOn }}{% endif %}
                                     {% endif %}
                                 </h3>
                             </div>
@@ -211,7 +214,7 @@
                                 <p class="text-gray-600">{{ lang('2fa.sent') }}</p>
                                 <div class="max-w-xs">
                                     <label for="2fa-code" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('2fa.code') }}</label>
-                                    <input type="text" id="2fa-code" name="code" placeholder="Enter 6-digit code" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <input type="text" id="2fa-code" name="code" placeholder="Enter 6-digit code" data-t-ph class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                                 </div>
                                 <input type="hidden" name="enabled" value="{% if twofactorauth.activated %}1{% else %}0{% endif %}">
                                 <input type="hidden" name="_csrf" value="{{ csrftoken }}">
@@ -223,7 +226,7 @@
                                             {{ lang('account.2fa.disable') }}
                                         {% endif %}
                                     </button>
-                                    <button type="button" id="2fa-cancel-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium transition-colors">
+                                    <button type="button" id="2fa-cancel-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium transition-colors" data-t>
                                         Cancel
                                     </button>
                                 </div>
@@ -237,7 +240,7 @@
                     <div class="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
                         <div class="flex items-center gap-3 mb-6">
                             <i class="ri-lock-line text-2xl text-blue-600"></i>
-                            <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                            <h2 class="text-2xl font-bold text-gray-800" data-t>Change Password</h2>
                         </div>
                         
                         <form method="post" action="" class="space-y-6{% if site['rtl'] %} rtl-form{% endif %}">
@@ -278,7 +281,7 @@
                     <div class="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
                         <div class="flex items-center gap-3 mb-6">
                             <i class="ri-settings-3-line text-2xl text-blue-600"></i>
-                            <h2 class="text-2xl font-bold text-gray-800">Preferences</h2>
+                            <h2 class="text-2xl font-bold text-gray-800" data-t>Preferences</h2>
                         </div>
                         
                         <!-- Timezone Form -->
@@ -618,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const originalText = button.textContent;
             
             button.disabled = true;
-            button.textContent = 'Processing...';
+            button.textContent = T('Processing...');
             
             fetch(this.action, {
                 method: 'POST',
@@ -641,22 +644,22 @@ document.addEventListener('DOMContentLoaded', function() {
                         twoFAApproveForm.style.display = 'block';
                         
                         // Show success message
-                        showMessage(data.message || 'Verification code sent to your email', 'success');
+                        showMessage(data.message || T('Verification code sent to your email'), 'success');
                     } else {
                         // Show error message
-                        showMessage(data.message || 'Request failed. Please try again.', 'error');
+                        showMessage(data.message || T('Request failed. Please try again.'), 'error');
                     }
                 } catch (e) {
                     console.log('Not JSON response, treating as success for form switch');
                     // If not JSON, might be a redirect or HTML - treat as success for form display
                     twoFAGenerateForm.style.display = 'none';
                     twoFAApproveForm.style.display = 'block';
-                    showMessage('Please check your email for verification code', 'success');
+                    showMessage(T('Please check your email for verification code'), 'success');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                showMessage('Network error occurred', 'error');
+                showMessage(T('Network error occurred'), 'error');
             })
             .finally(() => {
                 button.disabled = false;
@@ -674,7 +677,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const originalText = button.textContent;
             
             button.disabled = true;
-            button.textContent = 'Verifying...';
+            button.textContent = T('Verifying...');
             
             fetch(this.action, {
                 method: 'POST',
@@ -706,24 +709,24 @@ document.addEventListener('DOMContentLoaded', function() {
                     console.log('Parsed Approve Data:', data);
                     
                     if (data.status === 'success') {
-                        showMessage(data.message || '2FA updated successfully', 'success');
+                        showMessage(data.message || T('2FA updated successfully'), 'success');
                         
                         setTimeout(() => {
                             window.location.reload();
                         }, 1500);
                     } else {
-                        showMessage(data.message || 'Invalid code. Please try again.', 'error');
+                        showMessage(data.message || T('Invalid code. Please try again.'), 'error');
                     }
                 } catch (e) {
                     console.log('Not JSON response, checking content for success indicators');
                     // If response contains success indicators, treat as success
                     if (responseText.includes('alert-success') || responseText.includes('twofactorauth.success')) {
-                        showMessage('2FA updated successfully', 'success');
+                        showMessage(T('2FA updated successfully'), 'success');
                         setTimeout(() => {
                             window.location.reload();
                         }, 1500);
                     } else if (responseText.includes('alert-danger') || responseText.includes('twofactorauth.error')) {
-                        showMessage('Invalid code. Please try again.', 'error');
+                        showMessage(T('Invalid code. Please try again.'), 'error');
                     } else {
                         // If we can't determine, just reload to see the actual state
                         window.location.reload();
@@ -732,7 +735,7 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .catch(error => {
                 console.error('Error:', error);
-                showMessage('Network error occurred', 'error');
+                showMessage(T('Network error occurred'), 'error');
             })
             .finally(() => {
                 button.disabled = false;

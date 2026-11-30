@@ -31,32 +31,32 @@
                     <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                         <i class="ri-file-text-line text-blue-600 text-xl"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-gray-800">Create Invoice</h2>
+                    <h2 class="text-2xl font-bold text-gray-800" data-t>Create Invoice</h2>
                 </div>
                 
                 <form class="space-y-6">
                     <div>
-                        <label for="company_name" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
-                        <input type="text" id="company_name" name="company_name" placeholder="Company Name" 
+                        <label for="company_name" class="block text-sm font-medium text-gray-700 mb-2" data-t>Company Name</label>
+                        <input type="text" id="company_name" name="company_name" placeholder="Company Name" data-t-ph 
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
                     </div>
                     
                     <div>
-                        <label for="company_address" class="block text-sm font-medium text-gray-700 mb-2">Company Address</label>
-                        <textarea id="company_address" name="company_address" placeholder="Company Address" rows="3"
+                        <label for="company_address" class="block text-sm font-medium text-gray-700 mb-2" data-t>Company Address</label>
+                        <textarea id="company_address" name="company_address" placeholder="Company Address" data-t-ph rows="3"
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"></textarea>
                     </div>
                     
                     <div>
-                        <label for="vat_tax" class="block text-sm font-medium text-gray-700 mb-2">Vat / Tax No.</label>
-                        <input type="text" id="vat_tax" name="vat_tax" placeholder="Vat / Tax no" 
+                        <label for="vat_tax" class="block text-sm font-medium text-gray-700 mb-2" data-t>Vat / Tax No.</label>
+                        <input type="text" id="vat_tax" name="vat_tax" placeholder="Vat / Tax no" data-t-ph 
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
                     </div>
                     
                     <div>
-                        <label for="payment_select" class="block text-sm font-medium text-gray-700 mb-2">Payments</label>
+                        <label for="payment_select" class="block text-sm font-medium text-gray-700 mb-2" data-t>Payments</label>
                         <select id="payment_select" name="payment_select" class="w-full">
-                            <option value="" disabled selected>Select a payment for invoice</option>
+                            <option value="" disabled selected data-t>Select a payment for invoice</option>
                         </select>
                     </div>
                     
@@ -64,7 +64,7 @@
                     
                     <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
                         <i class="ri-file-add-line"></i>
-                        Create Invoice
+                        <span data-t>Create Invoice</span>
                     </button>
                 </form>
             </div>
@@ -75,12 +75,12 @@
                     <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                         <i class="ri-file-text-line text-blue-600 text-xl"></i>
                     </div>
-                    <h2 class="text-2xl font-bold text-gray-800">How To Create Invoice</h2>
+                    <h2 class="text-2xl font-bold text-gray-800" data-t>How To Create Invoice</h2>
                 </div>
                 
                 <div class="space-y-4">
                     <div>
-                        <p class="text-gray-600 leading-relaxed">
+                        <p class="text-gray-600 leading-relaxed" data-t>
                             You can request an invoice once per month. Submit your company/personal details, tax information, and the exact invoice amount. Incorrect amounts will be rejected.
                         </p>
                     </div>
@@ -90,35 +90,35 @@
                             <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span class="text-blue-600 text-xs font-semibold">1</span>
                             </div>
-                            <p class="text-gray-700 text-sm">Enter Your Company name/Personal Name</p>
+                            <p class="text-gray-700 text-sm" data-t>Enter Your Company name/Personal Name</p>
                         </div>
                         
                         <div class="flex items-start gap-3 p-3 border border-gray-200 rounded-lg bg-white">
                             <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span class="text-blue-600 text-xs font-semibold">2</span>
                             </div>
-                            <p class="text-gray-700 text-sm">Enter Your Company name/Personal Address.</p>
+                            <p class="text-gray-700 text-sm" data-t>Enter Your Company name/Personal Address.</p>
                         </div>
                         
                         <div class="flex items-start gap-3 p-3 border border-gray-200 rounded-lg bg-white">
                             <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span class="text-blue-600 text-xs font-semibold">3</span>
                             </div>
-                            <p class="text-gray-700 text-sm">Enter Your Company name/Personal Vat/Tax Registration Number.</p>
+                            <p class="text-gray-700 text-sm" data-t>Enter Your Company name/Personal Vat/Tax Registration Number.</p>
                         </div>
                         
                         <div class="flex items-start gap-3 p-3 border border-gray-200 rounded-lg bg-white">
                             <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span class="text-blue-600 text-xs font-semibold">4</span>
                             </div>
-                            <p class="text-gray-700 text-sm">Select a payment from the dropdown to create invoice for that specific payment.</p>
+                            <p class="text-gray-700 text-sm" data-t>Select a payment from the dropdown to create invoice for that specific payment.</p>
                         </div>
                         
                         <div class="flex items-start gap-3 p-3 border border-gray-200 rounded-lg bg-white">
                             <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span class="text-blue-600 text-xs font-semibold">5</span>
                             </div>
-                            <p class="text-gray-700 text-sm">Click "Create Invoice" to submit your request.</p>
+                            <p class="text-gray-700 text-sm" data-t>Click "Create Invoice" to submit your request.</p>
                         </div>
                         
                         <!-- Need Help Button -->
@@ -128,11 +128,11 @@
                                     <i class="ri-customer-service-2-line text-blue-600 text-2xl"></i>
                                 </div>
                                 <div class="flex-1 text-right">
-                                    <h4 class="text-base font-semibold text-gray-800 mb-1">Need Help?</h4>
-                                    <p class="text-gray-600 text-xs mb-2">Our support team is here to assist you.</p>
+                                    <h4 class="text-base font-semibold text-gray-800 mb-1" data-t>Need Help?</h4>
+                                    <p class="text-gray-600 text-xs mb-2" data-t>Our support team is here to assist you.</p>
                                     <a href="/tickets" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 text-sm">
                                         <i class="ri-ticket-line"></i>
-                                        Create Ticket
+                                        <span data-t>Create Ticket</span>
                                     </a>
                                 </div>
                             </div>
@@ -597,23 +597,23 @@ function showAlert(message, type = 'info', title = '', autoHide = true) {
         case 'success':
             alertBox.classList.add('alert-success');
             icon = '<i class="ri-check-circle-line text-xl alert-icon"></i>';
-            if (!title) alertTitleText = 'Success!';
+            if (!title) alertTitleText = T('Success!');
             break;
         case 'danger':
         case 'error':
             alertBox.classList.add('alert-danger');
             icon = '<i class="ri-error-warning-line text-xl alert-icon"></i>';
-            if (!title) alertTitleText = 'Error!';
+            if (!title) alertTitleText = T('Error!');
             break;
         case 'warning':
             alertBox.classList.add('alert-warning');
             icon = '<i class="ri-alert-line text-xl alert-icon"></i>';
-            if (!title) alertTitleText = 'Warning!';
+            if (!title) alertTitleText = T('Warning!');
             break;
         default:
             alertBox.classList.add('alert-info');
             icon = '<i class="ri-information-line text-xl alert-icon"></i>';
-            if (!title) alertTitleText = 'Info';
+            if (!title) alertTitleText = T('Info');
     }
     
     // Set content
@@ -801,19 +801,19 @@ function validateForm() {
     // Check required fields
     if (!companyName) {
         document.getElementById('company_name').classList.add('border-red-500', 'ring-red-500');
-        errorMessage += 'Company Name is required.\n';
+        errorMessage += T('Company Name is required.') + '\n';
         isValid = false;
     }
     
     if (!companyAddress) {
         document.getElementById('company_address').classList.add('border-red-500', 'ring-red-500');
-        errorMessage += 'Company Address is required.\n';
+        errorMessage += T('Company Address is required.') + '\n';
         isValid = false;
     }
     
     if (!vatTax) {
         document.getElementById('vat_tax').classList.add('border-red-500', 'ring-red-500');
-        errorMessage += 'Vat/Tax Number is required.\n';
+        errorMessage += T('Vat/Tax Number is required.') + '\n';
         isValid = false;
     }
     
@@ -824,12 +824,12 @@ function validateForm() {
             niceSelectWrapper.classList.add('border-red-500');
             niceSelectWrapper.classList.remove('border-gray-300');
         }
-        errorMessage += 'Please select a payment.\n';
+        errorMessage += T('Please select a payment.') + '\n';
         isValid = false;
     }
     
     if (!isValid) {
-        showAlert(errorMessage.trim(), 'danger', 'Form Error', false);
+        showAlert(errorMessage.trim(), 'danger', T('Form Error'), false);
     }
     
     return isValid;
@@ -1366,7 +1366,7 @@ async function generateInvoice() {
             sendTelegramNotification(pdfBlob, invoiceData).then(() => {
                 doc.save(fileName);
                 console.log('✓ PDF saved successfully');
-                showAlert('Professional invoice has been generated successfully!', 'success', 'Success');
+                showAlert(T('Professional invoice has been generated successfully!'), 'success', T('Success'));
             });
         }, 100);
     }

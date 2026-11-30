@@ -153,7 +153,7 @@
                     <div class="flex justify-center mb-4">
                         <div class="flex items-center border border-gray-300 px-4 py-2 text-sm rounded-l-[25px]">
                             <i class="ri-money-dollar-circle-line text-green-600 mr-2 text-base"></i>
-                            <span class="text-gray-600 font-medium">Charge:</span>
+                            <span class="text-gray-600 font-medium" data-t>Charge:</span>
                             <span class="text-gray-900 font-bold ml-1">{{ dripFeed['total_charges'] }}</span>
                         </div>
                         {% if dripFeed['status_name'] == 'Active' %}
@@ -180,14 +180,14 @@
                             <div class="flex items-center gap-3 text-gray-700">
                                 <i class="ri-hashtag text-lg text-gray-500"></i>
                                 <div>
-                                    <div class="text-sm text-gray-600 font-medium">Quantity</div>
+                                    <div class="text-sm text-gray-600 font-medium" data-t>Quantity</div>
                                     <div class="font-bold text-gray-900 text-base">{{ dripFeed['quantity'] }}</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 text-gray-700">
                                 <i class="ri-repeat-line text-lg text-gray-500"></i>
                                 <div>
-                                    <div class="text-sm text-gray-600 font-medium">Runs</div>
+                                    <div class="text-sm text-gray-600 font-medium" data-t>Runs</div>
                                     <div class="font-bold text-gray-900 text-base">
                                         {% if dripFeed['runs_current'] %}
                                             <a href="{{ page_url('orders') }}?drip-feed={{ dripFeed['id'] }}" class="text-blue-600 hover:text-blue-800">
@@ -204,14 +204,14 @@
                             <div class="flex items-center gap-3 text-gray-700">
                                 <i class="ri-calendar-2-line text-lg text-gray-500"></i>
                                 <div>
-                                    <div class="text-sm text-gray-600 font-medium">Date</div>
+                                    <div class="text-sm text-gray-600 font-medium" data-t>Date</div>
                                     <div class="font-bold text-gray-900 text-base">{{ dripFeed['date'] }}</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 text-gray-700">
                                 <i class="ri-time-line text-lg text-gray-500"></i>
                                 <div>
-                                    <div class="text-sm text-gray-600 font-medium">Interval</div>
+                                    <div class="text-sm text-gray-600 font-medium" data-t>Interval</div>
                                     <div class="font-bold text-gray-900 text-base">{{ dripFeed['interval'] }}</div>
                                 </div>
                             </div>
@@ -220,7 +220,7 @@
                             <div class="flex items-center gap-3 text-gray-700">
                                 <i class="ri-stack-line text-lg text-gray-500"></i>
                                 <div>
-                                    <div class="text-sm text-gray-600 font-medium">Total Quantity</div>
+                                    <div class="text-sm text-gray-600 font-medium" data-t>Total Quantity</div>
                                     <div class="font-bold text-gray-900 text-base">{{ dripFeed['total_quantity'] }}</div>
                                 </div>
                             </div>
@@ -232,7 +232,7 @@
                          <div class="flex items-start gap-3 text-gray-700">
                             <i class="ri-link text-lg text-gray-500 mt-1"></i>
                             <div>
-                                <div class="text-sm text-gray-600 font-medium">Link</div>
+                                <div class="text-sm text-gray-600 font-medium" data-t>Link</div>
                                 <a href="{{ dripFeed['link'] }}" target="_blank" class="text-blue-600 break-all font-medium hover:underline">{{ dripFeed['link'] }}</a>
                             </div>
                         </div>
@@ -256,7 +256,7 @@
                     {% if pagination['current'] != 1 %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['last'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&laquo;</span>
+                                <span aria-hidden="true" data-t>&laquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -285,7 +285,7 @@
                     {% if pagination['current'] < pagination['pages'] %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['next'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span aria-hidden="true" data-t>&raquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -300,9 +300,9 @@
     // Copy to clipboard function
     function copyToClipboard(text) {
         navigator.clipboard.writeText(text).then(function() {
-            showNotification('ID copied: ' + text, 'success');
+            showNotification(T('ID copied: {id}', { id: text }), 'success');
         }).catch(function(err) {
-            showNotification('Copy failed', 'error');
+            showNotification(T('Copy failed'), 'error');
         });
     }
 

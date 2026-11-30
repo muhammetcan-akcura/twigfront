@@ -143,16 +143,16 @@
                                     
                                     <!-- Header Inside Login Box -->
                                     <div class="mb-5 text-center">
-                                        <h2 class="text-2xl md:text-[1.75rem] font-bold text-slate-900 font-outfit tracking-tight mb-3">
+                                        <h2 class="text-2xl md:text-[1.75rem] font-bold text-slate-900 font-outfit tracking-tight mb-3" data-t>
                                             Login
                                         </h2>
                                         
                                         <!-- Sleek Tab Switcher (Perfectly fills the 42px gap!) -->
                                         <div class="h-[42px] w-full flex items-center p-1 bg-slate-50/80 border border-slate-100 rounded-xl">
-                                            <div class="w-1/2 h-full flex items-center justify-center bg-white rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-[13px] font-bold text-slate-800 cursor-default">
+                                            <div class="w-1/2 h-full flex items-center justify-center bg-white rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-[13px] font-bold text-slate-800 cursor-default" data-t>
                                                 Sign In
                                             </div>
-                                            <a href="{{ page_url('signup') }}" class="w-1/2 h-full flex items-center justify-center text-[13px] font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-200/30 rounded-lg transition-all">
+                                            <a href="{{ page_url('signup') }}" class="w-1/2 h-full flex items-center justify-center text-[13px] font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-200/30 rounded-lg transition-all" data-t>
                                                 Sign Up
                                             </a>
                                         </div>
@@ -161,14 +161,14 @@
 
                                     {% if error %}
                                         <div class="alert alert-dismissible alert-danger {% if site['rtl'] %} rtl-alert {% endif %} mb-3 p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg text-sm">
-                                            <button type="button" class="close float-right" data-dismiss="alert" onclick="this.parentElement.style.display='none'">&times;</button>
+                                            <button type="button" class="close float-right" data-dismiss="alert" onclick="this.parentElement.style.display='none'" data-t>&times;</button>
                                             {{ errorMessage }}
                                         </div>
                                     {% endif %}
 
                                     {% if success %}
                                         <div class="alert alert-success alert-dismissible mb-3 p-3 bg-green-100 border border-green-300 text-green-700 rounded-lg text-sm" role="alert">
-                                            <button type="button" class="close float-right" data-dismiss="alert" aria-label="Close" onclick="this.parentElement.style.display='none'"><span aria-hidden="true">&times;</span></button>
+                                            <button type="button" class="close float-right" data-dismiss="alert" aria-label="Close" onclick="this.parentElement.style.display='none'"><span aria-hidden="true" data-t>&times;</span></button>
                                             {{successMessage}}
                                         </div>
                                     {% endif %}
@@ -227,7 +227,7 @@
                                         {% if googleSignIn %}
                                             <div class="flex items-center my-4">
                                                 <hr class="flex-grow border-gray-200">
-                                                <span class="px-3 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">OR</span>
+                                                <span class="px-3 text-[10px] font-semibold text-gray-400 uppercase tracking-wider" data-t>OR</span>
                                                 <hr class="flex-grow border-gray-200">
                                             </div>
 
@@ -263,17 +263,17 @@
                             <!-- Topline Badge (Absolute Top aligned with Login Form) -->
                             <div class="absolute top-0 left-0 w-full z-30 pt-2 lg:pt-0">
                                 <span class="text-xs font-bold tracking-wider text-blue-600 uppercase font-outfit">{{ site['name'] }}</span>
-                                <span class="text-xs font-medium text-slate-500 ml-1.5">— #1 Premium SMM Panel For Everyone</span>
+                                <span class="text-xs font-medium text-slate-500 ml-1.5" data-t>— #1 Premium SMM Panel For Everyone</span>
                             </div>
 
                             <div class="relative z-10 w-full max-w-xl mt-12 lg:mt-[44px]">
                                 
                                 <!-- Headline -->
                                 <h1 class="text-[2.4rem] lg:text-[2.8rem] xl:text-[3.2rem] leading-tight tracking-tight mb-6 text-left font-outfit text-slate-800 font-bold flex flex-nowrap items-center gap-x-2 whitespace-nowrap">
-                                    <span>Stand Out, Stay</span>
+                                    <span data-t>Stand Out, Stay</span>
                                     <div class="flex items-center">
                                         <img src="https://storage.perfectcdn.com/ed17j7/pbbaj5xaof1yfx3d.png" alt="E" class="h-11 lg:h-[3.2rem] xl:h-[3.8rem] object-contain relative top-0.5">
-                                        <span class="text-[#2b79b8] -ml-1">xclusive</span>
+                                        <span class="text-[#2b79b8] -ml-1" data-t>xclusive</span>
                                     </div>
                                 </h1>
                                 
@@ -307,12 +307,12 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                 <div class="flex flex-wrap items-center gap-3 mb-6 mt-6 lg:mt-[24px] xl:mt-[40px]">
                                     <a href="https://smmexclusive.com/signup" class="btn-gradient-blue text-white text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
                                         <i class="ri-rocket-line"></i>
-                                        Get Started
+                                        <span data-t>Get Started</span>
                                         <i class="ri-arrow-right-line ml-1"></i>
                                     </a>
                                     <a href="https://smmexclusive.com/services" class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:bg-slate-50 hover:shadow-md transition-all duration-300">
                                         <i class="ri-list-check-2"></i>
-                                        View Services
+                                        <span data-t>View Services</span>
                                     </a>
                                 </div>
                             </div>
@@ -325,7 +325,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                         </div>
                                         <div>
                                             <div class="font-outfit font-bold text-slate-800 text-[15px] lg:text-[17px] leading-tight">{{ totals['ordersAll'] }}<span class="text-xs lg:text-[14px]">+</span></div>
-                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5">Completed Order</div>
+                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5" data-t>Completed Order</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 lg:gap-3.5">
@@ -334,7 +334,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                         </div>
                                         <div>
                                             <div class="font-outfit font-bold text-slate-800 text-[15px] lg:text-[17px] leading-tight">{{ totals['usersAll'] }}<span class="text-xs lg:text-[14px]">+</span></div>
-                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5">Active Users</div>
+                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5" data-t>Active Users</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 lg:gap-3.5">
@@ -342,8 +342,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                             <i class="ri-sparkling-2-line"></i>
                                         </div>
                                         <div>
-                                            <div class="font-outfit font-bold text-slate-800 text-[15px] lg:text-[17px] leading-tight">6<span class="text-[12px] lg:text-[14px]">+ Years</span></div>
-                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5">Experience</div>
+                                            <div class="font-outfit font-bold text-slate-800 text-[15px] lg:text-[17px] leading-tight">6<span class="text-[12px] lg:text-[14px]" data-t>+ Years</span></div>
+                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5" data-t>Experience</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 lg:gap-3.5">
@@ -352,7 +352,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                         </div>
                                         <div>
                                             <div class="font-outfit font-bold text-slate-800 text-[15px] lg:text-[17px] leading-tight count-up">{{ totals['servicesAll'] }}<span class="text-xs lg:text-[14px]">+</span></div>
-                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5">Services</div>
+                                            <div class="text-[11px] lg:text-[12px] text-slate-500 font-medium mt-0.5" data-t>Services</div>
                                         </div>
                                     </div>
                                 </div>
@@ -385,7 +385,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
         <section class="about-us-section">
             <div class="container mx-auto px-4">
                 <div class="section-header text-center mb-12">
-                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About <span class="text-blue-600">{{ site['name'] }}</span></h2>
+                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4"><span data-t>About</span> <span class="text-blue-600">{{ site['name'] }}</span></h2>
                 </div>
                 <div class="about-us-gradient-wrapper">
                     <div class="about-us-box">
@@ -418,9 +418,9 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                     </clipPath>
                                 </defs>
                             </svg>
-                            <h3 class="!mb-0">World's Best Cheap & Easy SMM Panel</h3>
+                            <h3 class="!mb-0" data-t>World's Best Cheap & Easy SMM Panel</h3>
                         </div>
-                        <p>{{ site['name'] }} is a globally recognized platform offering top-notch SMM services. Whether you're in the United States, India, or Turkey, you can access our services anywhere, anytime. Our panel is designed to be user-friendly and cost-effective, providing the best value for your money.</p>
+                        <p>{{ site['name'] }} <span data-t>is a globally recognized platform offering top-notch SMM services. Whether you're in the United States, India, or Turkey, you can access our services anywhere, anytime. Our panel is designed to be user-friendly and cost-effective, providing the best value for your money.</span></p>
                         
                         
                         <div class="about-us-image-wrapper">
@@ -439,10 +439,10 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                 <div class="section-header text-center mb-12">
                     <div class="section-badge inline-flex items-center gap-2 bg-blue-100 text-blue-600 border border-blue-200 py-2 px-4 rounded-full font-medium mb-5">
                         <i data-feather="star"></i>
-                        <span>Why {{ site['name'] }}?</span>
+                        <span><span data-t>Why</span> {{ site['name'] }}?</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Unmatched <span class="text-blue-600">Quality and Service</span></h2>
-                    <p class="subtitle text-lg text-gray-600 max-w-3xl mx-auto">We are committed to providing you with the best experience, combining cutting-edge technology with dedicated support.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Unmatched <span class="text-blue-600" data-t>Quality and Service</span></h2>
+                    <p class="subtitle text-lg text-gray-600 max-w-3xl mx-auto" data-t>We are committed to providing you with the best experience, combining cutting-edge technology with dedicated support.</p>
                 </div>
                 <div class="key-features-grid">
                     <!-- Feature Card 1 -->
@@ -450,50 +450,50 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         <div class="key-feature-icon">
                             <i class="ri-shield-check-line"></i>
                         </div>
-                        <h3>Reliable and Fast</h3>
-                        <span class="subtitle">We Proved It!</span>
+                        <h3 data-t>Reliable and Fast</h3>
+                        <span class="subtitle" data-t>We Proved It!</span>
                         <div class="divider"></div>
-                        <p>We are at your service with a secure payment infrastructure!</p>
+                        <p data-t>We are at your service with a secure payment infrastructure!</p>
                     </div>
                     <!-- Feature Card 2 -->
                     <div class="key-feature-card">
                         <div class="key-feature-icon">
                             <i class="ri-apps-2-line"></i>
                         </div>
-                        <h3>All Platforms</h3>
-                        <span class="subtitle">Any Service You Want!</span>
+                        <h3 data-t>All Platforms</h3>
+                        <span class="subtitle" data-t>Any Service You Want!</span>
                         <div class="divider"></div>
-                        <p>Always the best services for you.</p>
+                        <p data-t>Always the best services for you.</p>
                     </div>
                     <!-- Feature Card 3 -->
                     <div class="key-feature-card">
                         <div class="key-feature-icon">
                             <i class="ri-global-line"></i>
                         </div>
-                        <h3>For the Whole World</h3>
-                        <span class="subtitle">Access from Anywhere!</span>
+                        <h3 data-t>For the Whole World</h3>
+                        <span class="subtitle" data-t>Access from Anywhere!</span>
                         <div class="divider"></div>
-                        <p>Uninterrupted access from any point in the world.</p>
+                        <p data-t>Uninterrupted access from any point in the world.</p>
                     </div>
                     <!-- Feature Card 4 -->
                     <div class="key-feature-card">
                         <div class="key-feature-icon">
                             <i class="ri-bank-card-line"></i>
                         </div>
-                        <h3>Fast Payment</h3>
-                        <span class="subtitle">All Payment Methods</span>
+                        <h3 data-t>Fast Payment</h3>
+                        <span class="subtitle" data-t>All Payment Methods</span>
                         <div class="divider"></div>
-                        <p>Most payment methods you want and are looking for.</p>
+                        <p data-t>Most payment methods you want and are looking for.</p>
                     </div>
                     <!-- Feature Card 5 -->
                     <div class="key-feature-card">
                         <div class="key-feature-icon">
                             <i class="ri-customer-service-2-line"></i>
                         </div>
-                        <h3>7/24 Support</h3>
-                        <span class="subtitle">Always Fast</span>
+                        <h3 data-t>7/24 Support</h3>
+                        <span class="subtitle" data-t>Always Fast</span>
                         <div class="divider"></div>
-                        <p>10+ Staff Working For You</p>
+                        <p data-t>10+ Staff Working For You</p>
                     </div>
                 </div>
             </div>
@@ -506,10 +506,10 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                 <div class="section-header text-center mb-12">
                     <div class="section-badge inline-flex items-center gap-2 bg-blue-100 text-blue-600 border border-blue-200 py-2 px-4 rounded-full font-medium mb-5">
                         <i data-feather="help-circle"></i>
-                        <span>Payment Methods</span>
+                        <span data-t>Payment Methods</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Multiple Payment Options <br><span class="text-blue-600">for Your Convenience</span></h2>
-                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto">If you have any questions about payments, our support team is always ready to help you.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Multiple Payment Options <br><span class="text-blue-600" data-t>for Your Convenience</span></h2>
+                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto" data-t>If you have any questions about payments, our support team is always ready to help you.</p>
                 </div>
                 <div class="payment-container-box max-w-4xl mx-auto">
                     <div class="payment-stars"></div>
@@ -520,7 +520,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                             </div>
                             <div class="address-bar">
                                 <i class="ri-lock-fill"></i>
-                                smmexclusive.com/addfunds
+                                <span data-t>smmexclusive.com/addfunds</span>
                             </div>
                             <div class="actions">
                                 <i class="ri-links-line"></i>
@@ -537,7 +537,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                             <div class="section-badge">
                                 <i class="ri-bit-coin-line"></i>
                             </div>
-                            <h3>Payment with crypto? Of course...</h3>
+                            <h3 data-t>Payment with crypto? Of course...</h3>
                         </div>
 
                         <div class="payment-logos-container">
@@ -548,8 +548,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" style="height: 32px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/6pk9qxekijxri9hy.png" alt="Wise" style="height: 28px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/84b05h0w6smz19ee.png" alt="Payoneer" style="height: 78px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/cwgriidcs5h8o1te.png" alt="Cryptomus" style="height: 78px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/pd96b7eupbzq9c0k.png" alt="Heleket" style="height: 28px; width: auto; object-fit: contain;">
+                                <span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0;"><i class="ri-bit-coin-fill" style="font-size: 30px; color: #f7931a; line-height: 1;"></i><span style="font-size: 20px; font-weight: 700; color: #1f2937;" data-t>Crypto</span></span>
                                 <!-- Duplicate for seamless scroll -->
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" alt="Mastercard" style="height: 32px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/tq1abx6ga2hmc8f9.png" alt="Visa" style="height: 24px; width: auto;">
@@ -557,8 +556,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" style="height: 32px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/6pk9qxekijxri9hy.png" alt="Wise" style="height: 28px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/84b05h0w6smz19ee.png" alt="Payoneer" style="height: 28px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/cwgriidcs5h8o1te.png" alt="Cryptomus" style="height: 78px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/pd96b7eupbzq9c0k.png" alt="Heleket" style="height: 28px; width: auto; object-fit: contain;">
+                                <span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0;"><i class="ri-bit-coin-fill" style="font-size: 30px; color: #f7931a; line-height: 1;"></i><span style="font-size: 20px; font-weight: 700; color: #1f2937;" data-t>Crypto</span></span>
                                 <!-- Duplicate for seamless scroll -->
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" alt="Mastercard" style="height: 32px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/tq1abx6ga2hmc8f9.png" alt="Visa" style="height: 24px; width: auto;">
@@ -566,8 +564,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" style="height: 32px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/6pk9qxekijxri9hy.png" alt="Wise" style="height: 28px; width: auto;">
                                 <img src="https://storage.perfectcdn.com/ed17j7/84b05h0w6smz19ee.png" alt="Payoneer" style="height: 28px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/cwgriidcs5h8o1te.png" alt="Cryptomus" style="height: 78px; width: auto;">
-                                <img src="https://storage.perfectcdn.com/ed17j7/pd96b7eupbzq9c0k.png" alt="Heleket" style="height: 28px; width: auto; object-fit: contain;"
+                                <span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0;"><i class="ri-bit-coin-fill" style="font-size: 30px; color: #f7931a; line-height: 1;"></i><span style="font-size: 20px; font-weight: 700; color: #1f2937;" data-t>Crypto</span></span>
                             </div>
                         </div>
                     </div>
@@ -581,18 +578,18 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                 <div class="section-header text-center mb-12">
                     <div class="section-badge inline-flex items-center gap-2 bg-blue-100 text-blue-600 border border-blue-200 py-2 px-4 rounded-full font-medium mb-5">
                         <i data-feather="help-circle"></i>
-                        <span>Customer Reviews</span>
+                        <span data-t>Customer Reviews</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Clients Say <br><span class="text-blue-600">About {{ site['name'] }}</span></h2>
-                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto">If you have any questions, our support team is always here to help you.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Clients Say <br><span class="text-blue-600"><span data-t>About</span> {{ site['name'] }}</span></h2>
+                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto" data-t>If you have any questions, our support team is always here to help you.</p>
                 </div>
                 <div class="reviews-slider grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Review Card 1 -->
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Lee Jordan</h4>
-                                <span>Social Media Manager</span>
+                                <h4 data-t>Lee Jordan</h4>
+                                <span data-t>Social Media Manager</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -600,7 +597,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"My SMM panel search is finally over. smmtest truly is the grace of all SMM panels and services, thank you, thank you, thank you!"</p>
+                            <p data-t>"My SMM panel search is finally over. smmtest truly is the grace of all SMM panels and services, thank you, thank you, thank you!"</p>
                         </div>
                     </div>
                     
@@ -608,8 +605,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Maryam Sharmi</h4>
-                                <span>Freelancer</span>
+                                <h4 data-t>Maryam Sharmi</h4>
+                                <span data-t>Freelancer</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -617,7 +614,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"I like this social media panel, I actually face a problem with my first try but support was there, and they help me to fix that problem and then I buy YouTube views and I guess it's one of the best."</p>
+                            <p data-t>"I like this social media panel, I actually face a problem with my first try but support was there, and they help me to fix that problem and then I buy YouTube views and I guess it's one of the best."</p>
                         </div>
                     </div>
                     
@@ -625,8 +622,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>SantyMan</h4>
-                                <span>Digital Marketer</span>
+                                <h4 data-t>SantyMan</h4>
+                                <span data-t>Digital Marketer</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -634,7 +631,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"What a great Experience... CHEAPEST and fast and best Response team. My social media is growing very fast."</p>
+                            <p data-t>"What a great Experience... CHEAPEST and fast and best Response team. My social media is growing very fast."</p>
                         </div>
                     </div>
                     
@@ -642,8 +639,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Alex Johnson</h4>
-                                <span>E-commerce Owner</span>
+                                <h4 data-t>Alex Johnson</h4>
+                                <span data-t>E-commerce Owner</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -651,7 +648,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"{{ site['name'] }} has been a game-changer for my online store's social media presence. The services are both affordable and incredibly effective."</p>
+                            <p>"{{ site['name'] }} <span data-t>has been a game-changer for my online store's social media presence. The services are both affordable and incredibly effective."</span></p>
                         </div>
                     </div>
                     
@@ -659,8 +656,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Emily Wilson</h4>
-                                <span>Influencer</span>
+                                <h4 data-t>Emily Wilson</h4>
+                                <span data-t>Influencer</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -668,7 +665,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"The best SMM panel I've used so far. The support team responds very quickly and the results are amazing. I definitely recommend it!"</p>
+                            <p data-t>"The best SMM panel I've used so far. The support team responds very quickly and the results are amazing. I definitely recommend it!"</p>
                         </div>
                     </div>
                     
@@ -676,8 +673,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Michael Turner</h4>
-                                <span>Entrepreneur</span>
+                                <h4 data-t>Michael Turner</h4>
+                                <span data-t>Entrepreneur</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -685,7 +682,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"Fast, reliable and affordable. {{ site['name'] }} provides everything you need to strengthen your social media accounts. I'm very satisfied."</p>
+                            <p><span data-t>"Fast, reliable and affordable.</span> {{ site['name'] }} <span data-t>provides everything you need to strengthen your social media accounts. I'm very satisfied."</span></p>
                         </div>
                     </div>
 
@@ -693,8 +690,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Sarah Brown</h4>
-                                <span>Musician</span>
+                                <h4 data-t>Sarah Brown</h4>
+                                <span data-t>Musician</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -702,7 +699,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"Thanks to {{ site['name'] }}, I significantly increased my presence on Spotify and YouTube. Their services are first-class."</p>
+                            <p><span data-t>"Thanks to</span> {{ site['name'] }}<span data-t>, I significantly increased my presence on Spotify and YouTube. Their services are first-class."</span></p>
                         </div>
                     </div>
 
@@ -710,8 +707,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>David Miller</h4>
-                                <span>Photographer</span>
+                                <h4 data-t>David Miller</h4>
+                                <span data-t>Photographer</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -719,7 +716,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"The interface is user-friendly and the variety of services is impressive. I saw real growth on my Instagram page."</p>
+                            <p data-t>"The interface is user-friendly and the variety of services is impressive. I saw real growth on my Instagram page."</p>
                         </div>
                     </div>
 
@@ -727,8 +724,8 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="review-card-simple">
                         <div class="review-header-simple">
                             <div class="reviewer-info-simple">
-                                <h4>Jessica Davis</h4>
-                                <span>Blogger</span>
+                                <h4 data-t>Jessica Davis</h4>
+                                <span data-t>Blogger</span>
                             </div>
                             <div class="review-quote-icon">
                                 <i class="ri-double-quotes-r"></i>
@@ -736,7 +733,7 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         </div>
                         <hr class="review-divider">
                         <div class="review-text-simple">
-                            <p>"I've tried many SMM panels but {{ site['name'] }} stands out with its quality and customer support. It's now my indispensable platform."</p>
+                            <p><span data-t>"I've tried many SMM panels but</span> {{ site['name'] }} <span data-t>stands out with its quality and customer support. It's now my indispensable platform."</span></p>
                         </div>
                     </div>
                 </div>
@@ -749,10 +746,10 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                 <div class="section-header text-center mb-12">
                     <div class="section-badge inline-flex items-center gap-2 bg-blue-100 text-blue-600 border border-blue-200 py-2 px-4 rounded-full font-medium mb-5">
                         <i data-feather="help-circle"></i>
-                        <span>Frequently Asked Questions</span>
+                        <span data-t>Frequently Asked Questions</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Have questions? <br><span class="text-blue-600">We have answers.</span></h2>
-                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto">If you have any other questions, feel free to contact our support team anytime.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Have questions? <br><span class="text-blue-600" data-t>We have answers.</span></h2>
+                    <p class="subtitle text-lg text-gray-600 max-w-2xl mx-auto" data-t>If you have any other questions, feel free to contact our support team anytime.</p>
                 </div>
 
                 <div class="flex justify-center">
@@ -769,56 +766,56 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         <div class="faq-grid grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>What is an SMM panel?</h4>
+                                    <h4 data-t>What is an SMM panel?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>An SMM panel is a platform that offers social media marketing services such as followers, likes, and views for various platforms.</p>
+                                    <p data-t>An SMM panel is a platform that offers social media marketing services such as followers, likes, and views for various platforms.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>How do I sign up and log in?</h4>
+                                    <h4 data-t>How do I sign up and log in?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>You can sign up by clicking the "Sign Up" button and filling out the registration form. To log in, simply enter your username and password on the login page.</p>
+                                    <p data-t>You can sign up by clicking the "Sign Up" button and filling out the registration form. To log in, simply enter your username and password on the login page.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Do you have a reseller program?</h4>
+                                    <h4 data-t>Do you have a reseller program?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Yes, we offer a reseller program so you can provide services to your own clients. Contact us for more details.</p>
+                                    <p data-t>Yes, we offer a reseller program so you can provide services to your own clients. Contact us for more details.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>How can I reach your support team?</h4>
+                                    <h4 data-t>How can I reach your support team?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>You can reach our support team 24/7 via our ticket system or the contact channels on our website.</p>
+                                    <p data-t>You can reach our support team 24/7 via our ticket system or the contact channels on our website.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Support available for order issues?</h4>
+                                    <h4 data-t>Support available for order issues?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Yes, our dedicated technical support team is available to help you with any issues you may encounter. Just open a support ticket.</p>
+                                    <p data-t>Yes, our dedicated technical support team is available to help you with any issues you may encounter. Just open a support ticket.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Can I start my own SMM panel?</h4>
+                                    <h4 data-t>Can I start my own SMM panel?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Yes, we offer special discounts for resellers who want to start their own SMM panel. Please contact us for more information on our reseller program.</p>
+                                    <p data-t>Yes, we offer special discounts for resellers who want to start their own SMM panel. Please contact us for more information on our reseller program.</p>
                                 </div>
                             </div>
                         </div>
@@ -827,20 +824,20 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         <div class="faq-grid grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>What payment methods do you accept?</h4>
+                                    <h4 data-t>What payment methods do you accept?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>You can pay securely via credit card, bank transfer, and various online payment systems like PayPal and cryptocurrencies.</p>
+                                    <p data-t>You can pay securely via credit card, bank transfer, and various online payment systems like PayPal and cryptocurrencies.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Can you clarify your refund and cancellation policies?</h4>
+                                    <h4 data-t>Can you clarify your refund and cancellation policies?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>We offer refunds for any remaining balance in your account. For specific order cancellations and refunds, please contact our support team to review your case.</p>
+                                    <p data-t>We offer refunds for any remaining balance in your account. For specific order cancellations and refunds, please contact our support team to review your case.</p>
                                 </div>
                             </div>
                         </div>
@@ -849,20 +846,20 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         <div class="faq-grid grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                            <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>How long does it take to complete orders?</h4>
+                                    <h4 data-t>How long does it take to complete orders?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Order completion time depends on the service type and demand, but usually starts within minutes of placing the order.</p>
+                                    <p data-t>Order completion time depends on the service type and demand, but usually starts within minutes of placing the order.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>What happens if my order is not completed?</h4>
+                                    <h4 data-t>What happens if my order is not completed?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>If an order cannot be completed, the amount for the undelivered portion will be automatically refunded to your panel balance.</p>
+                                    <p data-t>If an order cannot be completed, the amount for the undelivered portion will be automatically refunded to your panel balance.</p>
                                 </div>
                             </div>
                         </div>
@@ -871,20 +868,20 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                         <div class="faq-grid grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                            <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Are your services safe to use?</h4>
+                                    <h4 data-t>Are your services safe to use?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Yes, all our services are completely safe for your accounts. We only use secure methods to deliver high-quality results.</p>
+                                    <p data-t>Yes, all our services are completely safe for your accounts. We only use secure methods to deliver high-quality results.</p>
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    <h4>Can I resell your services via API?</h4>
+                                    <h4 data-t>Can I resell your services via API?</h4>
                                     <i data-feather="plus"></i>
                                 </div>
                                 <div class="faq-answer">
-                                    <p>Absolutely! We provide a fully integrated API that allows you to easily resell our services on your own platform.</p>
+                                    <p data-t>Absolutely! We provide a fully integrated API that allows you to easily resell our services on your own platform.</p>
                                 </div>
                             </div>
                         </div>
@@ -899,10 +896,10 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
             <div class="section-header text-center mb-12">
                     <div class="section-badge inline-flex items-center gap-2 bg-blue-100 text-blue-600 border border-blue-200 py-2 px-4 rounded-full font-medium mb-5">
                         <i data-feather="star"></i>
-                        <span>Why {{ site['name'] }}?</span>
+                        <span><span data-t>Why</span> {{ site['name'] }}?</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Unmatched <span class="text-blue-600">Quality and Service</span></h2>
-                    <p class="subtitle text-lg text-gray-600 max-w-3xl mx-auto">We are committed to providing you with the best experience, combining cutting-edge technology with dedicated support.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Unmatched <span class="text-blue-600" data-t>Quality and Service</span></h2>
+                    <p class="subtitle text-lg text-gray-600 max-w-3xl mx-auto" data-t>We are committed to providing you with the best experience, combining cutting-edge technology with dedicated support.</p>
                 </div>
 
                 <div class="services-accordion-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto md:items-start">
@@ -910,15 +907,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-instagram-line service-icon2 icon-instagram"></i>
-                            <span>Buy Instagram SMM Panel Services</span>
+                            <span data-t>Buy Instagram SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Instagram Followers</a>
-                                <a href="#" class="sub-service-button">Buy Instagram Likes</a>
-                                <a href="#" class="sub-service-button">Buy Instagram Views</a>
-                                <a href="#" class="sub-service-button">Buy Instagram Comments</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Instagram Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Instagram Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Instagram Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Instagram Comments</a>
                             </div>
                         </div>
                     </div>
@@ -927,15 +924,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-tiktok-fill service-icon2 icon-tiktok"></i>
-                            <span>Buy TikTok SMM Panel Services</span>
+                            <span data-t>Buy TikTok SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy TikTok Followers</a>
-                                <a href="#" class="sub-service-button">Buy TikTok Likes</a>
-                                <a href="#" class="sub-service-button">Buy TikTok Views</a>
-                                <a href="#" class="sub-service-button">Buy TikTok Comments</a>
+                                <a href="#" class="sub-service-button" data-t>Buy TikTok Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy TikTok Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy TikTok Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy TikTok Comments</a>
                             </div>
                         </div>
                     </div>
@@ -944,15 +941,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-youtube-fill service-icon2 icon-youtube"></i>
-                            <span>Buy YouTube SMM Panel Services</span>
+                            <span data-t>Buy YouTube SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy YouTube Subscribers</a>
-                                <a href="#" class="sub-service-button">Buy YouTube Likes</a>
-                                <a href="#" class="sub-service-button">Buy YouTube Views</a>
-                                <a href="#" class="sub-service-button">Buy YouTube Comments</a>
+                                <a href="#" class="sub-service-button" data-t>Buy YouTube Subscribers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy YouTube Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy YouTube Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy YouTube Comments</a>
                             </div>
                         </div>
                     </div>
@@ -961,15 +958,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-twitter-x-line service-icon2 icon-twitter"></i>
-                            <span>Buy Twitter SMM Panel Services</span>
+                            <span data-t>Buy Twitter SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Twitter Followers</a>
-                                <a href="#" class="sub-service-button">Buy Twitter Likes</a>
-                                <a href="#" class="sub-service-button">Buy Twitter Retweets</a>
-                                <a href="#" class="sub-service-button">Buy Twitter Comments</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitter Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitter Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitter Retweets</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitter Comments</a>
                             </div>
                         </div>
                     </div>
@@ -978,15 +975,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-telegram-fill service-icon2 icon-telegram"></i>
-                            <span>Buy Telegram SMM Panel Services</span>
+                            <span data-t>Buy Telegram SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Telegram Members</a>
-                                <a href="#" class="sub-service-button">Buy Telegram Views</a>
-                                <a href="#" class="sub-service-button">Buy Telegram Reactions</a>
-                                <a href="#" class="sub-service-button">Buy Telegram Shares</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Telegram Members</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Telegram Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Telegram Reactions</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Telegram Shares</a>
                             </div>
                         </div>
                     </div>
@@ -995,15 +992,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-facebook-fill service-icon2 icon-facebook"></i>
-                            <span>Buy Facebook SMM Panel Services</span>
+                            <span data-t>Buy Facebook SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Facebook Followers</a>
-                                <a href="#" class="sub-service-button">Buy Facebook Likes</a>
-                                <a href="#" class="sub-service-button">Buy Facebook Views</a>
-                                <a href="#" class="sub-service-button">Buy Facebook Shares</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Facebook Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Facebook Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Facebook Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Facebook Shares</a>
                             </div>
                         </div>
                     </div>
@@ -1012,15 +1009,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-spotify-fill service-icon2 icon-spotify"></i>
-                            <span>Buy Spotify SMM Panel Services</span>
+                            <span data-t>Buy Spotify SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Spotify Followers</a>
-                                <a href="#" class="sub-service-button">Buy Spotify Plays</a>
-                                <a href="#" class="sub-service-button">Buy Spotify Saves</a>
-                                <a href="#" class="sub-service-button">Buy Spotify Listeners</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Spotify Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Spotify Plays</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Spotify Saves</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Spotify Listeners</a>
                             </div>
                         </div>
                     </div>
@@ -1031,15 +1028,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                             <div class="service-icon2 snapchat-icon-container">
                                 <i class="ri-snapchat-fill icon-snapchat"></i>
                             </div>
-                            <span>Buy Snapchat SMM Panel Services</span>
+                            <span data-t>Buy Snapchat SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Snapchat Followers</a>
-                                <a href="#" class="sub-service-button">Buy Snapchat Views</a>
-                                <a href="#" class="sub-service-button">Buy Snapchat Friends</a>
-                                <a href="#" class="sub-service-button">Buy Snapchat Score</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Snapchat Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Snapchat Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Snapchat Friends</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Snapchat Score</a>
                             </div>
                         </div>
                     </div>
@@ -1048,15 +1045,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-twitch-fill service-icon2 icon-twitch"></i>
-                            <span>Buy Twitch SMM Panel Services</span>
+                            <span data-t>Buy Twitch SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Twitch Followers</a>
-                                <a href="#" class="sub-service-button">Buy Twitch Views</a>
-                                <a href="#" class="sub-service-button">Buy Twitch Subscribers</a>
-                                <a href="#" class="sub-service-button">Buy Twitch Bits</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitch Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitch Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitch Subscribers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Twitch Bits</a>
                             </div>
                         </div>
                     </div>
@@ -1065,15 +1062,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-kick-fill service-icon2 icon-kick"></i>
-                            <span>Buy Kick SMM Panel Services</span>
+                            <span data-t>Buy Kick SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Kick Followers</a>
-                                <a href="#" class="sub-service-button">Buy Kick Views</a>
-                                <a href="#" class="sub-service-button">Buy Kick Subscribers</a>
-                                <a href="#" class="sub-service-button">Buy Kick Chatters</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Kick Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Kick Views</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Kick Subscribers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Kick Chatters</a>
                             </div>
                         </div>
                     </div>
@@ -1082,15 +1079,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-threads-line service-icon2 icon-threads"></i>
-                            <span>Buy Threads SMM Panel Services</span>
+                            <span data-t>Buy Threads SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Threads Followers</a>
-                                <a href="#" class="sub-service-button">Buy Threads Likes</a>
-                                <a href="#" class="sub-service-button">Buy Threads Reposts</a>
-                                <a href="#" class="sub-service-button">Buy Threads Comments</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Threads Followers</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Threads Likes</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Threads Reposts</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Threads Comments</a>
                             </div>
                         </div>
                     </div>
@@ -1099,15 +1096,15 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                     <div class="accordion-item">
                         <div class="accordion-header">
                             <i class="ri-discord-fill service-icon2 icon-discord"></i>
-                            <span>Buy Discord SMM Panel Services</span>
+                            <span data-t>Buy Discord SMM Panel Services</span>
                             <i class="ri-arrow-down-s-line arrow-icon"></i>
                         </div>
                         <div class="accordion-content">
                             <div class="sub-services-grid">
-                                <a href="#" class="sub-service-button">Buy Discord Members</a>
-                                <a href="#" class="sub-service-button">Buy Discord Reactions</a>
-                                <a href="#" class="sub-service-button">Buy Discord Boosts</a>
-                                <a href="#" class="sub-service-button">Buy Discord Friends</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Discord Members</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Discord Reactions</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Discord Boosts</a>
+                                <a href="#" class="sub-service-button" data-t>Buy Discord Friends</a>
                             </div>
                         </div>
                     </div>

@@ -28,16 +28,16 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
                 <div class="border-b border-gray-200 px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <h2 class="text-base font-semibold text-gray-800 flex items-center gap-2">
                         <i class="ri-stack-line text-lg text-gray-700 font-normal"></i>
-                        Mass Order
+                        <span data-t>Mass Order</span>
                     </h2>
                     <div class="flex items-center gap-2">
                         <button type="button" id="howToMassOrderBtn" class="mo-ghost inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium transition-colors">
                             <i class="ri-question-line text-sm"></i>
-                            <span>How to mass order?</span>
+                            <span data-t>How to mass order?</span>
                         </button>
                         <button type="button" id="openFormatGeneratorBtn" class="mo-ghost-blue inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold transition-colors">
                             <i class="ri-magic-line text-sm"></i>
-                            <span>Quick Format Generator</span>
+                            <span data-t>Quick Format Generator</span>
                         </button>
                     </div>
                 </div>
@@ -46,7 +46,7 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
                     <form {% if site['rtl'] %}class="space-y-4 rtl-form"{% else %}class="space-y-4"{% endif %} method="post" action="{{ page['url'] }}">
                         {% if 1 == success %}
                             <div class="bg-green-50 border border-green-200 rounded-lg p-3 text-sm" role="alert">
-                                <button type="button" class="float-right text-green-500 hover:text-green-700 text-lg leading-none" onclick="this.parentElement.style.display='none'">&times;</button>
+                                <button type="button" class="float-right text-green-500 hover:text-green-700 text-lg leading-none" onclick="this.parentElement.style.display='none'" data-t>&times;</button>
                                 <div class="text-green-800 font-semibold mb-1">{{lang('massorder.message.success')}}</div>
                                 <div class="text-green-700">
                                     {{lang('massorder.orders')}}: {{order['success']}}<br>
@@ -57,7 +57,7 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
                         {%endif%}
                         {% if error %}
                             <div class="bg-red-50 border border-red-200 rounded-lg p-3 text-sm {% if site['rtl'] %} rtl-alert {% endif %}" role="alert">
-                                <button type="button" class="float-right text-red-500 hover:text-red-700 text-lg leading-none" onclick="this.parentElement.style.display='none'">&times;</button>
+                                <button type="button" class="float-right text-red-500 hover:text-red-700 text-lg leading-none" onclick="this.parentElement.style.display='none'" data-t>&times;</button>
                                 {% if order['link'] %}
                                     <div class="text-red-800 font-semibold mb-1">{{ errorText }}</div>
                                     <div class="text-red-700">
@@ -100,22 +100,22 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
     <div class="bg-white rounded-xl max-w-xl w-full mx-4 max-h-[80vh] overflow-y-auto">
         <div class="p-5">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-semibold text-gray-800">How to Mass Order?</h3>
+                <h3 class="text-base font-semibold text-gray-800" data-t>How to Mass Order?</h3>
                 <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">
                     <i class="ri-close-line"></i>
                 </button>
             </div>
             <div class="text-gray-600 leading-relaxed">
-                <p class="mb-4 text-sm">Place service id , then put "|", place your link and after that put "|" again and place the quantity you'd like to get.</p>
+                <p class="mb-4 text-sm" data-t>Place service id , then put "|", place your link and after that put "|" again and place the quantity you'd like to get.</p>
                 
                 <div class="bg-gray-100 rounded-lg p-4 border border-gray-200">
-                    <div class="text-gray-500 text-sm mb-3 font-medium">Enter your service ID|Link (Your Order URL/username) | Quantity (The amount of likes/followers/views you want to add )</div>
+                    <div class="text-gray-500 text-sm mb-3 font-medium" data-t>Enter your service ID|Link (Your Order URL/username) | Quantity (The amount of likes/followers/views you want to add )</div>
                     <div class="space-y-2 text-gray-700 font-mono text-sm overflow-x-auto">
-                        <div class="whitespace-nowrap">0000|https://www.facebook.com/username|1000</div>
-                        <div class="whitespace-nowrap">0001|https://www.facebook.com/username1|1000</div>
-                        <div class="whitespace-nowrap">0002|https://www.facebook.com/username2|1000</div>
-                        <div class="whitespace-nowrap">0003|https://www.facebook.com/username3|1000</div>
-                        <div class="whitespace-nowrap">0004|https://www.facebook.com/username4|1000</div>
+                        <div class="whitespace-nowrap" data-t>0000|https://www.facebook.com/username|1000</div>
+                        <div class="whitespace-nowrap" data-t>0001|https://www.facebook.com/username1|1000</div>
+                        <div class="whitespace-nowrap" data-t>0002|https://www.facebook.com/username2|1000</div>
+                        <div class="whitespace-nowrap" data-t>0003|https://www.facebook.com/username3|1000</div>
+                        <div class="whitespace-nowrap" data-t>0004|https://www.facebook.com/username4|1000</div>
                     </div>
                 </div>
             </div>
@@ -130,32 +130,32 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-semibold text-gray-800 flex items-center gap-2">
                     <i class="ri-magic-line text-blue-600 text-lg"></i>
-                    Quick Format Generator
+                    <span data-t>Quick Format Generator</span>
                 </h3>
                 <button id="closeFormatModal" class="text-gray-500 hover:text-gray-700 text-2xl">
                     <i class="ri-close-line"></i>
                 </button>
             </div>
-            <p class="text-gray-500 text-sm mt-1">Enter links and auto-format them for mass order</p>
+            <p class="text-gray-500 text-sm mt-1" data-t>Enter links and auto-format them for mass order</p>
         </div>
         <div class="p-5 space-y-4">
             <!-- Service ID & Quantity Row -->
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label for="genServiceId" class="block text-sm font-semibold text-gray-700 mb-2">Service ID</label>
+                    <label for="genServiceId" class="block text-sm font-semibold text-gray-700 mb-2" data-t>Service ID</label>
                     <input 
                         type="text" 
                         id="genServiceId" 
-                        placeholder="e.g. 5896" 
+                        placeholder="e.g. 5896" data-t-ph 
                         class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-400 font-medium outline-none text-gray-800"
                     />
                 </div>
                 <div>
-                    <label for="genQuantity" class="block text-sm font-semibold text-gray-700 mb-2">Quantity</label>
+                    <label for="genQuantity" class="block text-sm font-semibold text-gray-700 mb-2" data-t>Quantity</label>
                     <input 
                         type="number" 
                         id="genQuantity" 
-                        placeholder="e.g. 1000" 
+                        placeholder="e.g. 1000" data-t-ph 
                         class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-400 font-medium outline-none text-gray-800"
                     />
                 </div>
@@ -165,16 +165,16 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
             <div>
                 <label for="genLinks" class="block text-sm font-semibold text-gray-700 mb-2">
                     Links 
-                    <span class="text-gray-400 font-normal">(one per line)</span>
+                    <span class="text-gray-400 font-normal" data-t>(one per line)</span>
                 </label>
                 <textarea 
                     id="genLinks" 
                     rows="7" 
-                    placeholder="https://www.instagram.com/user1&#10;https://www.instagram.com/user2&#10;https://www.instagram.com/user3&#10;..." 
+                    placeholder="https://www.instagram.com/user1&#10;https://www.instagram.com/user2&#10;https://www.instagram.com/user3&#10;..." data-t-ph 
                     class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-blue-200 focus:border-blue-400 resize-none outline-none font-mono text-sm"
                 ></textarea>
                 <div class="flex items-center justify-between mt-2">
-                    <span id="genLinkCount" class="text-xs text-gray-400">0 links entered</span>
+                    <span id="genLinkCount" class="text-xs text-gray-400" data-t>0 links entered</span>
                 </div>
             </div>
 
@@ -185,13 +185,15 @@ html.dark-mode .mo-page .mo-ghost-blue { background: rgba(69,128,247,0.15); bord
                 class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors h-10 text-sm"
             >
                 <i class="ri-arrow-left-line text-lg"></i>
-                <span>Format</span>
+                <span data-t>Format</span>
             </button>
         </div>
     </div>
 </div>
 
 <script>
+var T = window.T || function(s, v) { return String(s).replace(/\{(\w+)\}/g, function(m, k) { return v && v[k] !== undefined ? v[k] : m; }); };
+
 document.addEventListener('DOMContentLoaded', function() {
     // --- How to Mass Order Modal ---
     var modal = document.getElementById('massOrderModal');
@@ -237,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Update link count
     genLinks.addEventListener('input', function() {
         var links = parseLinks();
-        genLinkCount.textContent = links.length + ' link' + (links.length !== 1 ? 's' : '') + ' entered';
+        genLinkCount.textContent = links.length === 1 ? T('{n} link entered', { n: 1 }) : T('{n} links entered', { n: links.length });
     });
 
     // Format button click
@@ -246,9 +248,9 @@ document.addEventListener('DOMContentLoaded', function() {
         var quantity = genQuantity.value.trim();
         var links = parseLinks();
 
-        if (!serviceId) { alert('Please enter a Service ID'); return; }
-        if (!quantity) { alert('Please enter a Quantity'); return; }
-        if (links.length === 0) { alert('Please enter at least one link'); return; }
+        if (!serviceId) { alert(T('Please enter a Service ID')); return; }
+        if (!quantity) { alert(T('Please enter a Quantity')); return; }
+        if (links.length === 0) { alert(T('Please enter at least one link')); return; }
 
         var formatted = links.map(function(link) {
             return serviceId + '|' + link + '|' + quantity;
@@ -266,7 +268,7 @@ document.addEventListener('DOMContentLoaded', function() {
         genLinks.value = '';
         genServiceId.value = '';
         genQuantity.value = '';
-        genLinkCount.textContent = '0 links entered';
+        genLinkCount.textContent = T('0 links entered');
 
         // Close modal
         formatModal.classList.add('hidden');

@@ -592,25 +592,25 @@
                 <div class="icon-box">
                     <img src="https://storage.perfectcdn.com/f3b92e/613d1l69p0oz9rzr.svg" alt="YouTube" style="width: 28px; height: 28px;">
                 </div>
-                <h1>YouTube Video Control</h1>
+                <h1 data-t>YouTube Video Control</h1>
             </div>
-            <p class="subtitle">Check video information and accessibility by entering a YouTube video link</p>
+            <p class="subtitle" data-t>Check video information and accessibility by entering a YouTube video link</p>
         </div>
 
         <!-- Tabs -->
         <div class="tab-container">
             <div class="tabs">
-                <button class="tab active" onclick="switchTab('single', event)">Single Check</button>
-                <button class="tab" onclick="switchTab('bulk', event)">Bulk Check</button>
+                <button class="tab active" onclick="switchTab('single', event)" data-t>Single Check</button>
+                <button class="tab" onclick="switchTab('bulk', event)" data-t>Bulk Check</button>
             </div>
         </div>
 
         <!-- Single Check Input -->
         <div id="single-input" class="input-section active">
             <div class="input-box">
-                <label>YouTube Video Link</label>
+                <label data-t>YouTube Video Link</label>
                 <div class="input-group">
-                    <input type="text" id="single-link" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." onkeypress="if(event.key==='Enter') checkSingle()">
+                    <input type="text" id="single-link" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." data-t-ph onkeypress="if(event.key==='Enter') checkSingle()">
                     <button class="btn" id="single-btn" onclick="checkSingle()">
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -624,8 +624,8 @@
         <!-- Bulk Check Input -->
         <div id="bulk-input" class="input-section">
             <div class="input-box">
-                <label>YouTube Video Links (one per line)</label>
-                <textarea id="bulk-links" rows="10" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/watch?v=..."></textarea>
+                <label data-t>YouTube Video Links (one per line)</label>
+                <textarea id="bulk-links" rows="10" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/watch?v=..." data-t-ph></textarea>
                 <button class="btn btn-full" id="bulk-btn" onclick="checkBulk()">
                     <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -644,7 +644,7 @@
         <!-- Info Section -->
         <div id="info-section" class="info-section active">
             <div class="info-box">
-                <h3>Supported Link Formats</h3>
+                <h3 data-t>Supported Link Formats</h3>
                 <ul class="info-list">
                     <li>
                         <span class="bullet"></span>
@@ -700,7 +700,7 @@
             const link = input.value.trim();
             
             if (!link) {
-                alert('Please enter a YouTube link');
+                alert(T('Please enter a YouTube link'));
                 return;
             }
 
@@ -735,7 +735,7 @@
             const links = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
             
             if (links.length === 0) {
-                alert('Please enter at least one YouTube link');
+                alert(T('Please enter at least one YouTube link'));
                 return;
             }
 
@@ -936,10 +936,10 @@
                     let regionClass = 'warning';
                     
                     if (rr.blocked && rr.blocked.length > 0) {
-                        regionText = `Blocked in ${rr.blocked.length} countries`;
+                        regionText = T('Blocked in {n} countries', { n: rr.blocked.length });
                         regionClass = 'error';
                     } else if (rr.allowed && rr.allowed.length > 0) {
-                        regionText = `Only ${rr.allowed.length} countries`;
+                        regionText = T('Only {n} countries', { n: rr.allowed.length });
                         regionClass = 'warning';
                     }
                     
@@ -1141,7 +1141,7 @@
                 'network_error': 'Network error occurred',
                 'region_restricted': 'Video has region restrictions'
             };
-            return messages[errorReason] || 'Unknown error';
+            return T(messages[errorReason] || 'Unknown error');
         }
 
         function escapeHtml(text) {

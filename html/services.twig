@@ -13,8 +13,8 @@ body.modal-open {
 {% if user['auth'] %}{% else %}
 <section class="page-header-ui">
     <div class="container mx-auto px-4 text-center pb-7">
-        <h1 class="text-2xl md:text-4xl font-bold text-gray-800 tracking-tight">Services</h1>
-        <p class="mt-3 text-sm text-gray-600 max-w-2xl mx-auto">Find the best services for your needs.</p>
+        <h1 class="text-2xl md:text-4xl font-bold text-gray-800 tracking-tight" data-t>Services</h1>
+        <p class="mt-3 text-sm text-gray-600 max-w-2xl mx-auto" data-t>Find the best services for your needs.</p>
     </div>
 </section>
 {% endif %}
@@ -57,7 +57,7 @@ body.modal-open {
                         </button>
                         <div id="categories-menu" class="hidden absolute z-30 mt-1.5 left-0 right-0 md:left-auto md:right-0 md:w-80 bg-white rounded-lg shadow-lg border border-gray-200">
                             <div class="p-1.5">
-                                <input type="text" id="category-search" placeholder="Search Categories" class="w-full px-2.5 py-1.5 text-xs border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="text" id="category-search" placeholder="Search Categories" data-t-ph class="w-full px-2.5 py-1.5 text-xs border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
                             <ul class="max-h-52 overflow-y-auto text-xs" id="category-list">
                                 {% if serviceCategoryList is empty %}
@@ -108,29 +108,29 @@ body.modal-open {
             <!-- Social Filters (4x2 Symmetrical Grid on Mobile, Flex Row on Desktop) -->
             <div id="social-filters" class="mt-2.5 grid grid-cols-4 gap-1.5 md:flex md:flex-wrap md:items-center">
                 <button data-social="all" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-apps-line text-sm md:text-xs font-normal"></i><span class="hidden md:inline">All</span>
+                    <i class="ri-apps-line text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>All</span>
                 </button>
                 <button data-social="instagram" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-instagram-line text-pink-500 text-sm md:text-xs font-normal"></i><span class="hidden md:inline">Instagram</span>
+                    <i class="ri-instagram-line text-pink-500 text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>Instagram</span>
                 </button>
                 <button data-social="tiktok" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-tiktok-fill text-black text-sm md:text-xs font-normal"></i><span class="hidden md:inline">TikTok</span>
+                    <i class="ri-tiktok-fill text-black text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>TikTok</span>
                 </button>
                 <button data-social="youtube" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-youtube-fill text-red-600 text-sm md:text-xs font-normal"></i><span class="hidden md:inline">YouTube</span>
+                    <i class="ri-youtube-fill text-red-600 text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>YouTube</span>
                 </button>
                 <button data-social="facebook" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-facebook-box-fill text-blue-600 text-sm md:text-xs font-normal"></i><span class="hidden md:inline">Facebook</span>
+                    <i class="ri-facebook-box-fill text-blue-600 text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>Facebook</span>
                 </button>
                 <button data-social="twitter" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-twitter-x-line text-black text-sm md:text-xs font-normal"></i><span class="hidden md:inline">Twitter</span>
+                    <i class="ri-twitter-x-line text-black text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>Twitter</span>
                 </button>
                 <button data-social="telegram" class="social-filter-button h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors">
-                    <i class="ri-telegram-fill text-sky-500 text-sm md:text-xs font-normal"></i><span class="hidden md:inline">Telegram</span>
+                    <i class="ri-telegram-fill text-sky-500 text-sm md:text-xs font-normal"></i><span class="hidden md:inline" data-t>Telegram</span>
                 </button>
                 <div class="relative md:ml-auto">
                     <button id="more-filters-button" class="h-8 md:h-auto w-full md:w-auto px-2 md:px-3 py-1.5 rounded-md bg-gray-100 text-gray-700 text-[11px] font-semibold flex items-center justify-center hover:bg-gray-200 transition-colors">
-                        <span>More</span>
+                        <span data-t>More</span>
                         <svg class="w-3.5 h-3.5 ml-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
                         </svg>
@@ -138,7 +138,7 @@ body.modal-open {
 
                     <div id="more-filters-dropdown" class="hidden absolute right-0 mt-1.5 w-40 bg-white rounded-md shadow-lg py-1 z-20 border border-gray-200">
                         <a href="#" data-social="linkedin" class="social-filter-button flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors">
-                            <i class="ri-linkedin-box-fill text-blue-700 text-xs font-normal"></i>LinkedIn
+                            <i class="ri-linkedin-box-fill text-blue-700 text-xs font-normal"></i><span data-t>LinkedIn</span>
                         </a>
                         <a href="#" data-social="twitch" class="social-filter-button flex items-center gap-2.5 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100">
                             <img src="https://storage.perfectcdn.com/ed17j7/26xp9ng9n4ykf8u4.png" alt="Twitch" class="h-3.5 w-auto">Twitch
@@ -166,7 +166,7 @@ body.modal-open {
 
                 <button id="collapse-expand-all-button" class="col-span-4 h-8 md:h-auto w-full md:w-auto px-3 py-1.5 rounded-md bg-blue-100 text-blue-700 text-[11px] font-semibold flex items-center justify-center hover:bg-blue-200 transition-colors">
                     <i class="ri-arrow-down-s-line text-xs mr-1"></i>
-                    <span id="collapse-expand-text">Expand All</span>
+                    <span id="collapse-expand-text" data-t>Expand All</span>
                 </button>
             </div>
         </div>
@@ -174,8 +174,8 @@ body.modal-open {
         <!-- No Results Message -->
         <div id="no-results-message" class="hidden text-center py-8 px-4">
             <i class="ri-emotion-sad-line text-4xl text-gray-400"></i>
-            <h3 class="mt-3 text-base font-semibold text-gray-700">No Services Found</h3>
-            <p class="mt-1 text-xs text-gray-500">We couldn't find any services matching your search. Please try again.</p>
+            <h3 class="mt-3 text-base font-semibold text-gray-700" data-t>No Services Found</h3>
+            <p class="mt-1 text-xs text-gray-500" data-t>We couldn't find any services matching your search. Please try again.</p>
         </div>
 
         <!-- JSON Data for JavaScript -->
@@ -253,7 +253,7 @@ body.modal-open {
             
             <!-- End of List Message -->
             <div id="end-of-list" class="hidden text-center py-6">
-                <p class="text-xs text-gray-500">End</p>
+                <p class="text-xs text-gray-500" data-t>End</p>
             </div>
         </div>
     </div>
@@ -266,7 +266,7 @@ body.modal-open {
         <div class="p-3 border-b flex justify-between items-center">
             <h2 class="text-sm font-semibold text-gray-800 flex items-center gap-2">
                 <i class="ri-information-line text-blue-700 text-lg"></i>
-                Service Description
+                <span data-t>Service Description</span>
             </h2>
             <button id="modal-close-button" class="text-gray-500 hover:text-gray-800">
                 <i class="ri-close-line text-lg"></i>
@@ -286,7 +286,7 @@ body.modal-open {
                     <!-- Dynamic content here -->
                 </div>
                 <a href="#" id="modal-order-button" class="mt-4 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-full px-6 py-2 transition-colors flex items-center justify-center gap-1.5 w-full md:w-auto mx-auto">
-                    Order Now <i class="ri-shopping-cart-line"></i>
+                    <span data-t>Order Now</span> <i class="ri-shopping-cart-line"></i>
                 </a>
             </div>
         </div>

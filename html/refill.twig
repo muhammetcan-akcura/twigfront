@@ -133,7 +133,7 @@
                 <div class="p-4 {% if not loop.last %}border-b border-gray-200{% endif %}">
                     <div class="flex justify-between items-start mb-3">
                         <div>
-                            <h3 class="text-sm font-medium text-gray-900">Refill #{{ refill['id'] }}</h3>
+                            <h3 class="text-sm font-medium text-gray-900"><span data-t>Refill</span> #{{ refill['id'] }}</h3>
                             <p class="text-xs text-gray-500">{{ refill['date'] }}</p>
                         </div>
                         {% if refill['status'] == 'Pending' %}
@@ -165,13 +165,13 @@
                     </div>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Order ID:</span>
+                            <span class="text-gray-500" data-t>Order ID:</span>
                             <span class="text-blue-600 font-medium">
                                 <a href="{{ page_url('orders') }}?search={{ refill['order_id'] }}" class="hover:text-blue-800 transition-colors">{{ refill['order_id'] }}</a>
                             </span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Service:</span>
+                            <span class="text-gray-500" data-t>Service:</span>
                             <span class="text-gray-900">{{ refill['service'] }}</span>
                         </div>
                     </div>
@@ -181,7 +181,7 @@
                          <div class="flex items-start gap-3 text-gray-700">
                             <i class="ri-link text-lg text-gray-500 mt-1"></i>
                             <div>
-                                <div class="text-sm text-gray-600 font-medium">Link</div>
+                                <div class="text-sm text-gray-600 font-medium" data-t>Link</div>
                                 <a href="{{ refill['link'] }}" target="_blank" class="text-blue-600 break-all font-medium hover:underline">{{ refill['link'] }}</a>
                             </div>
                         </div>
@@ -205,7 +205,7 @@
                     {% if pagination['current'] != 1 %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['last'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&laquo;</span>
+                                <span aria-hidden="true" data-t>&laquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -234,7 +234,7 @@
                     {% if pagination['current'] < pagination['pages'] %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['next'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span aria-hidden="true" data-t>&raquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -248,9 +248,9 @@
     // Copy to clipboard function
     function copyToClipboard(text) {
         navigator.clipboard.writeText(text).then(function() {
-            showNotification('ID copied: ' + text, 'success');
+            showNotification(T('ID copied: {id}', { id: text }), 'success');
         }).catch(function(err) {
-            showNotification('Copy failed', 'error');
+            showNotification(T('Copy failed'), 'error');
         });
     }
 

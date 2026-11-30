@@ -23,14 +23,14 @@
                             {% endif %}
                             <div class="flex items-center">
                                 <span class="font-semibold text-gray-800">{{ ns }}</span>
-                                <button class="copy-btn ml-2 text-blue-500 hover:text-blue-600 transition-colors" data-copy-text="{{ ns }}" title="Copy"><i class="ri-file-copy-line"></i></button>
+                                <button class="copy-btn ml-2 text-blue-500 hover:text-blue-600 transition-colors" data-copy-text="{{ ns }}" title="Copy" data-t-title><i class="ri-file-copy-line"></i></button>
                             </div>
                         {% endfor %}
                     </div>
                 </div>
                 <div class="w-full md:w-auto">
                     <a href="#!" id="how-to-connect-btn" class="bg-blue-600 text-white font-bold py-3 px-5 rounded-[25px] hover:bg-blue-700 flex items-center justify-center text-sm w-full md:w-auto">
-                        <span>How to connect my domain?</span>
+                        <span data-t>How to connect my domain?</span>
                         <i class="ri-arrow-right-s-line ml-2"></i>
                     </a>
                 </div>
@@ -45,7 +45,7 @@
                         <div class="bg-blue-100 text-blue-500 rounded-full w-10 h-10 flex items-center justify-center mr-4">
                             <i class="ri-store-2-line text-xl"></i>
                         </div>
-                        <h2 class="text-lg font-bold text-gray-800">Child Panel Order</h2>
+                        <h2 class="text-lg font-bold text-gray-800" data-t>Child Panel Order</h2>
                     </div>
 
                     <form action="{{ page['url'] }}" method="post">
@@ -66,7 +66,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div>
                                 <label for="domain" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('child_panel.form.domain') }}</label>
-                                <input type="text" id="domain" name="CreateOrderForm[domain]" placeholder="example.com" value="{{ form['domain'] }}" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
+                                <input type="text" id="domain" name="CreateOrderForm[domain]" placeholder="example.com" data-t-ph value="{{ form['domain'] }}" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
                             </div>
                             <div>
                                 <label for="createorderform-currency" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('child_panel.form.currency') }}</label>
@@ -88,7 +88,7 @@
                                     </button>
                                     <div id="custom-select-dropdown" class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-[15px] shadow-lg hidden">
                                         <div class="p-2">
-                                            <input type="text" id="search-input" placeholder="Search..." class="w-full px-3 py-2 border border-gray-200 rounded-[15px] focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                            <input type="text" id="search-input" placeholder="Search..." data-t-ph class="w-full px-3 py-2 border border-gray-200 rounded-[15px] focus:outline-none focus:ring-1 focus:ring-blue-500">
                                         </div>
                                         <ul id="custom-options-list" class="max-h-60 overflow-y-auto">
                                             {% for currency in currenciesList %}
@@ -107,18 +107,18 @@
 
                         <div class="mb-6">
                             <label for="createorderform-username" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('child_panel.form.username') }}</label>
-                            <input type="text" id="createorderform-username" name="CreateOrderForm[username]" aria-required="true" value="{{ form['username'] }}" placeholder="Enter your admin username" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
+                            <input type="text" id="createorderform-username" name="CreateOrderForm[username]" aria-required="true" value="{{ form['username'] }}" placeholder="Enter your admin username" data-t-ph class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div class="relative">
                                 <label for="createorderform-password" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('child_panel.form.password') }}</label>
-                                <input type="password" id="createorderform-password" name="CreateOrderForm[password]" aria-required="true" placeholder="Enter your admin password" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 pr-10">
+                                <input type="password" id="createorderform-password" name="CreateOrderForm[password]" aria-required="true" placeholder="Enter your admin password" data-t-ph class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 pr-10">
                                 <i class="ri-eye-line absolute top-1/2 right-3 -translate-y-1/2 mt-3 cursor-pointer text-gray-400 toggle-password"></i>
                             </div>
                             <div class="relative">
                                 <label for="createorderform-password_confirm" class="block text-sm font-medium text-gray-700 mb-2">{{ lang('child_panel.form.confirm') }}</label>
-                                <input type="password" id="createorderform-password_confirm" name="CreateOrderForm[password_confirm]" aria-required="true" placeholder="Confirm your admin password" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 pr-10">
+                                <input type="password" id="createorderform-password_confirm" name="CreateOrderForm[password_confirm]" aria-required="true" placeholder="Confirm your admin password" data-t-ph class="w-full px-4 py-3 bg-white border border-gray-200 rounded-[15px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 pr-10">
                                 <i class="ri-eye-line absolute top-1/2 right-3 -translate-y-1/2 mt-3 cursor-pointer text-gray-400 toggle-password"></i>
                             </div>
                         </div>
@@ -149,7 +149,7 @@
         <!-- FAQ -->
         <div class="bg-white border border-gray-200 rounded-[20px] w-full mx-auto mb-8 overflow-hidden">
             <div class="px-6 md:px-8 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-800">Frequently Asked Questions</h3>
+                <h3 class="text-lg font-semibold text-gray-800" data-t>Frequently Asked Questions</h3>
             </div>
      
                   <div id="faq-container">
@@ -159,11 +159,11 @@
                                <div class="w-7 h-7 mr-4 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
                                   <i class="ri-add-line text-lg text-gray-500"></i>
                               </div>
-                              <span>What is a child panel?</span>
+                              <span data-t>What is a child panel?</span>
                           </button>
                           <div class="overflow-hidden max-h-0" style="transition: max-height 0.4s ease-in-out;">
                               <div class="p-5 pl-16 text-gray-600 text-sm">
-                                  <p>A child panel is a smaller, separate panel that you can rent from us to sell services to your own customers. It connects to our main panel for service delivery but allows you to have your own branding and user base.</p>
+                                  <p data-t>A child panel is a smaller, separate panel that you can rent from us to sell services to your own customers. It connects to our main panel for service delivery but allows you to have your own branding and user base.</p>
                               </div>
                           </div>
                       </div>
@@ -173,11 +173,11 @@
                                <div class="w-7 h-7 mr-4 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
                                   <i class="ri-add-line text-lg text-gray-500"></i>
                               </div>
-                              <span>How do I pay for the panel rental?</span>
+                              <span data-t>How do I pay for the panel rental?</span>
                           </button>
                           <div class="overflow-hidden max-h-0" style="transition: max-height 0.4s ease-in-out;">
                                <div class="p-5 pl-16 text-gray-600 text-sm">
-                                  <p>The monthly rental fee of $30.00 is automatically deducted from your main account balance on our platform. Please ensure you maintain a sufficient balance to avoid any disruption to your service.</p>
+                                  <p data-t>The monthly rental fee of $30.00 is automatically deducted from your main account balance on our platform. Please ensure you maintain a sufficient balance to avoid any disruption to your service.</p>
                               </div>
                           </div>
                       </div>
@@ -187,11 +187,11 @@
                                <div class="w-7 h-7 mr-4 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
                                   <i class="ri-add-line text-lg text-gray-500"></i>
                               </div>
-                              <span>Can I use my own domain?</span>
+                              <span data-t>Can I use my own domain?</span>
                           </button>
                           <div class="overflow-hidden max-h-0" style="transition: max-height 0.4s ease-in-out;">
                                <div class="p-5 pl-16 text-gray-600 text-sm">
-                                 <p>Yes, you must use your own domain. You will need to point your domain's nameservers to ns1.perfectdns.com and ns2.perfectdns.com. This allows your domain to display your child panel.</p>
+                                 <p data-t>Yes, you must use your own domain. You will need to point your domain's nameservers to ns1.perfectdns.com and ns2.perfectdns.com. This allows your domain to display your child panel.</p>
                               </div>
                           </div>
                       </div>
@@ -201,11 +201,11 @@
                                <div class="w-7 h-7 mr-4 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
                                   <i class="ri-add-line text-lg text-gray-500"></i>
                               </div>
-                              <span>Is there a contract or commitment?</span>
+                              <span data-t>Is there a contract or commitment?</span>
                           </button>
                           <div class="overflow-hidden max-h-0" style="transition: max-height 0.4s ease-in-out;">
                               <div class="p-5 pl-16 text-gray-600 text-sm">
-                                  <p>No, our child panel service is month-to-month. You can cancel at any time without any long-term commitment. The service will remain active until the end of your current paid billing period.</p>
+                                  <p data-t>No, our child panel service is month-to-month. You can cancel at any time without any long-term commitment. The service will remain active until the end of your current paid billing period.</p>
                               </div>
                           </div>
                       </div>
@@ -216,15 +216,15 @@
         <!-- Child Panel Rules -->
         <div class="bg-white border border-gray-200 rounded-[20px] w-full mx-auto mb-8 overflow-hidden">
             <div class="px-6 md:px-8 py-4 border-b border-gray-200">
-                <h2 class="text-lg font-semibold text-gray-800">Child Panel Rules</h2>
+                <h2 class="text-lg font-semibold text-gray-800" data-t>Child Panel Rules</h2>
             </div>
             <div class="p-6 md:p-8">
                 <ul class="list-disc list-inside space-y-3 text-gray-700 text-sm">
-                    <li>Child panels are intended for resale purposes only. You are responsible for managing and supporting your own clientele.</li>
-                    <li>Any form of fraudulent activity, spam, or abuse conducted through the child panel will result in immediate suspension and potential termination of your account.</li>
-                    <li>The monthly rental fee is automatically deducted from your account balance. Ensure you have sufficient funds to avoid service interruption.</li>
-                    <li>We are responsible for the main panel's functionality; however, you are responsible for any customizations or third-party integrations you add.</li>
-                    <li>We reserve the right to update the terms of service, features, and pricing for child panels with prior notice.</li>
+                    <li data-t>Child panels are intended for resale purposes only. You are responsible for managing and supporting your own clientele.</li>
+                    <li data-t>Any form of fraudulent activity, spam, or abuse conducted through the child panel will result in immediate suspension and potential termination of your account.</li>
+                    <li data-t>The monthly rental fee is automatically deducted from your account balance. Ensure you have sufficient funds to avoid service interruption.</li>
+                    <li data-t>We are responsible for the main panel's functionality; however, you are responsible for any customizations or third-party integrations you add.</li>
+                    <li data-t>We reserve the right to update the terms of service, features, and pricing for child panels with prior notice.</li>
                 </ul>
             </div>
         </div>
@@ -241,22 +241,22 @@
             <div class="bg-blue-100 text-blue-500 rounded-full w-12 h-12 flex items-center justify-center mr-4">
                 <i class="ri-server-line text-2xl"></i>
             </div>
-            <h3 class="text-xl font-bold text-gray-800">How to Connect Your Domain</h3>
+            <h3 class="text-xl font-bold text-gray-800" data-t>How to Connect Your Domain</h3>
         </div>
-        <p class="text-gray-600 mb-5">
+        <p class="text-gray-600 mb-5" data-t>
             To connect your domain, you need to change its nameservers at your domain registrar (the company you bought the domain from). Please update them to the following:
         </p>
         <div class="space-y-3">
             <div class="bg-gray-100 rounded-lg p-4">
-                <p class="font-mono text-gray-800 text-center tracking-wider">ns1.perfectdns.com</p>
+                <p class="font-mono text-gray-800 text-center tracking-wider" data-t>ns1.perfectdns.com</p>
             </div>
             <div class="bg-gray-100 rounded-lg p-4">
-                <p class="font-mono text-gray-800 text-center tracking-wider">ns2.perfectdns.com</p>
+                <p class="font-mono text-gray-800 text-center tracking-wider" data-t>ns2.perfectdns.com</p>
             </div>
         </div>
         <p class="text-sm text-gray-500 mt-6">
             <i class="ri-information-line align-middle"></i>
-            DNS changes can take up to 24-48 hours to propagate. If you have any questions, please contact your domain registrar's support.
+            <span data-t>DNS changes can take up to 24-48 hours to propagate. If you have any questions, please contact your domain registrar's support.</span>
         </p>
     </div>
 </div>

@@ -86,7 +86,7 @@
                             <th class="px-2 xl:px-3 py-2 text-left text-[9.5px] xl:text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider">{{ lang('orders.quantity') }}</th>
                             <th class="px-2 xl:px-3 py-2 text-left text-[9.5px] xl:text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider">{{ lang('orders.service') }}</th>
                             <th class="px-2 xl:px-3 py-2 text-center text-[9.5px] xl:text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider {% if task != 1 %}rounded-tr-[14px]{% endif %}">{{ lang('orders.status') }}</th>
-                            {% if task == 1 %}<th class="px-2 xl:px-3 py-2 text-center text-[9.5px] xl:text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider rounded-tr-[14px]">&nbsp;</th>{% endif %}
+                            {% if task == 1 %}<th class="px-2 xl:px-3 py-2 text-center text-[9.5px] xl:text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider rounded-tr-[14px]" data-t>&nbsp;</th>{% endif %}
                         </tr>
 
                         <!-- Inline Bulk Selection Header (1+ selected) -->
@@ -97,37 +97,37 @@
                                         <input type="checkbox" class="select-all-orders-cb w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer" aria-label="Select all orders">
                                     </label>
                                     <div class="orders-bulk-count inline-flex items-center px-3 py-1 border-r border-gray-300 bg-white text-[11.5px] text-gray-700 font-normal whitespace-nowrap select-none">
-                                        <span class="selected-orders-label">0 orders selected</span>
+                                        <span class="selected-orders-label" data-t>0 orders selected</span>
                                     </div>
                                     <div class="relative inline-flex" data-actions-dropdown>
                                         <button type="button" class="orders-actions-toggle inline-flex items-center gap-1 px-2.5 py-1 bg-white hover:bg-gray-50 text-[11.5px] font-medium text-gray-800 rounded-r-[4px] transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="true" aria-expanded="false">
-                                            <span>Actions</span>
+                                            <span data-t>Actions</span>
                                             <i class="ri-arrow-down-s-fill text-xs text-gray-700 leading-none"></i>
                                         </button>
                                         <div class="orders-actions-menu hidden absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50 text-left font-normal">
                                             <button type="button" data-copy-type="id" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                                <span>Copy Order ID</span>
+                                                <span data-t>Copy Order ID</span>
                                                 <i class="ri-file-copy-line text-gray-400 text-xs"></i>
                                             </button>
                                             <button type="button" data-copy-type="link" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                                <span>Copy Link</span>
+                                                <span data-t>Copy Link</span>
                                                 <i class="ri-link text-gray-400 text-xs"></i>
                                             </button>
                                             <button type="button" data-copy-type="service_id" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                                <span>Copy Service ID</span>
+                                                <span data-t>Copy Service ID</span>
                                                 <i class="ri-price-tag-3-line text-gray-400 text-xs"></i>
                                             </button>
                                             <button type="button" data-copy-type="service_name" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                                <span>Copy Service Name</span>
+                                                <span data-t>Copy Service Name</span>
                                                 <i class="ri-stack-line text-gray-400 text-xs"></i>
                                             </button>
                                             <button type="button" data-copy-type="service_full" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                                <span>Copy ID + Service Name</span>
+                                                <span data-t>Copy ID + Service Name</span>
                                                 <i class="ri-list-check text-gray-400 text-xs"></i>
                                             </button>
                                             <div class="orders-actions-divider border-t border-gray-100 my-1"></div>
                                             <button type="button" data-bulk-clear class="w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-red-600 hover:bg-red-50 transition-colors">
-                                                <span>Unselect all</span>
+                                                <span data-t>Unselect all</span>
                                                 <i class="ri-close-line text-xs"></i>
                                             </button>
                                         </div>
@@ -189,7 +189,7 @@
                                     <span class="st-dot"></span>
                                     <span class="st-text">{{ order['status'] }}</span>
                                 </span>
-                                {% if st == 'partial' and order['remains'] != '' %}<div class="st-remains">{{ order['remains'] }} left</div>{% endif %}
+                                {% if st == 'partial' and order['remains'] != '' %}<div class="st-remains" data-remains="{{ order['remains'] }}">{{ order['remains'] }} left</div>{% endif %}
                                 {% if order['cancelReason'] %}<i class="fas fa-comment-alt-lines ml-1 text-[10px]" data-toggle="tooltip" data-placement="top" title="{{ order['cancelReason'] }}"></i>{% endif %}
                             </td>
                             {% if task == 1 %}
@@ -236,7 +236,7 @@
                     <div id="mobile-orders-head-default">
                         <label class="orders-select-box inline-flex items-center gap-2 px-2 py-1 bg-white border border-gray-300 rounded-[5px] cursor-pointer text-[11px] font-medium text-gray-700">
                             <input type="checkbox" class="select-all-orders-cb w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer" aria-label="Select all orders">
-                            <span>Select all</span>
+                            <span data-t>Select all</span>
                         </label>
                     </div>
                     <div id="mobile-orders-head-bulk" class="hidden">
@@ -245,37 +245,37 @@
                                 <input type="checkbox" class="select-all-orders-cb w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer" aria-label="Select all orders">
                             </label>
                             <div class="orders-bulk-count inline-flex items-center px-2.5 py-1 border-r border-gray-300 bg-white text-[11.5px] text-gray-700 font-normal whitespace-nowrap select-none">
-                                <span class="selected-orders-label">0 orders selected</span>
+                                <span class="selected-orders-label" data-t>0 orders selected</span>
                             </div>
                             <div class="relative inline-flex" data-actions-dropdown>
                                 <button type="button" class="orders-actions-toggle inline-flex items-center gap-1 px-2.5 py-1 bg-white hover:bg-gray-50 text-[11.5px] font-medium text-gray-800 rounded-r-[4px] transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="true" aria-expanded="false">
-                                    <span>Actions</span>
+                                    <span data-t>Actions</span>
                                     <i class="ri-arrow-down-s-fill text-xs text-gray-700 leading-none"></i>
                                 </button>
                                 <div class="orders-actions-menu hidden absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50 text-left font-normal">
                                     <button type="button" data-copy-type="id" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                        <span>Copy Order ID</span>
+                                        <span data-t>Copy Order ID</span>
                                         <i class="ri-file-copy-line text-gray-400 text-xs"></i>
                                     </button>
                                     <button type="button" data-copy-type="link" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                        <span>Copy Link</span>
+                                        <span data-t>Copy Link</span>
                                         <i class="ri-link text-gray-400 text-xs"></i>
                                     </button>
                                     <button type="button" data-copy-type="service_id" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                        <span>Copy Service ID</span>
+                                        <span data-t>Copy Service ID</span>
                                         <i class="ri-price-tag-3-line text-gray-400 text-xs"></i>
                                     </button>
                                     <button type="button" data-copy-type="service_name" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                        <span>Copy Service Name</span>
+                                        <span data-t>Copy Service Name</span>
                                         <i class="ri-stack-line text-gray-400 text-xs"></i>
                                     </button>
                                     <button type="button" data-copy-type="service_full" class="bulk-copy-btn w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
-                                        <span>Copy ID + Service Name</span>
+                                        <span data-t>Copy ID + Service Name</span>
                                         <i class="ri-list-check text-gray-400 text-xs"></i>
                                     </button>
                                     <div class="orders-actions-divider border-t border-gray-100 my-1"></div>
                                     <button type="button" data-bulk-clear class="w-full flex items-center justify-between px-3 py-1.5 text-[11.5px] text-red-600 hover:bg-red-50 transition-colors">
-                                        <span>Unselect all</span>
+                                        <span data-t>Unselect all</span>
                                         <i class="ri-close-line text-xs"></i>
                                     </button>
                                 </div>
@@ -297,7 +297,7 @@
                                 data-service-name="{{ order['service'] }}"
                                 data-order-link="{{ order['link'] }}"
                             >
-                            <span>Select</span>
+                            <span data-t>Select</span>
                         </label>
                         <div class="bg-blue-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
                             ID: {{ order['id'] }}
@@ -316,7 +316,7 @@
                     <div class="flex justify-center items-center flex-wrap gap-y-2 mb-2.5">
                         <div class="flex items-center border border-gray-300 px-3 py-1.5 text-xs rounded-full">
                             <i class="ri-money-dollar-circle-line text-green-600 mr-1.5 text-sm"></i>
-                            <span class="text-gray-600 font-medium">Charge:</span>
+                            <span class="text-gray-600 font-medium" data-t>Charge:</span>
                             <span class="text-gray-900 font-bold ml-1">{{ order['charge'] }}</span>
                         </div>
                         {% set stTxt = order['status']|lower|trim %}
@@ -340,14 +340,14 @@
                             <div class="flex items-center gap-2 text-gray-700">
                                 <i class="ri-play-line text-sm text-gray-500"></i>
                                 <div>
-                                    <div class="text-[11px] text-gray-600 font-medium">Start</div>
+                                    <div class="text-[11px] text-gray-600 font-medium" data-t>Start</div>
                                     <div class="font-bold text-gray-900 text-xs">{% if order['start_count'] != '' %}{{ order['start_count'] }}{% else %}-{% endif %}</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 text-gray-700">
                                 <i class="ri-pie-chart-line text-sm text-gray-500"></i>
                                 <div>
-                                    <div class="text-[11px] text-gray-600 font-medium">Remains</div>
+                                    <div class="text-[11px] text-gray-600 font-medium" data-t>Remains</div>
                                     <div class="font-bold text-gray-900 text-xs">{% if order['remains'] != '' %}{{ order['remains'] }}{% else %}-{% endif %}</div>
                                 </div>
                             </div>
@@ -356,14 +356,14 @@
                             <div class="flex items-center gap-2 text-gray-700">
                                 <i class="ri-calendar-2-line text-sm text-gray-500"></i>
                                 <div>
-                                    <div class="text-[11px] text-gray-600 font-medium">Date</div>
+                                    <div class="text-[11px] text-gray-600 font-medium" data-t>Date</div>
                                     <div class="font-bold text-gray-900 text-[11px]">{{ order['date'] }}</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 text-gray-700">
                                 <i class="ri-hashtag text-sm text-gray-500"></i>
                                 <div>
-                                    <div class="text-[11px] text-gray-600 font-medium">Quantity</div>
+                                    <div class="text-[11px] text-gray-600 font-medium" data-t>Quantity</div>
                                     <div class="font-bold text-gray-900 text-xs">{{ order['quantity'] }}</div>
                                 </div>
                             </div>
@@ -375,7 +375,7 @@
                         <div class="flex items-start gap-2 text-gray-700">
                             <i class="ri-link text-sm text-gray-500 mt-0.5"></i>
                             <div class="min-w-0 flex-1">
-                                <div class="text-[11px] text-gray-600 font-medium">Link</div>
+                                <div class="text-[11px] text-gray-600 font-medium" data-t>Link</div>
                                 <a href="{{ order['link'] }}" target="_blank" class="text-blue-600 text-xs break-all font-medium hover:underline">{{ order['link'] }}</a>
                             </div>
                         </div>
@@ -422,7 +422,7 @@
                     {% if pagination['current'] != 1 %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['last'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&laquo;</span>
+                                <span aria-hidden="true" data-t>&laquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -451,7 +451,7 @@
                     {% if pagination['current'] < pagination['pages'] %}
                         <li>
                             <a href="{{ page['url'] }}/{{ status }}/{{ pagination['next'] }}{{ params }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span aria-hidden="true" data-t>&raquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -462,6 +462,7 @@
 </div>
 
 <script>
+    var T = window.T || function(s, v) { return String(s).replace(/\{(\w+)\}/g, function(m, k) { return v && v[k] !== undefined ? v[k] : m; }); };
     function writeTextToClipboard(text, successMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function() {
@@ -486,7 +487,7 @@
             document.execCommand('copy');
             showNotification(successMsg, 'success');
         } catch (err) {
-            showNotification('Copy failed', 'error');
+            showNotification(T('Copy failed'), 'error');
         }
         document.body.removeChild(ta);
     }
@@ -549,6 +550,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        // Translate "X left" under Partial badges
+        document.querySelectorAll('.st-remains[data-remains]').forEach(function(el) {
+            el.textContent = T('{n} left', { n: el.getAttribute('data-remains') });
+        });
+
         // Set service icons
         const serviceCells = document.querySelectorAll('[data-service-name]');
         serviceCells.forEach(cell => {
@@ -601,7 +607,7 @@
         function syncSelectionUI() {
             const count = selectedOrders.size;
             const hasSelection = count > 0;
-            const labelText = `${count} ${count === 1 ? 'order' : 'orders'} selected`;
+            const labelText = count === 1 ? T('{n} order selected', { n: count }) : T('{n} orders selected', { n: count });
 
             selectedLabels.forEach(el => {
                 el.textContent = labelText;
@@ -738,22 +744,22 @@
 
                 if (copyType === 'id') {
                     textToCopy = orderedItems.map(o => o.id).join(', ');
-                    label = `${orderedItems.length} Order ID copied`;
+                    label = T('{n} Order ID copied', { n: orderedItems.length });
                 } else if (copyType === 'link') {
                     textToCopy = orderedItems.map(o => o.link).filter(Boolean).join('\n');
-                    label = `${orderedItems.length} Link copied`;
+                    label = T('{n} Link copied', { n: orderedItems.length });
                 } else if (copyType === 'service_id') {
                     const uniqueServiceIds = Array.from(new Set(orderedItems.map(o => o.serviceId).filter(Boolean)));
                     textToCopy = uniqueServiceIds.join(', ');
-                    label = `${uniqueServiceIds.length} Service ID copied`;
+                    label = T('{n} Service ID copied', { n: uniqueServiceIds.length });
                 } else if (copyType === 'service_name') {
                     const uniqueNames = Array.from(new Set(orderedItems.map(o => o.serviceName).filter(Boolean)));
                     textToCopy = uniqueNames.join('\n');
-                    label = `${uniqueNames.length} Service Name copied`;
+                    label = T('{n} Service Name copied', { n: uniqueNames.length });
                 } else if (copyType === 'service_full') {
                     const uniqueFull = Array.from(new Set(orderedItems.map(o => `${o.serviceId} - ${o.serviceName}`.trim())));
                     textToCopy = uniqueFull.join('\n');
-                    label = `${uniqueFull.length} Service copied`;
+                    label = T('{n} Service copied', { n: uniqueFull.length });
                 }
 
                 closeAllActionMenus();

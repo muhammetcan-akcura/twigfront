@@ -84,7 +84,7 @@
                         <div>
                             <h3 class="text-sm font-medium text-gray-900">
                                 <a href="{{ page_url('orders') }}?search={{ refund['order_id'] }}" class="text-blue-600 hover:text-blue-800 transition-colors">
-                                    Order #{{ refund['order_id'] }}
+                                    <span data-t>Order</span> #{{ refund['order_id'] }}
                                 </a>
                             </h3>
                             <p class="text-xs text-gray-500">{{ refund['date'] }}</p>
@@ -95,11 +95,11 @@
                     </div>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Amount:</span>
+                            <span class="text-gray-500" data-t>Amount:</span>
                             <span class="text-green-600 font-bold">{{ refund['amount'] }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Status:</span>
+                            <span class="text-gray-500" data-t>Status:</span>
                             <span class="text-gray-900">{{ refund['order_status_name'] }}</span>
                         </div>
                     </div>
@@ -122,7 +122,7 @@
                     {% if pagination['current'] != 1 %}
                         <li>
                             <a href="{{ page['url'] }}?order_status={{ order_status }}&page={{ pagination['last'] }}{% if search %}&search={{ search }}{% endif %}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&laquo;</span>
+                                <span aria-hidden="true" data-t>&laquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -151,7 +151,7 @@
                     {% if pagination['current'] < pagination['pages'] %}
                         <li>
                             <a href="{{ page['url'] }}?order_status={{ order_status }}&page={{ pagination['next'] }}{% if search %}&search={{ search }}{% endif %}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span aria-hidden="true" data-t>&raquo;</span>
                             </a>
                         </li>
                     {% endif %}
@@ -165,9 +165,9 @@
     // Copy to clipboard function
     function copyToClipboard(text) {
         navigator.clipboard.writeText(text).then(function() {
-            showNotification('ID copied: ' + text, 'success');
+            showNotification(T('ID copied: {id}', { id: text }), 'success');
         }).catch(function(err) {
-            showNotification('Copy failed', 'error');
+            showNotification(T('Copy failed'), 'error');
         });
     }
 
