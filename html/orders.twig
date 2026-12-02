@@ -178,12 +178,12 @@
                             <td class="px-1.5 xl:px-2.5 py-2.5 text-center">
                                 {% set stTxt = order['status']|lower|trim %}
                                 {% set st = 'default' %}
-                                {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt %}{% set st = 'pending' %}
-                                {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt %}{% set st = 'inprogress' %}
-                                {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt %}{% set st = 'processing' %}
-                                {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt %}{% set st = 'completed' %}
-                                {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt %}{% set st = 'partial' %}
-                                {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt %}{% set st = 'canceled' %}
+                                {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt or '대기' in stTxt or 'oczek' in stTxt or '保留' in stTxt or '待機' in stTxt or 'pendiente' in stTxt or 'लंबित' in stTxt or 'en attente' in stTxt or 'انتظار' in stTxt %}{% set st = 'pending' %}
+                                {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt or '진행' in stTxt or 'w trakcie' in stTxt or 'w toku' in stTxt or '進行' in stTxt or 'en curso' in stTxt or 'en progreso' in stTxt or 'प्रगति' in stTxt or 'en cours' in stTxt or 'قيد التنفيذ' in stTxt %}{% set st = 'inprogress' %}
+                                {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt or '처리' in stTxt or 'przetw' in stTxt or '処理' in stTxt or 'procesando' in stTxt or 'प्रोसेस' in stTxt or 'traitement' in stTxt or 'معالجة' in stTxt %}{% set st = 'processing' %}
+                                {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt or '완료' in stTxt or 'zrealiz' in stTxt or 'ukończ' in stTxt or 'zakończ' in stTxt or '完了' in stTxt or 'completad' in stTxt or 'पूरा' in stTxt or 'पूर्ण' in stTxt or 'termin' in stTxt or 'مكتمل' in stTxt %}{% set st = 'completed' %}
+                                {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt or '부분' in stTxt or 'częściow' in stTxt or 'parcial' in stTxt or 'आंशिक' in stTxt or 'partiel' in stTxt or 'جزئي' in stTxt %}{% set st = 'partial' %}
+                                {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt or '취소' in stTxt or '환불' in stTxt or 'anul' in stTxt or 'zwrot' in stTxt or 'キャンセル' in stTxt or '返金' in stTxt or 'cancelad' in stTxt or 'reembols' in stTxt or 'रद्द' in stTxt or 'रिफंड' in stTxt or 'annul' in stTxt or 'rembours' in stTxt or 'ملغ' in stTxt or 'استرداد' in stTxt %}{% set st = 'canceled' %}
                                 {% endif %}
                                 <span class="st-badge st-{{ st }}" title="{{ order['status'] }}">
                                     <span class="st-dot"></span>
@@ -321,12 +321,12 @@
                         </div>
                         {% set stTxt = order['status']|lower|trim %}
                         {% set st = 'default' %}
-                        {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt %}{% set st = 'pending' %}
-                        {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt %}{% set st = 'inprogress' %}
-                        {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt %}{% set st = 'processing' %}
-                        {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt %}{% set st = 'completed' %}
-                        {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt %}{% set st = 'partial' %}
-                        {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt %}{% set st = 'canceled' %}
+                        {% if stTxt == stL.pending or 'pending' in stTxt or 'bekle' in stTxt or '待' in stTxt or 'ожида' in stTxt or '대기' in stTxt or 'oczek' in stTxt or '保留' in stTxt or '待機' in stTxt or 'pendiente' in stTxt or 'लंबित' in stTxt or 'en attente' in stTxt or 'انتظار' in stTxt %}{% set st = 'pending' %}
+                        {% elseif stTxt == stL.inprogress or 'progress' in stTxt or 'devam' in stTxt or '进行' in stTxt or 'в процессе' in stTxt or 'в работе' in stTxt or '진행' in stTxt or 'w trakcie' in stTxt or 'w toku' in stTxt or '進行' in stTxt or 'en curso' in stTxt or 'en progreso' in stTxt or 'प्रगति' in stTxt or 'en cours' in stTxt or 'قيد التنفيذ' in stTxt %}{% set st = 'inprogress' %}
+                        {% elseif stTxt == stL.processing or 'process' in stTxt or 'işlen' in stTxt or '处理' in stTxt or 'обработ' in stTxt or '처리' in stTxt or 'przetw' in stTxt or '処理' in stTxt or 'procesando' in stTxt or 'प्रोसेस' in stTxt or 'traitement' in stTxt or 'معالجة' in stTxt %}{% set st = 'processing' %}
+                        {% elseif stTxt == stL.completed or 'complet' in stTxt or 'tamam' in stTxt or '完成' in stTxt or 'выполн' in stTxt or '완료' in stTxt or 'zrealiz' in stTxt or 'ukończ' in stTxt or 'zakończ' in stTxt or '完了' in stTxt or 'completad' in stTxt or 'पूरा' in stTxt or 'पूर्ण' in stTxt or 'termin' in stTxt or 'مكتمل' in stTxt %}{% set st = 'completed' %}
+                        {% elseif stTxt == stL.partial or 'partial' in stTxt or 'kısmi' in stTxt or '部分' in stTxt or 'частич' in stTxt or '부분' in stTxt or 'częściow' in stTxt or 'parcial' in stTxt or 'आंशिक' in stTxt or 'partiel' in stTxt or 'جزئي' in stTxt %}{% set st = 'partial' %}
+                        {% elseif stTxt == stL.canceled or 'cancel' in stTxt or 'iptal' in stTxt or 'refund' in stTxt or 'fail' in stTxt or '取消' in stTxt or '退款' in stTxt or 'отмен' in stTxt or '취소' in stTxt or '환불' in stTxt or 'anul' in stTxt or 'zwrot' in stTxt or 'キャンセル' in stTxt or '返金' in stTxt or 'cancelad' in stTxt or 'reembols' in stTxt or 'रद्द' in stTxt or 'रिफंड' in stTxt or 'annul' in stTxt or 'rembours' in stTxt or 'ملغ' in stTxt or 'استرداد' in stTxt %}{% set st = 'canceled' %}
                         {% endif %}
                         <span class="st-badge st-badge-lg st-{{ st }} ml-2">
                             <span class="st-dot"></span>
@@ -771,146 +771,4 @@
     });
 </script>
 
-<style>
-/* Orders page: 10% bigger on desktop, layout unchanged */
-@media (min-width: 1024px) {
-    .orders-page { zoom: 1.1; }
-    /* Sticky table header: keep it right under the 72px top bar despite the zoom */
-    .orders-page .orders-desktop-table thead { top: calc(72px / 1.1) !important; }
-}
-
-/* ===== Order status badges: soft tint + colored dot, one color per status ===== */
-.st-badge {
-    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-    padding: 3px 9px 3px 8px; border-radius: 999px;
-    font-size: 10.5px; font-weight: 600; line-height: 1.4; white-space: nowrap;
-    border: 1px solid transparent;
-}
-.st-badge .st-text { overflow: hidden; text-overflow: ellipsis; }
-.st-badge .st-dot { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; background: currentColor; }
-.st-badge-lg { font-size: 12px; padding: 5px 11px 5px 10px; }
-.st-remains { margin-top: 3px; font-size: 10px; font-weight: 500; color: #9a3412; }
-
-.st-pending    { background: #fffbeb; border-color: #fde68a; color: #b45309; }
-.st-inprogress { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
-.st-processing { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
-.st-completed  { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
-.st-partial    { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
-.st-canceled   { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-.st-default    { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
-
-/* Live statuses get a soft pulsing dot */
-.st-inprogress .st-dot, .st-processing .st-dot, .st-pending .st-dot { animation: st-pulse 1.8s ease-in-out infinite; }
-@keyframes st-pulse { 0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 0 3px transparent; opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .st-badge .st-dot { animation: none !important; } }
-
-html.dark-mode .st-pending    { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.30); color: #fbbf24; }
-html.dark-mode .st-inprogress { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.30); color: #93c5fd; }
-html.dark-mode .st-processing { background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.32); color: #c4b5fd; }
-html.dark-mode .st-completed  { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.30); color: #6ee7b7; }
-html.dark-mode .st-partial    { background: rgba(249,115,22,.12); border-color: rgba(249,115,22,.30); color: #fdba74; }
-html.dark-mode .st-canceled   { background: rgba(239,68,68,.12);  border-color: rgba(239,68,68,.30);  color: #fca5a5; }
-html.dark-mode .st-default    { background: #1e293b; border-color: #334155; color: #cbd5e1; }
-html.dark-mode .st-remains    { color: #fdba74; }
-
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hide {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-/* Fixed column sizing that scales cleanly from 1024px laptops up to 2560px+ monitors (~25% compact scale) */
-.orders-desktop-table .col-select { width: 36px; }
-.orders-desktop-table .col-id     { width: 78px; }
-.orders-desktop-table .col-link   { width: 22%; }
-.orders-desktop-table .col-charge { width: 70px; }
-.orders-desktop-table .col-start  { width: 76px; }
-.orders-desktop-table .col-qty    { width: 66px; }
-.orders-desktop-table .col-service{ width: auto; }
-.orders-desktop-table .col-status { width: 100px; }
-.orders-desktop-table .col-action { width: 86px; }
-
-@media (min-width: 1280px) {
-    .orders-desktop-table .col-select { width: 36px; }
-    .orders-desktop-table .col-id     { width: 92px; }
-    .orders-desktop-table .col-link   { width: 25%; }
-    .orders-desktop-table .col-charge { width: 82px; }
-    .orders-desktop-table .col-start  { width: 90px; }
-    .orders-desktop-table .col-qty    { width: 76px; }
-    .orders-desktop-table .col-status { width: 116px; }
-    .orders-desktop-table .col-action { width: 100px; }
-}
-
-@media (min-width: 1536px) {
-    .orders-desktop-table .col-link   { width: 28%; }
-}
-
-/* Keep bottom corners rounded without overflow-hidden (so Actions dropdown never clips) */
-.orders-desktop-table tbody tr:last-child td:first-child {
-    border-bottom-left-radius: 14px;
-}
-.orders-desktop-table tbody tr:last-child td:last-child {
-    border-bottom-right-radius: 14px;
-}
-
-/* Selected row highlight */
-.order-item-row.order-row-selected {
-    background-color: rgba(239, 246, 255, 0.85) !important;
-}
-
-/* Dark Mode Overrides */
-html.dark-mode .orders-status-tab {
-    color: #94a3b8 !important;
-}
-html.dark-mode .orders-status-tab:hover {
-    background-color: #1e293b !important;
-    color: #60a5fa !important;
-}
-html.dark-mode #orders-search-group {
-    background-color: #0f172a !important;
-    border-color: #1f2a3c !important;
-}
-html.dark-mode #orders-search-group:focus-within {
-    border-color: #3b82f6 !important;
-}
-html.dark-mode .orders-select-box,
-html.dark-mode .orders-bulk-group,
-html.dark-mode .orders-bulk-check,
-html.dark-mode .orders-bulk-count,
-html.dark-mode .orders-actions-toggle {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
-    color: #e2e8f0 !important;
-}
-html.dark-mode .orders-actions-toggle:hover,
-html.dark-mode .orders-bulk-check:hover {
-    background-color: #273549 !important;
-}
-html.dark-mode .orders-actions-toggle i {
-    color: #cbd5e1 !important;
-}
-html.dark-mode .orders-actions-menu {
-    background-color: #111827 !important;
-    border-color: #334155 !important;
-}
-html.dark-mode .orders-actions-menu .bulk-copy-btn {
-    color: #e2e8f0 !important;
-}
-html.dark-mode .orders-actions-menu .bulk-copy-btn:hover {
-    background-color: rgba(59, 130, 246, 0.16) !important;
-    color: #93c5fd !important;
-}
-html.dark-mode .orders-actions-divider {
-    border-color: #1f2a3c !important;
-}
-html.dark-mode .order-item-row.order-row-selected {
-    background-color: rgba(59, 130, 246, 0.14) !important;
-}
-html.dark-mode .orders-service-badge {
-    background-color: rgba(59, 130, 246, 0.15) !important;
-    border-color: rgba(59, 130, 246, 0.35) !important;
-    color: #93c5fd !important;
-}
-</style>
+<link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/orders.css?v=1">

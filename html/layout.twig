@@ -12,11 +12,6 @@
 			<link rel="shortcut icon" type="image/ico" href="{{ site['favicon'] }}"/>
 		{% endif %}
 
-		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-		<!--[if lt IE 9]>
-		  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-		  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-		  <![endif]-->
 		{{ site['custom_header'] }}
 
 
@@ -27,6 +22,16 @@
 			window.modules = {};
 		</script>
 		<meta name="t-probe" content="{{ lang('signin.title') }} {{ lang('general.search.placeholder') }}">
+    {# ---- Translation pack: only the visitor's language is downloaded (cached by the browser) ----
+         Files: https://stellular-entremet-72cec4.netlify.app/i18n/<lang>.js
+         After editing a pack, upload it and raise I18N_VER so browsers fetch the new copy. #}
+    {% set I18N_VER = '1' %}
+    {% set TW_VER = '1' %}{# raise after uploading a rebuilt tw.css #}
+    {% set i18nLang = (user['lang']|default(site['iso_lang_code']|default('')))|lower|slice(0, 2) %}
+    {% if i18nLang == 'cn' %}{% set i18nLang = 'zh' %}{% elseif i18nLang == 'br' or i18nLang == 'bp' %}{% set i18nLang = 'pt' %}{% elseif i18nLang == 'kr' %}{% set i18nLang = 'ko' %}{% elseif i18nLang == 'jp' %}{% set i18nLang = 'ja' %}{% endif %}
+    {% if i18nLang in ['zh', 'pt', 'ko', 'pl', 'tr', 'ja', 'es', 'hi', 'ru', 'fr', 'ar', 'de'] %}
+    <script src="https://stellular-entremet-72cec4.netlify.app/i18n/{{ i18nLang }}.js?v={{ I18N_VER }}"></script>
+    {% endif %}
     <!-- ================= SITE TRANSLATIONS (hand-written texts) =================
          HOW IT WORKS
            - In templates mark a text:            <span data-t>Copy Order ID</span>
@@ -35,957 +40,375 @@
            - In JavaScript:                       T('Copy failed')   /   T('{n} orders selected', { n: 3 })
            - The English text itself is the key. Missing key = English stays.
          ADD A NEW LANGUAGE
-           Copy the "zh" block below, rename it (e.g. "ko", "ru", "tr") and translate the values.
+           Copy a file in the CDN's i18n/ folder (e.g. de.js -> it.js), set "lang" and translate the values,
+           then add the code to the language list in the "i18nLang in" line above.
            Language is taken from <html lang="..">, or detected from the panel's own menu texts.
          ========================================================================= -->
     <script>
     (function() {
-        var I18N = {
-            zh: {
-                /* ---- Layout: navbar / sidebar / mobile bar ---- */
-                'Home': '首页',
-                'This is a page with': '当前页面：',
-                'Balance': '余额',
-                'Online': '在线',
-                'Account Settings': '账户设置',
-                'Account Benefits': '账户权益',
-                'Child Panel': '子面板',
-                'Logout': '退出登录',
-                'Search currency...': '搜索货币...',
-                'No currency found': '未找到货币',
-                'Tools': '工具',
-                'Notifications': '通知',
-                'Extras': '更多服务',
-                'Website Design': '网站设计',
-                'SMM Panel Design': 'SMM 面板设计',
-                'WordPress - Custom Web Development': 'WordPress - 定制网站开发',
-                'Child Panel - Custom Web Development': '子面板 - 定制网站开发',
-                'WhatsApp/Telegram CRM': 'WhatsApp/Telegram 客户管理',
-                'New Order': '新订单',
-                'Orders': '订单',
-                'Add Funds': '充值',
-                'Services': '服务',
-                'More': '更多',
-                'Menu': '菜单',
-                'Close': '关闭',
+        // Translations live on the CDN, one file per language (i18n/<lang>.js). Only the visitor's language is loaded.
+        var PACK = window.SMM_I18N || null;
+        var PACK_LANG = PACK && PACK.lang ? String(PACK.lang) : '';
+        var I18N = {};
+        if (PACK_LANG && PACK.dict) I18N[PACK_LANG] = PACK.dict;
+        var SMM_PHRASES = (PACK && PACK.phrases) || {};
+        var SMM_WORDS = (PACK && PACK.words) || {};
 
-                /* ---- Page titles sent by the panel (breadcrumb) ---- */
-                'Blog': '博客',
-                'Signin': '登录',
-                'Signup': '注册',
-                'Reset password': '重置密码',
-                'Set new password': '设置新密码',
-                'Confirm email': '确认邮箱',
-                'Two-factor authentication': '双重验证',
-                '2FA': '双重验证',
-                'API': 'API',
-                'Embed tools': '嵌入工具',
-                'Accountbenefits': '账户权益',
-                'Notification': '通知',
-                'Exclusive SMM Services': '服务',
-                'Mass order': '批量订单',
-                'Mass Order': '批量订单',
-                'Tickets': '工单',
-                'Ticket': '工单',
-                'View ticket': '查看工单',
-                'Subscriptions': '订阅',
-                'Drip-feed': '渐进式投放',
-                'Refunds': '退款',
-                'Refill': '补充',
-                'Affiliates': '联盟',
-                'Updates': '更新',
-                'Account': '账户',
-                'Create Invoice': '创建发票',
-                'Recommended services': '推荐服务',
+        /* ---- Dynamic SMM Service Name, Category & Description Phrase Rules (zh & pt) ---- */
+        var SMM_PHRASE_PAIRS = Object.keys(SMM_PHRASES).map(function(k) { return [k]; });
 
-                /* ---- Orders ---- */
-                'Actions': '操作',
-                'Copy Order ID': '复制订单ID',
-                'Copy Link': '复制链接',
-                'Copy Service ID': '复制服务ID',
-                'Copy Service Name': '复制服务名称',
-                'Copy ID + Service Name': '复制ID + 服务名称',
-                'Unselect all': '取消全选',
-                'Select all': '全选',
-                'Select': '选择',
-                'Charge:': '费用：',
-                'Start': '开始计数',
-                'Remains': '剩余',
-                'Date': '日期',
-                'Quantity': '数量',
-                'Link': '链接',
-                '0 orders selected': '已选择 0 个订单',
-                '{n} orders selected': '已选择 {n} 个订单',
-                '{n} order selected': '已选择 {n} 个订单',
-                '{n} left': '剩余 {n}',
-                '{n} Order ID copied': '已复制 {n} 个订单ID',
-                '{n} Link copied': '已复制 {n} 个链接',
-                '{n} Service ID copied': '已复制 {n} 个服务ID',
-                '{n} Service Name copied': '已复制 {n} 个服务名称',
-                '{n} Service copied': '已复制 {n} 个服务',
-                'Copy failed': '复制失败',
+        // Single-word SMM terms (matched with word boundaries \b)
+        var SMM_WORD_PAIRS = Object.keys(SMM_WORDS).map(function(k) { return [k]; });
 
-                /* ---- Tickets ---- */
-                'Create Support Ticket': '创建支持工单',
-                'Select Issue Type': '选择问题类型',
-                'Select issue type': '选择问题类型',
-                'Choose an issue type': '请选择问题类型',
-                'Problems with your orders': '订单相关问题',
-                'Payment': '付款',
-                'Billing and payment issues': '账单与付款问题',
-                'General': '常规',
-                'Other questions or concerns': '其他问题或疑问',
-                'Cooperation': '合作',
-                'Cooperate with Smmexclusive': '与 Smmexclusive 合作',
-                'Order ID': '订单ID',
-                'Enter order ID': '输入订单ID',
-                'For multiple orders, pls separate them with comma. (78565714,78565715)': '多个订单请用逗号分隔。(78565714,78565715)',
-                'Transaction ID': '交易ID',
-                'Enter transaction ID': '输入交易ID',
-                'Payment Method': '付款方式',
-                'Company Name': '公司名称',
-                'Enter your company name': '输入公司名称',
-                'Website': '网站',
-                'Contact Person': '联系人',
-                'Enter contact person name': '输入联系人姓名',
-                'Phone Number': '电话号码',
-                'Enter phone number': '输入电话号码',
-                'Priority': '优先级',
-                'Low': '低',
-                'Medium': '中',
-                'High': '高',
-                'Describe your issue in detail...': '请详细描述您的问题...',
-                'My Tickets': '我的工单',
-                'View': '查看',
-                'No tickets yet': '暂无工单',
-                'No tickets found': '未找到工单',
-                'Tickets you create above will appear here.': '您在上方创建的工单将显示在这里。',
-                'Try a different search term.': '请尝试其他搜索词。',
-                'Last updated:': '最后更新：',
-                'Cancel/Partial': '取消/部分完成',
-                'Speed up': '加速',
-                'Mark completed without done': '标记完成但未完成',
-                'Stuck': '卡住',
-                'Not started': '未开始',
-                'I can’t add funds': '无法充值',
-                'Added funds but not updated': '已充值但余额未更新',
-                'Payment failed': '付款失败',
-                'Underpaid or overpaid': '少付或多付',
-                'Billing issue': '账单问题',
-                'General question': '一般问题',
-                'Technical support': '技术支持',
-                'Account issue': '账户问题',
-                'Feature request': '功能建议',
-                'Bug report': '错误报告',
-                'Partnership inquiry': '合作咨询',
-                'Reseller program': '代理计划',
-                'Wholesale inquiry': '批发咨询',
-                'API integration': 'API 对接',
-                'Business proposal': '商务提案',
-                'Please enter a message describing your issue.': '请输入问题描述。',
-                'Please select an issue type from the dropdown.': '请从下拉列表中选择问题类型。',
+        function escRx(s) {
+            return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
 
-                /* ---- View ticket ---- */
-                'Back to tickets': '返回工单列表',
-                'Support conversation': '支持对话',
-                'No messages yet.': '暂无消息。',
-                'Type your reply...': '输入回复...',
-
-                /* ---- Mass order ---- */
-                'How to mass order?': '如何批量下单？',
-                'How to Mass Order?': '如何批量下单？',
-                'Quick Format Generator': '快速格式生成器',
-                'Enter links and auto-format them for mass order': '输入链接，自动生成批量订单格式',
-                'Service ID': '服务ID',
-                'Links': '链接',
-                '(one per line)': '（每行一个）',
-                '0 links entered': '已输入 0 个链接',
-                '{n} links entered': '已输入 {n} 个链接',
-                '{n} link entered': '已输入 {n} 个链接',
-                'Format': '生成格式',
-                'Place service id , then put "|", place your link and after that put "|" again and place the quantity you\'d like to get.': '先填写服务ID，然后输入“|”，再填写链接，之后再输入“|”，最后填写您想要的数量。',
-                'Enter your service ID|Link (Your Order URL/username) | Quantity (The amount of likes/followers/views you want to add )': '服务ID | 链接（订单网址/用户名）| 数量（您想增加的点赞/粉丝/观看数）',
-                'Please enter a Service ID': '请输入服务ID',
-                'Please enter a Quantity': '请输入数量',
-                'Please enter at least one link': '请至少输入一个链接',
-
-                /* ---- Updates ---- */
-                'All': '全部',
-                'New service': '新服务',
-                'Rate decreased': '价格下降',
-                'Rate increased': '价格上涨',
-                'Service enabled': '服务已启用',
-                'Service disabled': '服务已停用',
-
-                /* ---- All other pages ---- */
-                'Welcome to our panel!': '欢迎来到我们的面板！',
-                'We have been serving to our clients with uninterrupted services for years. You can access to premium services by using our panel. Our services updating everyday by our technical team. Also you can get 24/7 VIP support from ticket, telegram and whatsapp.': '多年来，我们一直为客户提供不间断的服务。使用我们的面板即可获得优质服务。我们的技术团队每天都在更新服务。您还可以通过工单、Telegram 和 WhatsApp 获得 24/7 VIP 支持。',
-                'Enjoy!': '尽情享受吧！',
-                'About': '关于',
-                'is a globally recognized platform offering top-notch SMM services. Whether you\'re in the United States, India, or Turkey, you can access our services anywhere, anytime. Our panel is designed to be user-friendly and cost-effective, providing the best value for your money.': '是全球知名的平台，提供一流的 SMM 服务。无论您身在美国、印度还是土耳其，都可以随时随地使用我们的服务。我们的面板简单易用、经济实惠，让您的每一分钱都物超所值。',
-                'Why': '为什么选择',
-                'Unmatched': '无与伦比的',
-                'Multiple Payment Options': '多种支付方式',
-                'What Our Clients Say': '客户评价',
-                'Have questions?': '有疑问？',
-                'SMM Panel': 'SMM 面板',
-                '"My SMM panel search is finally over. smmtest truly is the grace of all SMM panels and services, thank you, thank you, thank you!"': '"我寻找 SMM 面板的旅程终于结束了。smmtest 真是所有 SMM 面板和服务中的佼佼者，谢谢，谢谢，太感谢了！"',
-                '"I like this social media panel, I actually face a problem with my first try but support was there, and they help me to fix that problem and then I buy YouTube views and I guess it\'s one of the best."': '"我很喜欢这个社交媒体面板。第一次使用时遇到了问题，但客服及时帮我解决了。之后我购买了 YouTube 观看量，我觉得这是最好的面板之一。"',
-                '"What a great Experience... CHEAPEST and fast and best Response team. My social media is growing very fast."': '"非常棒的体验……价格最低、速度快、响应团队最好。我的社交媒体增长得非常快。"',
-                '"The best SMM panel I\'ve used so far. The support team responds very quickly and the results are amazing. I definitely recommend it!"': '"这是我迄今为止用过的最好的 SMM 面板。客服团队响应非常快，效果惊人。强烈推荐！"',
-                '"The interface is user-friendly and the variety of services is impressive. I saw real growth on my Instagram page."': '"界面简单易用，服务种类令人印象深刻。我的 Instagram 主页实现了真正的增长。"',
-                'has been a game-changer for my online store\'s social media presence. The services are both affordable and incredibly effective."': '彻底改变了我网店的社交媒体影响力。服务既实惠又非常有效。"',
-                '"Fast, reliable and affordable.': '"快速、可靠、实惠。',
-                'provides everything you need to strengthen your social media accounts. I\'m very satisfied."': '提供了增强社交媒体账号所需的一切。我非常满意。"',
-                '"Thanks to': '"感谢',
-                ', I significantly increased my presence on Spotify and YouTube. Their services are first-class."': '，我在 Spotify 和 YouTube 上的影响力大幅提升。他们的服务是一流的。"',
-                '"I\'ve tried many SMM panels but': '"我试过很多 SMM 面板，但',
-                'stands out with its quality and customer support. It\'s now my indispensable platform."': '凭借其质量和客户服务脱颖而出。它现在是我不可或缺的平台。"',
-                'All Rights Reserved.': '版权所有。',
-                'Get an API key on the': '在',
-                '[api] page': '页面获取 API 密钥',
-                'Open': '待处理',
-                'Order': '订单',
-                'Copy': '复制',
-                'Custom Development': '定制开发',
-                'Track Your Order': '跟踪您的订单',
-                'ID copied: {id}': '已复制 ID：{id}',
-                'Instagram Followers': 'Instagram 粉丝',
-                'TikTok Views': 'TikTok 观看',
-                'YouTube Likes': 'YouTube 点赞',
-                '1000 Instagram Followers': '1000 Instagram 粉丝',
-                'Order ID: #8821': '订单号：#8821',
-                '5000 YouTube Views': '5000 YouTube 观看',
-                'Order ID: #8820': '订单号：#8820',
-                '2000 TikTok Shares': '2000 TikTok 分享',
-                'Order ID: #8819': '订单号：#8819',
-                '10,000 TikTok Likes': '10,000 TikTok 点赞',
-                '6,500 / 10,000 delivered': '已交付 6,500 / 10,000',
-                '500 Instagram Comments': '500 Instagram 评论',
-                '120 / 500 delivered': '已交付 120 / 500',
-                '2000 Facebook Post Likes': '2000 Facebook 帖子点赞',
-                '1850 / 2000 delivered': '已交付 1850 / 2000',
-                '250 Twitter Retweets': '250 Twitter 转推',
-                'Completed on: 24/07/2024': '完成于：24/07/2024',
-                '5000 Instagram Story Views': '5000 Instagram 快拍观看',
-                'Completed on: 23/07/2024': '完成于：23/07/2024',
-                '100 YouTube Subscribers': '100 YouTube 订阅者',
-                'Completed on: 22/07/2024': '完成于：22/07/2024',
-                '5000 YouTube Subscribers': '5000 YouTube 订阅者',
-                'Refunded: $8.00 (for 2000)': '已退款：$8.00（2000 个）',
-                '1000 TikTok Followers': '1000 TikTok 粉丝',
-                'Refunded: $1.50 (for 300)': '已退款：$1.50（300 个）',
-                '500 Twitter Likes': '500 Twitter 点赞',
-                'Refunded: $2.00 (for 400)': '已退款：$2.00（400 个）',
-                '100 Facebook Group Joins': '100 Facebook 群组加入',
-                '10 YouTube Video Mentions': '10 YouTube 视频提及',
-                '1000 YouTube Likes': '1000 YouTube 点赞',
-                '200 Instagram Followers': '200 Instagram 粉丝',
-                '500 TikTok Comments': '500 TikTok 评论',
-                'Check Video': '检查视频',
-                'Check All Videos': '检查所有视频',
-                'Video Title': '视频标题',
-                'Channel': '频道',
-                'Video ID': '视频 ID',
-                'Embed Status': '嵌入状态',
-                'Privacy Status': '隐私状态',
-                'Age Restricted': '年龄限制',
-                'Region Restriction': '地区限制',
-                'Licensed Content': '授权内容',
-                'Warnings': '警告',
-                'Open on YouTube': '在 YouTube 上打开',
-                'Error Detail': '错误详情',
-                'HTTP Status': 'HTTP 状态',
-                'Total Checked': '已检查总数',
-                'Accessible': '可访问',
-                'Not Accessible': '不可访问',
-                'Video Accessible': '视频可访问',
-                'Video Not Accessible': '视频不可访问',
-                'Video found successfully and is accessible': '已成功找到视频，可以访问',
-                'Enabled': '已启用',
-                'Disabled': '已禁用',
-                'Yes': '是',
-                'No': '否',
-                'Yes (Copyrighted)': '是（受版权保护）',
-                'Privacy:': '隐私：',
-                'Age Restricted:': '年龄限制：',
-                'Embed:': '嵌入：',
-                'Licensed:': '授权：',
-                'Blocked in {n} countries': '在 {n} 个国家被屏蔽',
-                'Only {n} countries': '仅限 {n} 个国家',
-                'Video not found or deleted': '视频不存在或已删除',
-                'Embedding disabled or private video': '嵌入已禁用或为私密视频',
-                'Video is age restricted': '视频有年龄限制',
-                'Video is private or unlisted': '视频为私密或不公开',
-                'Video is made for kids (embedding restrictions)': '视频为儿童内容（嵌入受限）',
-                'Video has playback restrictions': '视频有播放限制',
-                'Invalid YouTube URL format': 'YouTube 链接格式无效',
-                'API error occurred': 'API 出错',
-                'Network error occurred': '网络错误',
-                'Video has region restrictions': '视频有地区限制',
-                'Unknown error': '未知错误',
-                'Please enter a YouTube link': '请输入 YouTube 链接',
-                'Please enter at least one YouTube link': '请至少输入一个 YouTube 链接',
-                'Checking...': '检查中...',
-                'Network error': '网络错误',
-                'Network error:': '网络错误：',
-                'Fetch Videos': '获取视频',
-                'Copy All Links': '复制所有链接',
-                'Copy Mass Order': '复制批量订单',
-                'Please enter at least one channel name, URL, or ID': '请至少输入一个频道名称、链接或 ID',
-                'No videos found from any channel': '未从任何频道找到视频',
-                'Please enter both Service ID and Quantity': '请输入服务 ID 和数量',
-                '✓ Copied Mass Order!': '✓ 已复制批量订单！',
-                '{s} subscribers • {v} videos': '{s} 订阅者 • {v} 个视频',
-                'Fetching...': '获取中...',
-                'Processing {a}/{b} channels...': '正在处理 {a}/{b} 个频道...',
-                'Videos Found: {n}': '找到的视频：{n}',
-                '{n} days ago': '{n} 天前',
-                '{n} weeks ago': '{n} 周前',
-                '{n} months ago': '{n} 个月前',
-                '{n} years ago': '{n} 年前',
-                'Error!': '错误！',
-                'Warning!': '警告！',
-                'Info': '提示',
-                'Success': '成功',
-                'Company Name is required.': '公司名称为必填项。',
-                'Company Address is required.': '公司地址为必填项。',
-                'Vat/Tax Number is required.': '增值税/税号为必填项。',
-                'Please select a payment.': '请选择一笔付款。',
-                'Form Error': '表单错误',
-                'Professional invoice has been generated successfully!': '发票已成功生成！',
-                'Processing...': '处理中...',
-                'Verifying...': '验证中...',
-                'Verification code sent to your email': '验证码已发送到您的邮箱',
-                'Request failed. Please try again.': '请求失败，请重试。',
-                'Please check your email for verification code': '请查看邮箱中的验证码',
-                '2FA updated successfully': '双重验证已更新',
-                'Invalid code. Please try again.': '验证码无效，请重试。',
-                'Free': '免费',
-                '✓ Already achieved': '✓ 已达成',
-                '{n} more needed': '还需 {n}',
-                '{n} spent': '已消费 {n}',
-                '{n} required': '需要 {n}',
-                'Current: {n}': '当前：{n}',
-                'Target: {n}': '目标：{n}',
-                '{n} more to unlock': '还需 {n} 即可解锁',
-                'Basic Ticket Support': '基础工单支持',
-                'Standard Order Processing': '标准订单处理',
-                'No Service Discount': '无服务折扣',
-                'No Bonus on Funds': '充值无奖励',
-                'Basic Account Features': '基础账户功能',
-                'Priority Ticket Support': '优先工单支持',
-                'Fast Order Processing': '快速订单处理',
-                '5% Service Discount': '5% 服务折扣',
-                '1% Bonus on Funds': '充值奖励 1%',
-                'Advanced Dashboard': '高级仪表板',
-                'Exclusive Payment Options': '专属支付方式',
-                'Order History Export': '订单历史导出',
-                '25% Child Panel Discount': '子面板 25% 折扣',
-                '24/7 Telegram Support': '24/7 Telegram 支持',
-                'Instant Order Processing': '即时订单处理',
-                '10% Service Discount': '10% 服务折扣',
-                '3% Bonus on Funds': '充值奖励 3%',
-                'Premium Analytics': '高级分析',
-                'Early Notification On New Services': '新服务提前通知',
-                '50% Child Panel Discount': '子面板 50% 折扣',
-                'Priority Queue': '优先队列',
-                'Priority Ticket Support by Team': '团队优先工单支持',
-                'Instant VIP Processing': '即时 VIP 处理',
-                '20% Service Discount': '20% 服务折扣',
-                '5% Bonus on Funds': '充值奖励 5%',
-                'AI-Powered Analytics': 'AI 智能分析',
-                'Custom API Development': '定制 API 开发',
-                '24/7 Whatsapp-Telegram Support': '24/7 WhatsApp-Telegram 支持',
-                'Priority Support by Admin': '管理员优先支持',
-                'Exclusive Beta Features': '专属测试版功能',
-                'Free Child Panel': '免费子面板',
-                'Personal Success Coach': '专属成功顾问',
-                '1-3 min': '1-3 分钟',
-                'Unknown Service': '未知服务',
-                'Unknown Category': '未知分类',
-                'Instant': '即时',
-                'View Sample': '查看示例',
-                'Speed': '速度',
-                'Quality': '质量',
-                'Drop': '掉粉',
-                'Warranty': '保修',
-                'Min': '最小',
-                'Max': '最大',
-                'Expand': '展开',
-                'Collapse': '收起',
-                'Collapse All': '全部收起',
-                'ID/ Service': 'ID / 服务',
-                'Price': '价格',
-                'Average Time': '平均时间',
-                '🚨⚠ Your profile or your post must be public!': '🚨⚠ 您的主页或帖子必须是公开的！',
-                '🚨⚠ When the service is overloaded, described start time and daily speed can change!': '🚨⚠ 服务繁忙时，所述开始时间和每日速度可能会变化！',
-                '🚨⚠ Do not place multiple order to the same link before your order is completed on the system.': '🚨⚠ 在系统完成订单之前，请勿对同一链接重复下单。',
-                'Send': '发送',
-                'to contacts, groups, and channels with': '给联系人、群组和频道，采用',
-                '. Advanced automation, media support, and': '。高级自动化、媒体支持，以及',
-                'View All Features': '查看全部功能',
-                'Message Broadcasting': '消息群发',
-                'Automation': '自动化',
-                'Automation & Scheduling': '自动化与定时',
-                'Media & Content': '媒体与内容',
-                'Analytics & Reporting': '分析与报告',
-                'Security & Compliance': '安全与合规',
-                'Integration & Management': '集成与管理',
-                'Save $98/year': '每年节省 $98',
-                'Save $118/year': '每年节省 $118',
-                'Save $178/year': '每年节省 $178',
-                'Example Link:': '示例链接：',
-                'Speed:': '速度：',
-                'Start:': '开始：',
-                'Refill:': '补充：',
-                'Avg Time:': '平均时间：',
-                'Average Time:': '平均时间：',
-                'Not Enough Data': '数据不足',
-                'Select category': '请选择分类',
-                'Select a category first': '请先选择分类',
-                'No services available': '暂无可用服务',
-                'No {p} categories found': '未找到 {p} 分类',
-                'No services found': '未找到服务',
-                'An error occurred while loading services': '加载服务时出错',
-                'Min:': '最小：',
-                'Max:': '最大：',
-                'Error:': '错误：',
-                'An error occurred while updating favorite status': '更新收藏状态时出错',
-                'Notes:': '注意事项：',
-                'Your profile or your post must be public!': '您的主页或帖子必须是公开的！',
-                'When the service is overloaded, described start time and daily speed can change!': '服务繁忙时，所述开始时间和每日速度可能会变化！',
-                'Do not place multiple order to the same link before your order is completed on the system.': '在系统完成订单之前，请勿对同一链接重复下单。',
-                '+ Years': '+ 年',
-                'Active Users': '活跃用户',
-                'Completed Order': '已完成订单',
-                'Experience': '经验',
-                'Company Address': '公司地址',
-                'Create Ticket': '创建工单',
-                'Frequently Asked Questions': '常见问题',
-                'Get Started': '立即开始',
-                'OR': '或',
-                'Order Now': '立即下单',
-                'SMM Member': 'SMM 会员',
-                'Select a service': '请选择服务',
-                'Sign In': '登录',
-                'Sign Up': '注册',
-                'Sign up': '注册',
-                'Total Spent': '总消费',
-                'View Services': '查看服务',
-                '— #1 Premium SMM Panel For Everyone': '— 人人可用的第一高端 SMM 面板',
-                'Stand Out, Stay': '脱颖而出，保持',
-                'Login': '登录',
-                'Cancel': '取消',
-                'Search...': '搜索...',
-                'Search': '搜索',
-                'Description': '描述',
-                'Order ID:': '订单ID：',
-                'Service:': '服务：',
-                'Amount:': '金额：',
-                'Status:': '状态：',
-                'Contact': '联系我们',
-                'Blogs': '博客',
-                'Quick Links': '快速链接',
-                'Others': '其他',
-                'Terms': '条款',
-                'How It Works': '使用说明',
-                'How it Works': '使用说明',
-                'Telegram': 'Telegram',
-                'Change Password': '修改密码',
-                'Enter 6-digit code': '输入6位验证码',
-                'Preferences': '偏好设置',
-                'Profile Information': '个人资料',
-                '$0 spent': '已消费 $0',
-                '$1000 required': '需要 $1000',
-                '$300 more to unlock': '再消费 $300 即可解锁',
-                '10% Bonus on all funds': '所有充值赠送 10%',
-                '2% Bonus on all funds': '所有充值赠送 2%',
-                '24% Service Discount': '服务 24% 折扣',
-                '24/7 Premium Support': '24/7 高级支持',
-                'Active Benefits': '当前权益',
-                'Additional bonus credits for your account': '为您的账户额外赠送积分',
-                'Already achieved': '已达成',
-                'Current Status': '当前等级',
-                'Current: $700': '当前：$700',
-                'Elit': '精英',
-                'Junior': '初级',
-                'Explore all available levels and their exclusive benefits. Choose your path to success.': '了解所有等级及其专属权益，选择您的成功之路。',
-                'Extra credits added to every deposit': '每次充值均额外赠送',
-                'Level Progression': '等级进度',
-                'New Account': '新账户',
-                'Next Level': '下一等级',
-                'Priority Ticket Handling': '工单优先处理',
-                'Required Spending': '所需消费',
-                'Round-the-clock customer support with dedicated agents': '专属客服全天候支持',
-                'Significant savings on all service purchases': '购买所有服务均可大幅节省',
-                'Target: $1000': '目标：$1000',
-                'VIP': 'VIP',
-                'Your Current Status': '您的当前等级',
-                'Your support tickets get processed first': '您的工单将被优先处理',
-                'Balance History': '充值记录',
-                'Current Balance': '当前余额',
-                'Enter amount': '输入金额',
-                'Instruction': '说明',
-                'Please check this informations before you make any payment or submit any ticket.': '付款或提交工单前，请先查看以下信息。',
-                'Quick Amount': '快捷金额',
-                'Amount': '金额',
-                'Method': '方式',
-                'API Documents': 'API 文档',
-                'API Key': 'API 密钥',
-                'API URL': 'API 地址',
-                'Example Response': '响应示例',
-                'HTTP Method': 'HTTP 方法',
-                'Parameter': '参数',
-                'Parameters': '参数',
-                'Response format': '响应格式',
-                'View PHP Example Code': '查看 PHP 示例代码',
-                'Latest news, updates, and articles from our team.': '我们团队的最新新闻、更新和文章。',
-                'Our Blog': '我们的博客',
-                'A child panel is a smaller, separate panel that you can rent from us to sell services to your own customers. It connects to our main panel for service delivery but allows you to have your own branding and user base.': '子面板是一个可向我们租用的独立小型面板，用于向您自己的客户销售服务。它连接到我们的主面板完成服务交付，同时您可以拥有自己的品牌和用户群。',
-                'Any form of fraudulent activity, spam, or abuse conducted through the child panel will result in immediate suspension and potential termination of your account.': '通过子面板进行的任何欺诈、垃圾信息或滥用行为都将导致账户立即被暂停，并可能被终止。',
-                'Can I use my own domain?': '我可以使用自己的域名吗？',
-                'Child Panel Order': '子面板订购',
-                'Child Panel Rules': '子面板规则',
-                'Child panels are intended for resale purposes only. You are responsible for managing and supporting your own clientele.': '子面板仅用于转售目的。您需要自行管理和支持您的客户。',
-                'Confirm your admin password': '确认管理员密码',
-                'DNS changes can take up to 24-48 hours to propagate. If you have any questions, please contact your domain registrar\'s support.': 'DNS 更改可能需要 24-48 小时才能生效。如有疑问，请联系您的域名注册商客服。',
-                'Enter your admin password': '输入管理员密码',
-                'Enter your admin username': '输入管理员用户名',
-                'How do I pay for the panel rental?': '如何支付面板租金？',
-                'How to Connect Your Domain': '如何连接您的域名',
-                'How to connect my domain?': '如何连接我的域名？',
-                'Is there a contract or commitment?': '是否有合同或最低期限？',
-                'No, our child panel service is month-to-month. You can cancel at any time without any long-term commitment. The service will remain active until the end of your current paid billing period.': '没有，我们的子面板服务按月计费。您可以随时取消，没有任何长期承诺。服务将持续到当前已付费周期结束。',
-                'The monthly rental fee is automatically deducted from your account balance. Ensure you have sufficient funds to avoid service interruption.': '月租费将自动从您的账户余额中扣除。请确保余额充足，以免服务中断。',
-                'The monthly rental fee of $30.00 is automatically deducted from your main account balance on our platform. Please ensure you maintain a sufficient balance to avoid any disruption to your service.': '每月 $30.00 的租金将自动从您在我们平台的主账户余额中扣除。请保持余额充足，以免服务中断。',
-                'To connect your domain, you need to change its nameservers at your domain registrar (the company you bought the domain from). Please update them to the following:': '要连接您的域名，需要在域名注册商（您购买域名的公司）处修改域名服务器，请更新为以下地址：',
-                'We are responsible for the main panel\'s functionality; however, you are responsible for any customizations or third-party integrations you add.': '我们负责主面板的功能；您添加的任何自定义内容或第三方集成由您自行负责。',
-                'We reserve the right to update the terms of service, features, and pricing for child panels with prior notice.': '我们保留在提前通知的情况下更新子面板服务条款、功能和价格的权利。',
-                'What is a child panel?': '什么是子面板？',
-                'Yes, you must use your own domain. You will need to point your domain\'s nameservers to ns1.perfectdns.com and ns2.perfectdns.com. This allows your domain to display your child panel.': '可以，您必须使用自己的域名。需要将域名服务器指向 ns1.perfectdns.com 和 ns2.perfectdns.com，这样您的域名才能显示您的子面板。',
-                'Enter current password': '输入当前密码',
-                'Enter new email address': '输入新的邮箱地址',
-                'Contact Us': '联系我们',
-                'Email Us': '发送邮件',
-                'Here is how you can contact us.': '以下是联系我们的方式。',
-                'Click "Create Invoice" to submit your request.': '点击“创建发票”提交您的申请。',
-                'Enter Your Company name/Personal Address.': '输入公司名称/个人地址。',
-                'Enter Your Company name/Personal Name': '输入公司名称/个人姓名',
-                'Enter Your Company name/Personal Vat/Tax Registration Number.': '输入公司/个人增值税/税务登记号。',
-                'How To Create Invoice': '如何创建发票',
-                'Need Help?': '需要帮助？',
-                'Our support team is here to assist you.': '我们的支持团队随时为您提供帮助。',
-                'Payments': '付款记录',
-                'Select a payment for invoice': '选择要开具发票的付款',
-                'Select a payment from the dropdown to create invoice for that specific payment.': '从下拉列表中选择一笔付款，为该付款创建发票。',
-                'Vat / Tax No.': '增值税/税号',
-                'Vat / Tax no': '增值税/税号',
-                'You can request an invoice once per month. Submit your company/personal details, tax information, and the exact invoice amount. Incorrect amounts will be rejected.': '每月可申请一次发票。请提交公司/个人信息、税务信息和准确的发票金额。金额错误的申请将被拒绝。',
-                'Interval': '间隔',
-                'Runs': '次数',
-                'Total Quantity': '总数量',
-                'Created': '创建时间',
-                'Delay': '延迟',
-                'Expiry': '到期时间',
-                'New Posts': '新帖子',
-                'Old Posts': '旧帖子',
-                'Username': '用户名',
-                'Bulk Check': '批量检查',
-                'Check video information and accessibility by entering a YouTube video link': '输入 YouTube 视频链接，检查视频信息和可访问性',
-                'Single Check': '单个检查',
-                'Supported Link Formats': '支持的链接格式',
-                'YouTube Video Control': 'YouTube 视频检测',
-                'YouTube Video Link': 'YouTube 视频链接',
-                'YouTube Video Links (one per line)': 'YouTube 视频链接（每行一个）',
-                'All Videos': '全部视频',
-                'Channel Names, URLs, or IDs (one per line)': '频道名称、网址或ID（每行一个）',
-                'Max Videos per Channel': '每个频道最多视频数',
-                'Quantity (Optional)': '数量（可选）',
-                'Regular Videos Only': '仅普通视频',
-                'Service ID (Optional)': '服务ID（可选）',
-                'Shorts Only': '仅短视频',
-                'Video Type': '视频类型',
-                'Videos Found: 0': '找到视频：0',
-                'YouTube Channel Video Scraper': 'YouTube 频道视频采集器',
-                '1 month free support': '1 个月免费支持',
-                '10 pages content': '10 个页面内容',
-                '3 months free support': '3 个月免费支持',
-                '5 pages content': '5 个页面内容',
-                '6 months free support': '6 个月免费支持',
-                'Advanced SEO optimization': '高级 SEO 优化',
-                'Advanced Web Applications': '高级 Web 应用',
-                'Advanced analytics': '高级分析',
-                'Advanced features': '高级功能',
-                'Advanced features for growing businesses': '为成长型企业提供的高级功能',
-                'Advanced features for growing businesses.': '为成长型企业提供的高级功能。',
-                'Advanced web applications with MERN': '基于 MERN 的高级 Web 应用',
-                'Advanced web applications with MERN stack.': '基于 MERN 技术栈的高级 Web 应用。',
-                'Basic': '基础版',
-                'Basic Package Details': '基础版套餐详情',
-                'Basic SEO optimization': '基础 SEO 优化',
-                'Blog functionality': '博客功能',
-                'Budget-Friendly': '经济实惠',
-                'Buy': '购买',
-                'Choose Custom Web Development When:': '以下情况选择定制开发：',
-                'Choose WordPress When:': '以下情况选择 WordPress：',
-                'Contact form': '联系表单',
-                'Content Management Solutions': '内容管理解决方案',
-                'Cost-effective solution with extensive plugin ecosystem': '性价比高，插件生态丰富',
-                'Custom API development': '定制 API 开发',
-                'Custom Coding': '定制编码',
-                'Custom Development Details': '定制开发详情',
-                'Custom Functionality': '定制功能',
-                'Custom functionality': '定制功能',
-                'Custom Web Development Packages': '定制网站开发套餐',
-                'Custom web application': '定制 Web 应用',
-                'Database design': '数据库设计',
-                'E-commerce integration': '电商集成',
-                'Easy Content Management': '轻松管理内容',
-                'Everything in Basic': '包含基础版全部内容',
-                'Everything in Pro': '包含专业版全部内容',
-                'Full-featured package for enterprise solutions': '面向企业的全功能套餐',
-                'Full-featured package for enterprise solutions.': '面向企业的全功能套餐。',
-                'MERN stack development': 'MERN 技术栈开发',
-                'Maximum Performance': '极致性能',
-                'Modern, lightning-fast web applications with custom functionality. Perfect for complex business needs.': '现代、极速的定制功能 Web 应用，适合复杂业务需求。',
-                'Most Popular': '最受欢迎',
-                'Ongoing support': '持续支持',
-                'Perfect for blogs, business websites, and e-commerce stores. Easy to manage with user-friendly admin panel.': '适合博客、企业网站和电商店铺，后台简单易用。',
-                'Perfect starter package for small businesses': '适合小型企业的入门套餐',
-                'Perfect starter package for small businesses.': '适合小型企业的入门套餐。',
-                'Premium': '高级版',
-                'Premium Package Details': '高级版套餐详情',
-                'Priority support': '优先支持',
-                'Pro': '专业版',
-                'Pro Package Details': '专业版套餐详情',
-                'Quick Launch': '快速上线',
-                'Responsive design': '响应式设计',
-                'Scalable Growth': '可扩展增长',
-                'Social media integration': '社交媒体集成',
-                'Understanding the right technology for your business needs': '为您的业务选择合适的技术',
-                'Unlimited pages': '无限页面',
-                'View Details': '查看详情',
-                'What\'s included:': '包含内容：',
-                'Why Choose Each Platform?': '为什么选择各个平台？',
-                'WordPress Packages': 'WordPress 套餐',
-                'You need lightning-fast loading speeds and optimal SEO': '您需要极快的加载速度和最佳 SEO',
-                'You need non-technical team members to update content regularly': '您需要非技术人员定期更新内容',
-                'You require unique features and complex user interactions': '您需要独特的功能和复杂的用户交互',
-                'You want to get online fast with proven templates and plugins': '您希望借助成熟的模板和插件快速上线',
-                'Your business needs a platform that grows with advanced requirements': '您的业务需要一个能随高级需求成长的平台',
-                'Crypto': '加密货币',
-                '/project': '/项目',
-                '10% Free Bonus': '免费赠送 10%',
-                '5% Free Bonus': '免费赠送 5%',
-                'A transparent and straightforward guide to using our services effectively.': '一份透明、简明的服务使用指南。',
-                'Add balance': '充值余额',
-                'An order is canceled if it cannot be processed. The full amount is automatically refunded.': '订单无法处理时将被取消，全部金额会自动退还。',
-                'An order is marked as partial when we couldn\'t deliver the full amount. The remaining part has been refunded.': '当无法交付全部数量时，订单标记为部分完成，剩余部分已退款。',
-                'Canceled': '已取消',
-                'Canceled Orders': '已取消订单',
-                'Checking group privacy...': '正在检查群组隐私...',
-                'Choose the service that fits your needs from our list.': '从列表中选择适合您需求的服务。',
-                'Completed': '已完成',
-                'Completed Orders': '已完成订单',
-                'Connect and manage multiple wallets easily.': '轻松连接和管理多个钱包。',
-                'Create an account': '创建账户',
-                'Credit & Debit Cards': '信用卡和借记卡',
-                'Cryptocurrency': '加密货币',
-                'Deposit Funds': '充值',
-                'Enjoy The Results!': '享受成果！',
-                'Enjoy your order!': '享受您的订单！',
-                'Explore our vast catalog of SMM services.': '浏览我们丰富的 SMM 服务目录。',
-                'Fetching channel data...': '正在获取频道数据...',
-                'Go to Dashboard': '进入控制台',
-                'In Progress': '进行中',
-                'In Progress Orders': '进行中订单',
-                'Order Status': '订单状态',
-                'Orders are in the queue and will be processed shortly. No action is needed at this stage.': '订单正在排队，即将处理，此阶段无需任何操作。',
-                'Partial': '部分完成',
-                'Partial Orders': '部分完成订单',
-                'Pending': '待处理',
-                'Pending Orders': '待处理订单',
-                'Processing': '处理中',
-                'Processing Orders': '处理中订单',
-                'Reason: Comments disabled.': '原因：评论已关闭。',
-                'Reason: Invalid username.': '原因：用户名无效。',
-                'Reason: Video was made private.': '原因：视频已设为私密。',
-                'STEP 01': '步骤 01',
-                'STEP 02': '步骤 02',
-                'STEP 03': '步骤 03',
-                'STEP 04': '步骤 04',
-                'Securely add funds to your account to get started.': '安全地为账户充值，即可开始。',
-                'Select Your Service': '选择服务',
-                'Sign up!': '注册！',
-                'Signup for free to our panel': '免费注册我们的面板',
-                'Signup to Panel': '注册面板',
-                'Sit back and watch your social media presence grow.': '坐享其成，看着您的社交媒体影响力不断增长。',
-                'Stay updated with every step of your order\'s journey, from placement to completion.': '从下单到完成，实时掌握订单的每一步。',
-                'Success!': '成功！',
-                'The simplest way to introduce your website and services.': '介绍您的网站和服务的最简单方式。',
-                'The system is currently validating and initiating these orders. This usually takes just a few moments.': '系统正在验证并启动这些订单，通常只需片刻。',
-                'These orders have been successfully fulfilled. Thank you for choosing our services!': '这些订单已成功完成，感谢您选择我们的服务！',
-                'Verifying post link...': '正在验证帖子链接...',
-                'We are actively working on delivering these orders. You can see the live progress below.': '我们正在积极交付这些订单，您可以在下方查看实时进度。',
-                'Your order has been successfully placed.': '您的订单已成功提交。',
-                'Your order is being processed and you\'ll see results quickly.': '您的订单正在处理中，很快就能看到效果。',
-                'in Real-Time': '实时',
-                'Category': '分类',
-                'Favorite': '收藏',
-                'Favorites': '收藏',
-                'Loading service...': '正在加载服务...',
-                'Loading services...': '正在加载服务...',
-                'No results found': '未找到结果',
-                'Please wait': '请稍候',
-                'Please wait while we load your selected service': '正在加载您选择的服务，请稍候',
-                'Search Services': '搜索服务',
-                'Search category...': '搜索分类...',
-                'Search platforms...': '搜索平台...',
-                'Search service...': '搜索服务...',
-                'Searching...': '搜索中...',
-                'Service': '服务',
-                'Try adjusting your search terms or browse all services': '请调整搜索词或浏览全部服务',
-                'Try different search terms': '请尝试其他搜索词',
-                'Type to search services...': '输入以搜索服务...',
-                'Updated and Reliable: The Market\'s Most Stable Servers': '持续更新、稳定可靠：市场上最稳定的服务器',
-                'Carefully curated premium services for maximum engagement and growth': '精选高端服务，助您实现最大互动与增长',
-                'Premium Selection': '精选推荐',
-                'Recommended Services': '推荐服务',
-                'Enter your email address to reset your password.': '输入您的邮箱地址以重置密码。',
-                'Please enter your new password below.': '请在下方输入新密码。',
-                'End': '结束',
-                'Expand All': '全部展开',
-                'Find the best services for your needs.': '为您的需求找到最合适的服务。',
-                'No Services Found': '未找到服务',
-                'Search Categories': '搜索分类',
-                'Service Description': '服务描述',
-                'We couldn\'t find any services matching your search. Please try again.': '未找到与您搜索匹配的服务，请重试。',
-                '10+ Staff Working For You': '10+ 名员工为您服务',
-                '7/24 Support': '7/24 支持',
-                'Absolutely! We provide a fully integrated API that allows you to easily resell our services on your own platform.': '当然可以！我们提供完整集成的 API，让您轻松在自己的平台转售我们的服务。',
-                'Access from Anywhere!': '随时随地访问！',
-                'All Payment Methods': '全部付款方式',
-                'All Platforms': '全部平台',
-                'Always Fast': '始终快速',
-                'Always the best services for you.': '始终为您提供最好的服务。',
-                'An SMM panel is a platform that offers social media marketing services such as followers, likes, and views for various platforms.': 'SMM 面板是一个为各类平台提供粉丝、点赞、观看等社交媒体营销服务的平台。',
-                'Any Service You Want!': '您想要的任何服务！',
-                'Are your services safe to use?': '你们的服务安全吗？',
-                'Can I resell your services via API?': '我可以通过 API 转售你们的服务吗？',
-                'Can I start my own SMM panel?': '我可以开设自己的 SMM 面板吗？',
-                'Can you clarify your refund and cancellation policies?': '能说明一下退款和取消政策吗？',
-                'Customer Reviews': '客户评价',
-                'Do you have a reseller program?': '你们有代理计划吗？',
-                'Fast Payment': '快速付款',
-                'For the Whole World': '面向全球',
-                'How can I reach your support team?': '如何联系你们的支持团队？',
-                'How do I sign up and log in?': '如何注册和登录？',
-                'How long does it take to complete orders?': '订单需要多久完成？',
-                'If an order cannot be completed, the amount for the undelivered portion will be automatically refunded to your panel balance.': '如果订单无法完成，未交付部分的金额将自动退还至您的面板余额。',
-                'If you have any other questions, feel free to contact our support team anytime.': '如有其他问题，请随时联系我们的支持团队。',
-                'If you have any questions about payments, our support team is always ready to help you.': '如有任何付款问题，我们的支持团队随时为您提供帮助。',
-                'If you have any questions, our support team is always here to help you.': '如有任何问题，我们的支持团队随时为您提供帮助。',
-                'Most payment methods you want and are looking for.': '您想要和寻找的大多数付款方式。',
-                'Order completion time depends on the service type and demand, but usually starts within minutes of placing the order.': '订单完成时间取决于服务类型和需求量，通常在下单后几分钟内开始。',
-                'Payment Methods': '付款方式',
-                'Payment with crypto? Of course...': '用加密货币付款？当然可以...',
-                'Quality and Service': '质量与服务',
-                'Reliable and Fast': '可靠快速',
-                'Support available for order issues?': '订单问题有支持吗？',
-                'Uninterrupted access from any point in the world.': '在世界任何地方都可不间断访问。',
-                'We Proved It!': '我们已经证明！',
-                'We are at your service with a secure payment infrastructure!': '我们以安全的支付基础设施为您服务！',
-                'We are committed to providing you with the best experience, combining cutting-edge technology with dedicated support.': '我们致力于将前沿技术与专属支持相结合，为您提供最佳体验。',
-                'We have answers.': '我们有答案。',
-                'We offer refunds for any remaining balance in your account. For specific order cancellations and refunds, please contact our support team to review your case.': '我们为账户中的剩余余额提供退款。具体订单的取消和退款，请联系支持团队审核。',
-                'What happens if my order is not completed?': '如果我的订单未完成会怎样？',
-                'What is an SMM panel?': '什么是 SMM 面板？',
-                'What payment methods do you accept?': '你们接受哪些付款方式？',
-                'World\'s Best Cheap & Easy SMM Panel': '全球最佳实惠易用的 SMM 面板',
-                'Yes, all our services are completely safe for your accounts. We only use secure methods to deliver high-quality results.': '是的，我们所有服务对您的账户都完全安全，我们只使用安全的方式交付高质量结果。',
-                'Yes, our dedicated technical support team is available to help you with any issues you may encounter. Just open a support ticket.': '是的，我们的专属技术支持团队可帮助您解决任何问题，只需提交工单即可。',
-                'Yes, we offer a reseller program so you can provide services to your own clients. Contact us for more details.': '是的，我们提供代理计划，您可以为自己的客户提供服务。详情请联系我们。',
-                'Yes, we offer special discounts for resellers who want to start their own SMM panel. Please contact us for more information on our reseller program.': '是的，我们为想开设自己 SMM 面板的代理商提供特别折扣。有关代理计划的更多信息请联系我们。',
-                'You can pay securely via credit card, bank transfer, and various online payment systems like PayPal and cryptocurrencies.': '您可以通过信用卡、银行转账以及 PayPal 和加密货币等多种在线支付方式安全付款。',
-                'You can reach our support team 24/7 via our ticket system or the contact channels on our website.': '您可以通过工单系统或网站上的联系方式 24/7 联系我们的支持团队。',
-                'You can sign up by clicking the "Sign Up" button and filling out the registration form. To log in, simply enter your username and password on the login page.': '点击“注册”按钮并填写注册表即可注册。登录时，只需在登录页面输入用户名和密码。',
-                'for Your Convenience': '为您提供便利',
-                'Digital Marketer': '数字营销人员',
-                'E-commerce Owner': '电商店主',
-                'Entrepreneur': '创业者',
-                'Freelancer': '自由职业者',
-                'Influencer': '网红',
-                'Musician': '音乐人',
-                'Photographer': '摄影师',
-                'Social Media Manager': '社交媒体经理',
-                'Blogger': '博主',
-                'Create Account': '创建账户',
-                'Go Back to Website': '返回网站',
-                'Terms of Services': '服务条款',
-                '/month': '/月',
-                '100% API-Based Security': '100% 基于 API 的安全',
-                '30-Day Guarantee': '30 天保障',
-                '7-Day Guarantee': '7 天保障',
-                '99.8% delivery rate': '99.8% 送达率',
-                'API Access': 'API 访问',
-                'Advanced API & Webhooks': '高级 API 和 Webhooks',
-                'Advanced Analytics': '高级分析',
-                'Advanced Telegram automation with group management and multi-language support': '支持群组管理和多语言的高级 Telegram 自动化',
-                'Advanced automation features that deliver real results for your business': '为您的业务带来真实成效的高级自动化功能',
-                'All Country Numbers': '所有国家号码',
-                'All Media Formats': '所有媒体格式',
-                'Anti-Spam Protection': '防垃圾信息保护',
-                'Auto-Reply System': '自动回复系统',
-                'Auto-replies, scheduled messages, and intelligent drip campaigns across time zones': '跨时区的自动回复、定时消息和智能分批营销',
-                'Basic Analytics': '基础分析',
-                'Basic Media Support': '基础媒体支持',
-                'Basic Message Capacity': '基础消息容量',
-                'Basic Scheduled Messages': '基础定时消息',
-                'Bulk Message Automation': '批量消息自动化',
-                'Bulk Message Sending': '批量消息发送',
-                'Bulk Telagram Messaging': '批量 Telegram 消息',
-                'Bulk Telegram Messaging': '批量 Telegram 消息',
-                'Bulk WhatsApp + Telagram Messaging': '批量 WhatsApp + Telegram 消息',
-                'Bulk WhatsApp Messaging': '批量 WhatsApp 消息',
-                'Campaign History & Replay': '营销记录与重放',
-                'Choose Telegram Pro': '选择 Telegram 专业版',
-                'Choose Ultimate Pro': '选择旗舰专业版',
-                'Choose WhatsApp Pro': '选择 WhatsApp 专业版',
-                'Complete WhatsApp & Telegram suite with unlimited features and enterprise tools': '功能无限、含企业工具的完整 WhatsApp 与 Telegram 套件',
-                'Contact Book Integration': '通讯录集成',
-                'Contact Book Messaging': '通讯录消息',
-                'Delivery Tracking': '送达跟踪',
-                'Document Sending (PDF)': '文档发送（PDF）',
-                'ENTERPRISE': '企业版',
-                'Emoji Support': '表情符号支持',
-                'Enhanced Message Capacity': '增强消息容量',
-                'Excel Contact Import': 'Excel 联系人导入',
-                'Future-Dated Messaging': '预约发送',
-                'GROWTH': '成长版',
-                'Get Started Today': '今天就开始',
-                'Group & Channel Broadcasting': '群组和频道广播',
-                'Group Broadcasting': '群组广播',
-                'Media Support': '媒体支持',
-                'Message Delivery Reports': '消息送达报告',
-                'Message Interval Controls': '消息间隔控制',
-                'Message Queue Management': '消息队列管理',
-                'Message Templates': '消息模板',
-                'Monthly': '按月',
-                'Multi-Language Support': '多语言支持',
-                'Multiple Device Connections': '多设备连接',
-                'Official WhatsApp & Telegram APIs ensure account safety with 99.9% delivery rates and zero ban risk': '官方 WhatsApp 与 Telegram API 确保账户安全，送达率 99.9%，零封号风险',
-                'Professional WhatsApp automation with essential features for small businesses': '为小型企业提供核心功能的专业 WhatsApp 自动化',
-                'Real-time Queue Monitoring': '实时队列监控',
-                'Real-time delivery tracking, engagement metrics, and campaign performance insights': '实时送达跟踪、互动指标和营销效果洞察',
-                'STARTER': '入门版',
-                'Scheduled Messages': '定时消息',
-                'Send unlimited messages to contacts, groups, and channels with smart queue management': '通过智能队列管理向联系人、群组和频道无限发送消息',
-                'Single Device': '单设备',
-                'Smart Automation': '智能自动化',
-                'Telegram Pro': 'Telegram 专业版',
-                'Telegram Pro - Complete Features': 'Telegram 专业版 - 全部功能',
-                'Ultimate Pro': '旗舰专业版',
-                'Ultimate Pro - Complete Features': '旗舰专业版 - 全部功能',
-                'Unlimited Broadcasting': '无限广播',
-                'Unlimited Everything': '一切无限',
-                'Unlimited Message Capacity': '无限消息容量',
-                'Unregistered Contact Messaging': '未保存联系人消息',
-                'Unsubscribe Link System': '退订链接系统',
-                'Video & Audio Support': '视频和音频支持',
-                'Web Control Panel': 'Web 控制面板',
-                'WhatsApp Pro': 'WhatsApp 专业版',
-                'WhatsApp Pro - Complete Features': 'WhatsApp 专业版 - 全部功能',
-                'White-label Solutions': '白标解决方案',
-                'Why Choose Our Platform?': '为什么选择我们的平台？',
-                'Yearly': '按年',
-                'official API integration': '官方 API 集成',
-                'unlimited messages': '无限消息',
-                '✅ 30-day money-back guarantee': '✅ 30 天退款保障',
-                '✅ 7-day money-back guarantee': '✅ 7 天退款保障',
-                '🏆 Most Popular': '🏆 最受欢迎',
-                '💰 Save 17%': '💰 节省 17%',
-                '🔥 LIMITED TIME: 50% OFF First Month': '🔥 限时：首月 5 折',
-                '🚀 Start Growing Now': '🚀 立即开始增长',
-                'ANNOUNCEMENT': '公告',
-                '✨ Big Upgrade Alert! ✨': '✨ 重大升级！✨',
-                '🚀 SmmExclusive V2 is LIVE!': '🚀 SmmExclusive V2 正式上线！',
-                'Our brand-new modern design is finally here — faster, sleeker, and more user-friendly than ever before.': '全新的现代设计终于来了——比以往更快、更简洁、更易用。',
-                '✔ Fresh modern interface': '✔ 全新现代界面',
-                '✔ Smoother navigation': '✔ 更流畅的导航',
-                '✔ Enhanced user experience': '✔ 更好的用户体验',
-                'From today, enjoy a next-level platform built just for you! 🎉': '从今天起，畅享专为您打造的全新平台！🎉',
-                '💭 We care about your opinions. Please feel free to contact us with your questions and suggestions.': '💭 我们重视您的意见，如有问题或建议请随时联系我们。',
-                'Stand Out, Stay Exclusive!': '脱颖而出，保持独特！',
-                'Buy Discord Boosts': '购买 Discord 助推',
-                'Buy Discord Friends': '购买 Discord 好友',
-                'Buy Discord Members': '购买 Discord 成员',
-                'Buy Discord Reactions': '购买 Discord 表情回应',
-                'Buy Discord SMM Panel Services': '购买 Discord SMM 面板服务',
-                'Buy Facebook SMM Panel Services': '购买 Facebook SMM 面板服务',
-                'Buy Facebook Followers': '购买 Facebook 粉丝',
-                'Buy Facebook Likes': '购买 Facebook 点赞',
-                'Buy Facebook Shares': '购买 Facebook 分享',
-                'Buy Facebook Views': '购买 Facebook 观看',
-                'Buy Instagram SMM Panel Services': '购买 Instagram SMM 面板服务',
-                'Buy Instagram Followers': '购买 Instagram 粉丝',
-                'Buy Instagram Likes': '购买 Instagram 点赞',
-                'Buy Instagram Views': '购买 Instagram 观看',
-                'Buy Instagram Comments': '购买 Instagram 评论',
-                'Buy Kick SMM Panel Services': '购买 Kick SMM 面板服务',
-                'Buy Kick Followers': '购买 Kick 粉丝',
-                'Buy Kick Views': '购买 Kick 观看',
-                'Buy Kick Chatters': '购买 Kick 聊天者',
-                'Buy Kick Subscribers': '购买 Kick 订阅者',
-                'Buy Snapchat Friends': '购买 Snapchat 好友',
-                'Buy Snapchat SMM Panel Services': '购买 Snapchat SMM 面板服务',
-                'Buy Snapchat Followers': '购买 Snapchat 粉丝',
-                'Buy Snapchat Views': '购买 Snapchat 观看',
-                'Buy Snapchat Score': '购买 Snapchat 分数',
-                'Buy Spotify SMM Panel Services': '购买 Spotify SMM 面板服务',
-                'Buy Spotify Followers': '购买 Spotify 粉丝',
-                'Buy Spotify Listeners': '购买 Spotify 听众',
-                'Buy Spotify Plays': '购买 Spotify 播放',
-                'Buy Spotify Saves': '购买 Spotify 收藏',
-                'Buy Telegram Members': '购买 Telegram 成员',
-                'Buy Telegram Reactions': '购买 Telegram 表情回应',
-                'Buy Telegram SMM Panel Services': '购买 Telegram SMM 面板服务',
-                'Buy Telegram Shares': '购买 Telegram 分享',
-                'Buy Telegram Views': '购买 Telegram 观看',
-                'Buy Threads SMM Panel Services': '购买 Threads SMM 面板服务',
-                'Buy Threads Followers': '购买 Threads 粉丝',
-                'Buy Threads Likes': '购买 Threads 点赞',
-                'Buy Threads Comments': '购买 Threads 评论',
-                'Buy Threads Reposts': '购买 Threads 转发',
-                'Buy TikTok SMM Panel Services': '购买 TikTok SMM 面板服务',
-                'Buy TikTok Followers': '购买 TikTok 粉丝',
-                'Buy TikTok Likes': '购买 TikTok 点赞',
-                'Buy TikTok Views': '购买 TikTok 观看',
-                'Buy TikTok Comments': '购买 TikTok 评论',
-                'Buy Twitch SMM Panel Services': '购买 Twitch SMM 面板服务',
-                'Buy Twitch Followers': '购买 Twitch 粉丝',
-                'Buy Twitch Views': '购买 Twitch 观看',
-                'Buy Twitch Subscribers': '购买 Twitch 订阅者',
-                'Buy Twitch Bits': '购买 Twitch Bits',
-                'Buy Twitter SMM Panel Services': '购买 Twitter SMM 面板服务',
-                'Buy Twitter Followers': '购买 Twitter 粉丝',
-                'Buy Twitter Likes': '购买 Twitter 点赞',
-                'Buy Twitter Comments': '购买 Twitter 评论',
-                'Buy Twitter Retweets': '购买 Twitter 转推',
-                'Buy YouTube SMM Panel Services': '购买 YouTube SMM 面板服务',
-                'Buy YouTube Likes': '购买 YouTube 点赞',
-                'Buy YouTube Views': '购买 YouTube 观看',
-                'Buy YouTube Comments': '购买 YouTube 评论',
-                'Buy YouTube Subscribers': '购买 YouTube 订阅者'
+        var COMPILED_SMM = null;
+        function getCompiledSMM() {
+            if (COMPILED_SMM) return COMPILED_SMM;
+            var phrases = [];
+            // Sort phrase pairs longest first so longer phrases always win
+            var sortedPhrases = SMM_PHRASE_PAIRS.slice().sort(function(a, b) { return b[0].length - a[0].length; });
+            for (var i = 0; i < sortedPhrases.length; i++) {
+                var p = sortedPhrases[i];
+                var pat = escRx(p[0]).replace(/\s+/g, '\\s+');
+                // Use Unicode-safe word boundaries so accented letters (e.g. Instantâneo, Automático) never split
+                var pre = /^[A-Za-z0-9]/.test(p[0]) ? '\\b' : '';
+                var suf = /[A-Za-z0-9]$/.test(p[0]) ? '(?![A-Za-z0-9\\u00C0-\\u024F])' : '';
+                var pe = { rx: new RegExp(pre + pat + suf, 'gi') };
+                if (PACK_LANG) pe[PACK_LANG] = SMM_PHRASES[p[0]];
+                phrases.push(pe);
             }
-            /* , ko: { 'Home': '홈', ... }   <- add more languages here */
+            var words = [];
+            var sortedWords = SMM_WORD_PAIRS.slice().sort(function(a, b) { return b[0].length - a[0].length; });
+            for (var j = 0; j < sortedWords.length; j++) {
+                var w = sortedWords[j];
+                var we = { rx: new RegExp('\\b' + escRx(w[0]) + '(?![A-Za-z0-9\\u00C0-\\u024F])', 'gi') };
+                if (PACK_LANG) we[PACK_LANG] = SMM_WORDS[w[0]];
+                words.push(we);
+            }
+            COMPILED_SMM = { phrases: phrases, words: words };
+            return COMPILED_SMM;
+        }
+
+        function translateSMMLine(line, lang, d) {
+            if (!line || !/[A-Za-z]/.test(line)) return line;
+            var trimmed = norm(line);
+            if (!trimmed) return line;
+
+            // 1) Exact dictionary lookup first
+            if (d) {
+                var hk = has(d, trimmed);
+                if (hk) {
+                    return line.match(/^\s*/)[0] + d[hk] + line.match(/\s*$/)[0];
+                }
+            }
+
+            // Skip pure URLs or email addresses
+            if (/^(https?:\/\/|www\.|t\.me\/|\S+@\S+\.\S+)$/i.test(trimmed)) return line;
+
+            // Protect inline URLs before running phrase replacements
+            var urls = [];
+            var out = line.replace(/https?:\/\/\S+|www\.\S+|t\.me\/\S+/gi, function(m) {
+                urls.push(m);
+                return '\uE000' + (urls.length - 1) + '\uE000';
+            });
+
+            var compiled = getCompiledSMM();
+
+            // 2) Multi-word SMM phrases
+            for (var i = 0; i < compiled.phrases.length; i++) {
+                var pr = compiled.phrases[i];
+                out = out.replace(pr.rx, pr[lang] != null ? pr[lang] : '$&');
+            }
+
+            // 3) Speed / Rate slash units (/Day, /Hour, Per Day, Per Hour)
+            if (lang === 'zh') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/天') : '/天'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/小时') : '/小时'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 天')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 小时')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 分钟')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 秒')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 个月')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 年')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, '$1 天补充')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, '补充: $1 天')
+                    .replace(/\bR(\d+)\b/g, '补充$1天');
+            } else if (lang === 'pt') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/Dia') : '/Dia'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/Hora') : '/Hora'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 Dias')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 Horas')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 Minutos')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 Segundos')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 Meses')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 Anos')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Reposição $1 Dias')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Reposição: $1 Dias');
+            } else if (lang === 'ko') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/일') : '/일'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/시간') : '/시간'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1일')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1시간')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1분')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1초')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1개월')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1년')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, '$1일 리필')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, '리필: $1일')
+                    .replace(/\bR(\d+)\b/g, '$1일 리필');
+            } else if (lang === 'pl') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/dzień') : '/dzień'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/godz.') : '/godz.'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 dni')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 godz.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 min')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 s')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 mies.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 lat')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Uzupełnienie $1 dni')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Uzupełnienie: $1 dni')
+                    .replace(/\bR(\d+)\b/g, 'Uzupełnienie $1 dni');
+            } else if (lang === 'tr') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/Gün') : '/Gün'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/Saat') : '/Saat'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 Gün')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 Saat')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 Dakika')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 Saniye')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 Ay')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 Yıl')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, '$1 Gün Telafi')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Telafi: $1 Gün')
+                    .replace(/\bR(\d+)\b/g, '$1 Gün Telafi');
+            } else if (lang === 'ja') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/日') : '/日'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/時間') : '/時間'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1日')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1時間')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1分')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1秒')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1か月')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1年')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, '$1日リフィル')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'リフィル: $1日')
+                    .replace(/\bR(\d+)\b/g, '$1日リフィル');
+            } else if (lang === 'es') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/día') : '/día'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/hora') : '/hora'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 días')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 horas')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 minutos')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 segundos')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 meses')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 años')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Reposición $1 días')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Reposición: $1 días')
+                    .replace(/\bR(\d+)\b/g, 'Reposición $1 días');
+            } else if (lang === 'hi') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/दिन') : '/दिन'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/घंटा') : '/घंटा'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 दिन')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 घंटे')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 मिनट')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 सेकंड')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 महीने')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 साल')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, '$1 दिन रिफ़िल')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'रिफ़िल: $1 दिन')
+                    .replace(/\bR(\d+)\b/g, '$1 दिन रिफ़िल');
+            } else if (lang === 'ru') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/день') : '/день'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/час') : '/час'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 дн.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 ч.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 мин.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 сек.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 мес.')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 г.')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Докрутка $1 дн.')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Докрутка: $1 дн.')
+                    .replace(/\bR(\d+)\b/g, 'Докрутка $1 дн.');
+            } else if (lang === 'fr') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/jour') : '/jour'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/heure') : '/heure'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 jours')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 heures')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 minutes')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 secondes')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 mois')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 ans')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Recharge $1 jours')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Recharge : $1 jours')
+                    .replace(/\bR(\d+)\b/g, 'Recharge $1 jours');
+            } else if (lang === 'ar') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/يوم') : '/يوم'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/ساعة') : '/ساعة'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 يوم')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 ساعة')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 دقيقة')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 ثانية')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 شهر')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 سنة')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'تعويض $1 يوم')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'تعويض: $1 يوم')
+                    .replace(/\bR(\d+)\b/g, 'تعويض $1 يوم');
+            }
+
+            // 4) Single-word SMM terms
+            for (var j = 0; j < compiled.words.length; j++) {
+                var wr = compiled.words[j];
+                out = out.replace(wr.rx, wr[lang] != null ? wr[lang] : '$&');
+            }
+
+            // Restore protected URLs
+            if (urls.length) {
+                out = out.replace(/\uE000(\d+)\uE000/g, function(_, idx) { return urls[Number(idx)] || ''; });
+            }
+
+            return out;
+        }
+
+        var SMM_LANGS = { zh: 1, pt: 1, ko: 1, pl: 1, tr: 1, ja: 1, es: 1, hi: 1, ru: 1, fr: 1, ar: 1 };
+        if (PACK_LANG) SMM_LANGS[PACK_LANG] = 1;
+        function translateSMMText(text, lang, d) {
+            if (!text || !SMM_LANGS[lang] || !/[A-Za-z]/.test(text)) return text;
+            if (text.indexOf('\n') !== -1) {
+                return text.split('\n').map(function(line) { return translateSMMLine(line, lang, d); }).join('\n');
+            }
+            return translateSMMLine(text, lang, d);
+        }
+
+        /* ================= GERMAN (de) =================
+           Self-contained block: UI dictionary + SMM service-name rules for German.
+           It does not touch the other languages' rows; it plugs into the same functions. */
+
+        // English SMM phrase/word -> German (same keys as SMM_PHRASE_PAIRS / SMM_WORD_PAIRS)
+        var SMM_DE = PACK_LANG === 'de' ? Object.assign({}, SMM_PHRASES, SMM_WORDS) : {};
+
+        // German replacements are swapped for placeholder tokens while a line is processed, so a German
+        // result (e.g. "Profile") is never matched again by a later English word rule. Tokens hold no letters.
+        var DE_TOK = null;
+        function deTok(s) {
+            if (!DE_TOK) return s;
+            DE_TOK.push(s);
+            return '' + (DE_TOK.length - 1) + '';
+        }
+        function deFixed(s) { return function() { return deTok(s); }; }
+        function deUnit(word) {
+            return function(m, g1) { return deTok(String(g1).replace(/\s*to\s*/i, ' bis ') + ' ' + word); };
+        }
+        function deSlash(word) {
+            return function(m, g1) { return deTok(g1 ? (g1 + word) : word); };
+        }
+        var COMPILED_DE = null;
+        function getCompiledDE() {
+            if (COMPILED_DE) return COMPILED_DE;
+            var phrases = [];
+            var sp = SMM_PHRASE_PAIRS.slice().sort(function(a, b) { return b[0].length - a[0].length; });
+            for (var i = 0; i < sp.length; i++) {
+                var en = sp[i][0];
+                if (!Object.prototype.hasOwnProperty.call(SMM_DE, en)) continue;
+                var pat = escRx(en).replace(/\s+/g, '\\s+');
+                var pre = /^[A-Za-z0-9]/.test(en) ? '\\b' : '';
+                var suf = /[A-Za-z0-9]$/.test(en) ? '(?![A-Za-z0-9\\u00C0-\\u024F])' : '';
+                phrases.push({ rx: new RegExp(pre + pat + suf, 'gi'), de: deFixed(SMM_DE[en]) });
+            }
+            // Speed / time units (run after phrases and before single words, like the other languages)
+            var N = '(\\d+\\s*(?:-|~|to)\\s*\\d+|\\d+)\\s*';
+            phrases.push({ rx: /\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, de: deSlash('/Tag') });
+            phrases.push({ rx: /\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, de: deSlash('/Std.') });
+            phrases.push({ rx: /\b(\d+)\s*[dD]\s+Refill\b/gi, de: function(m, g1) { return deTok(g1 + ' Tage Nachfüllen'); } });
+            phrases.push({ rx: /\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, de: function(m, g1) { return deTok('Nachfüllen: ' + g1 + ' Tage'); } });
+            phrases.push({ rx: new RegExp(N + 'days?\\b', 'gi'), de: deUnit('Tage') });
+            phrases.push({ rx: new RegExp(N + '(?:hours?|hrs?)\\b', 'gi'), de: deUnit('Std.') });
+            phrases.push({ rx: new RegExp(N + '(?:minutes?|mins?|min)\\b', 'gi'), de: deUnit('Min.') });
+            phrases.push({ rx: new RegExp(N + '(?:seconds?|secs?|sec)\\b', 'gi'), de: deUnit('Sek.') });
+            phrases.push({ rx: new RegExp(N + 'months?\\b', 'gi'), de: deUnit('Monate') });
+            phrases.push({ rx: new RegExp(N + 'years?\\b', 'gi'), de: deUnit('Jahre') });
+            phrases.push({ rx: /\bR(\d+)\b/g, de: function(m, g1) { return deTok(g1 + ' Tage Nachfüllen'); } });
+            var words = [];
+            var sw = SMM_WORD_PAIRS.slice().sort(function(a, b) { return b[0].length - a[0].length; });
+            for (var j = 0; j < sw.length; j++) {
+                var w = sw[j][0];
+                if (!Object.prototype.hasOwnProperty.call(SMM_DE, w)) continue;
+                words.push({ rx: new RegExp('\\b' + escRx(w) + '(?![A-Za-z0-9\\u00C0-\\u024F])', 'gi'), de: deFixed(SMM_DE[w]) });
+            }
+            COMPILED_DE = { phrases: phrases, words: words };
+            return COMPILED_DE;
+        }
+        // Plug German into the shared SMM translator without editing it
+        var DE_ACTIVE = false;
+        var baseGetCompiledSMM = getCompiledSMM;
+        getCompiledSMM = function() { return DE_ACTIVE ? getCompiledDE() : baseGetCompiledSMM(); };
+        var baseTranslateSMMLine = translateSMMLine;
+        translateSMMLine = function(line, lang, d) {
+            if (lang !== 'de') return baseTranslateSMMLine(line, lang, d);
+            DE_ACTIVE = true;
+            DE_TOK = [];
+            var res;
+            try {
+                res = baseTranslateSMMLine(line, lang, d);
+                if (res && DE_TOK.length) {
+                    var toks = DE_TOK;
+                    res = res.replace(/(\d+)/g, function(_, n) { return toks[Number(n)] || ''; });
+                }
+            } finally {
+                DE_ACTIVE = false;
+                DE_TOK = null;
+            }
+            return res;
         };
+        SMM_LANGS.de = 1;
+        // Fallback detection: German panel menu texts (used only when the panel/html language code is not set)
+        var DE_CHECKED = false;
+        var baseDetectLang = detectLang;
+        detectLang = function() {
+            var l = baseDetectLang();
+            if (l !== 'en' || DE_CHECKED) return l;
+            DE_CHECKED = true;
+            var side = document.getElementById('sidebar');
+            var txt = side ? side.textContent : '';
+            if (!txt) {
+                var probe = document.querySelector('meta[name="t-probe"]');
+                txt = probe ? (probe.getAttribute('content') || '') : '';
+            }
+            if (/(neue bestellung|bestellungen|guthaben|abmelden|anmelden|einloggen|dienste|passwort|suche)/i.test(txt)) {
+                LANG = 'de';
+                return 'de';
+            }
+            return l;
+        };
+        /* ================= END GERMAN (de) ================= */
 
         var LANG = null;
+        var USER_PANEL_LANG = ({{ (user['lang']|default(site['iso_lang_code']|default('')))|json_encode|raw }} || '').toLowerCase().split(/[-_]/)[0];
+        function normalizeLangCode(c) {
+            c = String(c || '').toLowerCase().split(/[-_]/)[0];
+            if (c === 'cn') return 'zh';
+            if (c === 'br' || c === 'bp') return 'pt';
+            if (c === 'kr') return 'ko';
+            if (c === 'jp') return 'ja';
+            return c;
+        }
         function detectLang() {
             if (LANG) return LANG;
-            var code = (document.documentElement.getAttribute('lang') || '').toLowerCase().split(/[-_]/)[0];
-            if (code === 'cn') code = 'zh';
+            var uCode = normalizeLangCode(USER_PANEL_LANG);
+            if (I18N[uCode]) return (LANG = uCode);
+            var code = normalizeLangCode(document.documentElement.getAttribute('lang') || '');
             if (I18N[code]) return (LANG = code);
             // Fallback: detect from the panel's own (translated) sidebar menu texts
             var side = document.getElementById('sidebar');
@@ -999,7 +422,14 @@
             if (/[가-힯]/.test(txt)) LANG = 'ko';
             else if (/[぀-ヿ]/.test(txt)) LANG = 'ja';
             else if (/[Ѐ-ӿ]/.test(txt)) LANG = 'ru';
+            else if (/[\u0600-\u06FF]/.test(txt)) LANG = 'ar';
             else if (/[一-鿿]/.test(txt)) LANG = 'zh';
+            else if (/[\u0900-\u097F]/.test(txt)) LANG = 'hi';
+            else if (/(nouvelle commande|commandes|déconnexion|ajouter des fonds|abonnements)/i.test(txt)) LANG = 'fr';
+            else if (/(nuevo pedido|servicios|añadir fondos|cerrar sesión|suscripciones)/i.test(txt)) LANG = 'es';
+            else if (/\b(novo pedido|pedidos|serviços|adicionar saldo|entrar|sair|pesquisar|assinaturas|reembolsos|afiliados|atualizações)\b/i.test(txt)) LANG = 'pt';
+            else if (/[ğışİĞŞ]/.test(txt) || /(yeni sipariş|siparişler|hizmetler|bakiye|çıkış)/i.test(txt)) LANG = 'tr';
+            else if (/[ąćęłńśźżĄĆĘŁŃŚŹŻ]/.test(txt) || /(nowe zamówienie|zamówienia|usługi|doładuj|wyloguj)/i.test(txt)) LANG = 'pl';
             else LANG = 'en';
             return LANG;
         }
@@ -1017,11 +447,19 @@
             return v ? String(s).replace(/\{(\w+)\}/g, function(m, k) { return v[k] !== undefined ? v[k] : m; }) : s;
         }
 
+        // Public helper for translating dynamic SMM service/category/description strings
+        window.translateSMM = function(str) {
+            var lang = detectLang();
+            var d = dict();
+            return d ? translateSMMText(String(str || ''), lang, d) : String(str || '');
+        };
+
         // JS: T('English text', { n: 3 })
         window.T = function(en, vars) {
             var d = dict();
+            var lang = detectLang();
             var hk = d ? has(d, en) : null;
-            var s = hk ? d[hk] : en;
+            var s = hk ? d[hk] : (d ? translateSMMText(String(en || ''), lang, d) : en);
             return fill(s, vars);
         };
 
@@ -1029,11 +467,17 @@
         window.applyT = function(root) {
             var d = dict();
             if (!d) return;
+            var lang = detectLang();
             root = root || document;
             root.querySelectorAll('[data-t]').forEach(function(el) {
                 var key = el.getAttribute('data-t-key') || norm(el.textContent);
                 el.setAttribute('data-t-key', key);
-                var hk = has(d, key); if (hk) el.textContent = d[hk];
+                var hk = has(d, key);
+                if (hk) el.textContent = d[hk];
+                else {
+                    var smm = translateSMMText(key, lang, d);
+                    if (smm !== key) el.textContent = smm;
+                }
             });
             root.querySelectorAll('[data-t-ph]').forEach(function(el) {
                 var key = el.getAttribute('data-t-ph') || el.getAttribute('placeholder') || '';
@@ -1052,17 +496,29 @@
             return el ? (el.getAttribute('data-t-key') || norm(el.textContent)) : '';
         };
 
-        // AUTO: any text node whose whole text is a dictionary key gets translated,
-        // including texts that page scripts render later (tables, buttons, messages...).
+        // AUTO: any text node whose whole text is a dictionary key OR contains SMM service/category/description terms
+        // gets translated, including texts that page scripts render later (tables, dropdowns, modals, descriptions...).
         // Form fields, code blocks and elements marked data-no-t are never touched.
         var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1, CODE: 1, PRE: 1, NOSCRIPT: 1, TITLE: 1 };
+        var isMutatingText = false;
         function autoText(n, d) {
             var v = n.nodeValue, p = n.parentNode;
             if (!v || !p || p.nodeType !== 1 || SKIP_TAGS[p.nodeName] || !/[A-Za-z]/.test(v)) return;
-            var k = has(d, norm(v));
-            if (!k) return;
-            if (p.closest && p.closest('[data-no-t],[contenteditable="true"],[data-t]:not([data-t-key])')) return;
-            n.nodeValue = v.match(/^\s*/)[0] + d[k] + v.match(/\s*$/)[0];
+            if (p.closest && p.closest('[data-no-t],[contenteditable="true"],[data-t]:not([data-t-key]),#user-dropdown-toggle,#language-dropdown-container,#balance-currency-container')) return;
+            var trimmed = norm(v);
+            if (!trimmed) return;
+            var k = has(d, trimmed);
+            var nextVal;
+            if (k) {
+                nextVal = v.match(/^\s*/)[0] + d[k] + v.match(/\s*$/)[0];
+            } else {
+                nextVal = translateSMMText(v, detectLang(), d);
+            }
+            if (nextVal && nextVal !== v) {
+                isMutatingText = true;
+                n.nodeValue = nextVal;
+                isMutatingText = false;
+            }
         }
         function autoWalk(root, d) {
             if (!root) return;
@@ -1079,112 +535,306 @@
             autoWalk(document.body, d);
             if (window.MutationObserver) {
                 new MutationObserver(function(muts) {
+                    if (isMutatingText) return;
                     for (var i = 0; i < muts.length; i++) {
-                        var added = muts[i].addedNodes;
-                        for (var j = 0; j < added.length; j++) autoWalk(added[j], d);
+                        var m = muts[i];
+                        if (m.type === 'characterData') {
+                            autoText(m.target, d);
+                        } else if (m.addedNodes) {
+                            for (var j = 0; j < m.addedNodes.length; j++) autoWalk(m.addedNodes[j], d);
+                        }
                     }
-                }).observe(document.body, { childList: true, subtree: true });
+                }).observe(document.body, { childList: true, subtree: true, characterData: true });
             }
         };
     })();
     </script>
 
+    {% if site['languages']|length > 1 %}
+    <!-- Zero-Package Automatic Country & Language Detection -->
+    <script>
+    (function() {
+        var MANUAL_KEY = 'smm_lang_manual_v1';
+        var isAuth     = {% if user['auth'] %}true{% else %}false{% endif %};
+        var autoKey    = isAuth ? 'smm_lang_auto_auth_v1' : 'smm_lang_auto_guest_v1';
+        var csrfToken  = {{ csrftoken|default('')|json_encode|raw }};
+        var currentLang = ({{ (user['lang']|default(site['iso_lang_code']|default('')))|json_encode|raw }} || '').toLowerCase();
+
+        var panelLangs = [
+            {% for language in site['languages'] %}
+            {
+                code: {{ language['code']|default('')|json_encode|raw }},
+                name: {{ language['name']|default('')|json_encode|raw }},
+                url:  {{ language['url']|default('')|json_encode|raw }},
+                active: {% if language['active'] or language['code'] == user['lang'] %}true{% else %}false{% endif %}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+
+        // Expose helper so manual language switcher can mark manual override
+        window.__markManualLanguage = function(code) {
+            try {
+                localStorage.setItem(MANUAL_KEY, String(code || '').toLowerCase());
+                localStorage.setItem(autoKey, String(code || '').toLowerCase());
+            } catch (e) {}
+        };
+
+        // Respect manual choice or already-completed auto-detection
+        try {
+            if (localStorage.getItem(MANUAL_KEY) || localStorage.getItem(autoKey)) {
+                return;
+            }
+        } catch (e) {
+            return;
+        }
+
+        // Country Code (ISO 3166-1 alpha-2) -> Preferred Language Codes
+        var COUNTRY_TO_LANGS = {
+            CN: ['zh', 'cn', 'zh-cn'],
+            TW: ['zh-tw', 'zh', 'cn'],
+            HK: ['zh-hk', 'zh-tw', 'zh', 'cn'],
+            MO: ['zh', 'cn'],
+            SG: ['zh', 'en'],
+            TR: ['tr'],
+            AZ: ['az', 'tr'],
+            CY: ['tr', 'el'],
+            KR: ['ko', 'kr'],
+            JP: ['ja', 'jp'],
+            RU: ['ru'],
+            BY: ['ru', 'be'],
+            KZ: ['ru', 'kk'],
+            KG: ['ru', 'ky'],
+            UA: ['uk', 'ru'],
+            UZ: ['uz', 'ru'],
+            DE: ['de'],
+            AT: ['de'],
+            CH: ['de', 'fr', 'it'],
+            FR: ['fr'],
+            BE: ['fr', 'nl'],
+            ES: ['es'],
+            MX: ['es'],
+            AR: ['es'],
+            CO: ['es'],
+            CL: ['es'],
+            PE: ['es'],
+            VE: ['es'],
+            PT: ['pt', 'pt-br', 'br'],
+            BR: ['pt-br', 'pt', 'br'],
+            IT: ['it'],
+            NL: ['nl'],
+            PL: ['pl'],
+            RO: ['ro'],
+            GR: ['el', 'gr'],
+            SA: ['ar'],
+            AE: ['ar'],
+            EG: ['ar'],
+            IQ: ['ar'],
+            KW: ['ar'],
+            QA: ['ar'],
+            JO: ['ar'],
+            LB: ['ar'],
+            MA: ['ar', 'fr'],
+            DZ: ['ar', 'fr'],
+            TN: ['ar', 'fr'],
+            IR: ['fa', 'ir'],
+            IN: ['hi', 'en'],
+            PK: ['ur', 'en'],
+            BD: ['bn', 'en'],
+            ID: ['id'],
+            MY: ['ms', 'en', 'zh'],
+            VN: ['vi', 'vn'],
+            TH: ['th'],
+            IL: ['he', 'iw'],
+            US: ['en'],
+            GB: ['en'],
+            CA: ['en', 'fr'],
+            AU: ['en'],
+            NZ: ['en']
+        };
+
+        // Timezone -> Country Code fallback (instant, offline)
+        var TZ_TO_COUNTRY = {
+            'asia/shanghai': 'CN',
+            'asia/chongqing': 'CN',
+            'asia/harbin': 'CN',
+            'asia/urumqi': 'CN',
+            'asia/hong_kong': 'HK',
+            'asia/taipei': 'TW',
+            'asia/macau': 'MO',
+            'europe/istanbul': 'TR',
+            'asia/istanbul': 'TR',
+            'asia/baku': 'AZ',
+            'asia/seoul': 'KR',
+            'asia/tokyo': 'JP',
+            'europe/moscow': 'RU',
+            'europe/minsk': 'BY',
+            'asia/almaty': 'KZ',
+            'europe/kiev': 'UA',
+            'europe/kyiv': 'UA',
+            'europe/berlin': 'DE',
+            'europe/vienna': 'AT',
+            'europe/zurich': 'CH',
+            'europe/paris': 'FR',
+            'europe/madrid': 'ES',
+            'america/mexico_city': 'MX',
+            'america/argentina/buenos_aires': 'AR',
+            'america/bogota': 'CO',
+            'america/santiago': 'CL',
+            'america/lima': 'PE',
+            'europe/lisbon': 'PT',
+            'america/sao_paulo': 'BR',
+            'europe/rome': 'IT',
+            'europe/amsterdam': 'NL',
+            'europe/warsaw': 'PL',
+            'europe/bucharest': 'RO',
+            'europe/athens': 'GR',
+            'asia/riyadh': 'SA',
+            'asia/dubai': 'AE',
+            'africa/cairo': 'EG',
+            'asia/baghdad': 'IQ',
+            'asia/tehran': 'IR',
+            'asia/kolkata': 'IN',
+            'asia/calcutta': 'IN',
+            'asia/karachi': 'PK',
+            'asia/jakarta': 'ID',
+            'asia/kuala_lumpur': 'MY',
+            'asia/ho_chi_minh': 'VN',
+            'asia/saigon': 'VN',
+            'asia/bangkok': 'TH'
+        };
+
+        function findMatchingPanelLang(candidates) {
+            if (!candidates || !candidates.length) return null;
+            for (var i = 0; i < candidates.length; i++) {
+                var cand = String(candidates[i] || '').toLowerCase();
+                if (!cand) continue;
+                var candBase = cand.split(/[-_]/)[0];
+                // 1) Exact code match
+                for (var j = 0; j < panelLangs.length; j++) {
+                    var pCode = String(panelLangs[j].code || '').toLowerCase();
+                    if (pCode === cand) return panelLangs[j];
+                }
+                // 2) Base prefix match (e.g. zh-cn <-> zh, cn <-> zh)
+                for (var k = 0; k < panelLangs.length; k++) {
+                    var pBase = String(panelLangs[k].code || '').toLowerCase().split(/[-_]/)[0];
+                    if (pBase === candBase || (candBase === 'zh' && pBase === 'cn') || (candBase === 'cn' && pBase === 'zh')) {
+                        return panelLangs[k];
+                    }
+                }
+            }
+            return null;
+        }
+
+        function detectCandidatesFromBrowser() {
+            var candidates = [];
+            // 1) Timezone
+            try {
+                var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+                if (tz && TZ_TO_COUNTRY[tz] && COUNTRY_TO_LANGS[TZ_TO_COUNTRY[tz]]) {
+                    candidates = candidates.concat(COUNTRY_TO_LANGS[TZ_TO_COUNTRY[tz]]);
+                }
+            } catch (e) {}
+
+            // 2) Navigator languages (e.g. zh-CN, tr-TR)
+            var navLangs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+            for (var i = 0; i < navLangs.length; i++) {
+                var raw = String(navLangs[i] || '').trim();
+                if (!raw) continue;
+                var parts = raw.split(/[-_]/);
+                var langPart = (parts[0] || '').toLowerCase();
+                var regionPart = (parts[1] || '').toUpperCase();
+                if (regionPart && COUNTRY_TO_LANGS[regionPart]) {
+                    candidates = candidates.concat(COUNTRY_TO_LANGS[regionPart]);
+                }
+                if (langPart) {
+                    candidates.push(raw.toLowerCase());
+                    candidates.push(langPart);
+                    if (langPart === 'zh') candidates.push('cn');
+                }
+            }
+            return candidates;
+        }
+
+        function applyDetectedLanguage(target) {
+            if (!target || !target.code) return;
+            var targetCode = String(target.code).toLowerCase();
+
+            // Lock first so it never loops
+            try {
+                localStorage.setItem(autoKey, targetCode);
+            } catch (e) {}
+
+            // Already on this language? Done!
+            if (target.active || (currentLang && currentLang === targetCode)) {
+                return;
+            }
+
+            if (isAuth) {
+                // Authenticated user: update account language via POST /account and reload current page
+                var body = 'SettingsFrom%5Blang%5D=' + encodeURIComponent(target.code) + '&_csrf=' + encodeURIComponent(csrfToken);
+                fetch('/account', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    credentials: 'same-origin',
+                    body: body
+                }).then(function() {
+                    window.location.reload();
+                }).catch(function() {});
+            } else if (target.url && target.url !== '#' && target.url !== window.location.pathname) {
+                // Guest user: redirect to the panel's language URL
+                window.location.replace(target.url);
+            }
+        }
+
+        // Try Cloudflare same-origin /cdn-cgi/trace first (~15ms, real IP country), fallback to browser Timezone + Locale
+        var settled = false;
+        function finishWithCandidates(candidates) {
+            if (settled) return;
+            settled = true;
+            var match = findMatchingPanelLang(candidates);
+            if (!match) {
+                match = findMatchingPanelLang(detectCandidatesFromBrowser());
+            }
+            if (match) {
+                applyDetectedLanguage(match);
+            } else {
+                try { localStorage.setItem(autoKey, 'default'); } catch (e) {}
+            }
+        }
+
+        var timer = setTimeout(function() {
+            finishWithCandidates(detectCandidatesFromBrowser());
+        }, 1200);
+
+        if (window.fetch) {
+            fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'same-origin' })
+                .then(function(res) { return res.ok ? res.text() : ''; })
+                .then(function(txt) {
+                    clearTimeout(timer);
+                    var m = txt && txt.match(/(?:^|\n)loc=([A-Z]{2})(?:\n|$)/);
+                    var country = m ? m[1] : '';
+                    if (country && COUNTRY_TO_LANGS[country]) {
+                        finishWithCandidates(COUNTRY_TO_LANGS[country]);
+                    } else {
+                        finishWithCandidates(detectCandidatesFromBrowser());
+                    }
+                })
+                .catch(function() {
+                    clearTimeout(timer);
+                    finishWithCandidates(detectCandidatesFromBrowser());
+                });
+        } else {
+            clearTimeout(timer);
+            finishWithCandidates(detectCandidatesFromBrowser());
+        }
+    })();
+    </script>
+    {% endif %}
+
 {% if user['auth'] and page['url'] != '/confirmemail' %}
 
- <link rel="stylesheet" href="https://cdn.sosyaltrend.net/dashboard/styles.css?time=455555555">
-    <link rel="stylesheet" href="https://cdn.sosyaltrend.net/dashboard/style2.css?time=455555555">
     <!-- Dark Mode Styles (eski cdn.sosyaltrend.net/dashboard/dark-mode.css yerine - domain kapandı) -->
-    <style id="dark-mode-styles">
-        html.dark-mode { color-scheme: dark; }
-        html.dark-mode body,
-        html.dark-mode #body-element { background-color: #0b1120 !important; color: #cbd5e1 !important; }
-
-        /* Arka planlar */
-        html.dark-mode .bg-white,
-        html.dark-mode .bg-white\/80,
-        html.dark-mode .bg-white\/90,
-        html.dark-mode .bg-white\/95 { background-color: #111827 !important; }
-        html.dark-mode .bg-gray-50,
-        html.dark-mode .bg-slate-50,
-        html.dark-mode .bg-gray-100,
-        html.dark-mode .bg-slate-100 { background-color: #0f172a !important; }
-        html.dark-mode .bg-gray-200,
-        html.dark-mode .bg-slate-200 { background-color: #1e293b !important; }
-        html.dark-mode .bg-blue-50,
-        html.dark-mode .bg-indigo-50,
-        html.dark-mode .bg-sky-50 { background-color: rgba(59, 130, 246, 0.12) !important; }
-        html.dark-mode .bg-green-50 { background-color: rgba(34, 197, 94, 0.12) !important; }
-        html.dark-mode .bg-red-50 { background-color: rgba(239, 68, 68, 0.12) !important; }
-        html.dark-mode .bg-yellow-50,
-        html.dark-mode .bg-orange-50 { background-color: rgba(234, 179, 8, 0.12) !important; }
-        html.dark-mode .bg-purple-50 { background-color: rgba(139, 92, 246, 0.12) !important; }
-
-        /* Hover arka planları */
-        html.dark-mode .hover\:bg-gray-50:hover,
-        html.dark-mode .hover\:bg-gray-100:hover,
-        html.dark-mode .hover\:bg-slate-50:hover,
-        html.dark-mode .hover\:bg-slate-100:hover,
-        html.dark-mode .hover\:bg-gray-900\/5:hover { background-color: #1e293b !important; }
-        html.dark-mode .hover\:bg-indigo-50:hover,
-        html.dark-mode .hover\:bg-blue-50:hover { background-color: rgba(59, 130, 246, 0.15) !important; }
-        html.dark-mode .bg-gray-900\/5 { background-color: rgba(255, 255, 255, 0.06) !important; }
-
-        /* Yazı renkleri */
-        html.dark-mode .text-black,
-        html.dark-mode .text-gray-900,
-        html.dark-mode .text-slate-900 { color: #f8fafc !important; }
-        html.dark-mode .text-gray-800,
-        html.dark-mode .text-slate-800 { color: #e2e8f0 !important; }
-        html.dark-mode .text-gray-700,
-        html.dark-mode .text-slate-700 { color: #cbd5e1 !important; }
-        html.dark-mode .text-gray-600,
-        html.dark-mode .text-slate-600 { color: #94a3b8 !important; }
-        html.dark-mode .text-gray-500,
-        html.dark-mode .text-slate-500 { color: #8b9ab0 !important; }
-        html.dark-mode .hover\:text-gray-900:hover,
-        html.dark-mode .hover\:text-gray-800:hover { color: #ffffff !important; }
-        html.dark-mode h1, html.dark-mode h2, html.dark-mode h3,
-        html.dark-mode h4, html.dark-mode h5, html.dark-mode h6 { color: #f1f5f9; }
-
-        /* Kenarlıklar */
-        html.dark-mode .border-gray-100,
-        html.dark-mode .border-gray-200,
-        html.dark-mode .border-gray-300,
-        html.dark-mode .border-slate-200,
-        html.dark-mode .border-gray-200\/80 { border-color: #1f2a3c !important; }
-        html.dark-mode .divide-gray-100 > * + *,
-        html.dark-mode .divide-gray-200 > * + * { border-color: #1f2a3c !important; }
-
-        /* Form elemanları */
-        html.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
-        html.dark-mode select,
-        html.dark-mode textarea {
-            background-color: #0f172a !important;
-            color: #e2e8f0 !important;
-            border-color: #26334a !important;
-        }
-        html.dark-mode input::placeholder,
-        html.dark-mode textarea::placeholder { color: #64748b !important; }
-        html.dark-mode option { background-color: #0f172a; color: #e2e8f0; }
-
-        /* Tablolar */
-        html.dark-mode table thead { background-color: #0f172a !important; }
-        html.dark-mode table tbody tr:hover { background-color: #162033 !important; }
-
-        /* Gölgeler */
-        html.dark-mode .shadow-sm,
-        html.dark-mode .shadow,
-        html.dark-mode .shadow-md,
-        html.dark-mode .shadow-lg { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important; }
-
-        /* Scrollbar */
-        html.dark-mode .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
-
-        /* Tema butonu ikonları: açık modda güneş, koyu modda ay */
-        html.dark-mode .theme-toggle-btn .light-icon { display: none !important; }
-        html.dark-mode .theme-toggle-btn .dark-icon { display: inline-block !important; }
-        html.dark-mode .theme-toggle-btn { color: #fbbf24 !important; }
-    </style>
+    <link rel="stylesheet" id="dark-mode-styles" href="https://stellular-entremet-72cec4.netlify.app/css/layout-1.css?v=1">
     <script>
     // Prevent FOUC - Apply theme immediately
     (function() {
@@ -1232,10 +882,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Tailwind: prebuilt tw.css is linked at the end of <head> (was cdn.tailwindcss.com) -->
 
            {% for script in site['scripts'] %}
             <script type="text/javascript" {% if script['src'] %} src="{{ script['src'] }}" {% endif %}>
@@ -1295,447 +942,8 @@
           });
       })();
       </script>
-    <style type="text/tailwindcss">
-        .user-dropdown-menu {
-            @apply opacity-0 invisible transition-all duration-200 ease-in-out transform translate-y-2;
-        }
-        .user-dropdown-menu.active {
-            @apply opacity-100 visible translate-y-0;
-        }
-        .user-profile-container.active .dropdown-icon {
-            @apply rotate-180;
-        }
-        .btn-custom-active {
-            border: 1px solid #4580f7;
-            background: linear-gradient(
-                0deg,
-                rgba(255, 255, 255, 0.16) 6.48%,
-                rgba(255, 255, 255, 0) 100%
-            ),
-            #134de2;
-            box-shadow: 0px 0px 0px 1px #4580f7;
-        }
-        .btn-custom-active:hover {
-            background: #103fad;
-            border-color: #103fad;
-        }
-        .avatar-custom-style {
-            border: 1px solid #4580f7;
-            background: radial-gradient(
-              92.44% 92.44% at 53.86% 101.1%,
-              #4580f7 0%,
-              #145ff5 52.51%
-            );
-        }
-        #top-bar::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-color: rgb(0 0 0 / 0.5);
-            opacity: 0;
-            transition: opacity 300ms ease-in-out;
-            pointer-events: none;
-            z-index: 2;
-        }
-        #top-bar.top-bar-overlayed::after {
-            opacity: 1;
-        }
-        #sidebar-overlay {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 300ms ease-in-out;
-        }
-        #sidebar-overlay.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        /* Custom Scrollbar */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #d1d5db;
-            border-radius: 10px;
-        }
-        
-        /* Tab Button Styles */
-        .tab-button {
-            transition: all 0.3s ease;
-        }
-        
-        .tab-button.active-tab {
-            background-color: var(--primary-blue);
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-        
-        .tab-button.active-tab .tab-icon {
-            color: white !important;
-        }
-        
-        .tab-button.active-tab .tab-title {
-            color: white !important;
-        }
-        
-        .tab-button.active-tab .tab-subtitle {
-            color: rgba(255, 255, 255, 0.8) !important;
-        }
-        
-        .tab-button.inactive-tab {
-            background-color: transparent;
-            color: var(--text-dark);
-        }
-        
-        .tab-button.inactive-tab .tab-icon {
-            color: #8b5cf6 !important;
-        }
-        
-        .tab-button.inactive-tab .tab-title {
-            color: var(--text-dark) !important;
-        }
-        
-        .tab-button.inactive-tab .tab-subtitle {
-            color: var(--text-dark) !important;
-        }
-        
-        /* Custom Development tab when active */
-        .tab-button.active-tab[id="custom-dev-tab"] {
-            background-color: #8b5cf6 !important;
-        }
-        
-        .tab-button.active-tab[id="custom-dev-tab"] .tab-icon {
-            color: white !important;
-        }
-        
-        /* WordPress tab when inactive */
-        .tab-button.inactive-tab[id="wordpress-tab"] .tab-icon {
-            color: var(--primary-blue) !important;
-        }
-        
-        /* Dark mode hover styles */
-        .dark-mode .tab-button.inactive-tab:hover {
-            background-color: rgba(255, 255, 255, 0.1) !important;
-        }
-        
-        .dark-mode .tab-button.inactive-tab:hover .tab-icon {
-            color: #8b5cf6 !important;
-        }
-        
-        .dark-mode .tab-button.inactive-tab:hover .tab-title {
-            color: white !important;
-        }
-        
-        .dark-mode .tab-button.inactive-tab:hover .tab-subtitle {
-            color: rgba(255, 255, 255, 0.8) !important;
-        }
-        
-        /* Light mode hover styles */
-        .tab-button.inactive-tab:hover {
-            background-color: #f8fafc !important;
-        }
-        
-        .tab-button.inactive-tab:hover .tab-icon {
-            color: #8b5cf6 !important;
-        }
-        
-        .tab-button.inactive-tab:hover .tab-title {
-            color: var(--text-dark) !important;
-        }
-        
-        .tab-button.inactive-tab:hover .tab-subtitle {
-            color: var(--text-dark) !important;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #9ca3af;
-        }
-        .filter-btn-active {
-            border: 1px solid #4580f7;
-            background: linear-gradient(0deg, rgba(255, 255, 255, 0.16) 6.48%, rgba(255, 255, 255, 0) 100%), #134de2;
-            box-shadow: 0px 0px 0px 1px #4580f7;
-            color: white;
-            border-radius: 25px;
-        }
-        
-        /* Page Loader Styles */
-        .loader-spinner {
-            position: relative;
-            width: 60px;
-            height: 60px;
-            margin: 0 auto;
-        }
-        
-        .spinner-ring {
-            width: 100%;
-            height: 100%;
-            border: 3px solid rgba(69, 128, 247, 0.2);
-            border-top: 3px solid var(--primary-blue);
-            border-radius: 50%;
-            animation: spin 1.2s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Mobile responsive loader */
-        @media (max-width: 768px) {
-            .loader-spinner {
-                width: 50px;
-                height: 50px;
-            }
-            
-            .spinner-ring {
-                border-width: 2.5px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .loader-spinner {
-                width: 40px;
-                height: 40px;
-            }
-            
-            .spinner-ring {
-                border-width: 2px;
-            }
-        }
-        
-        /* Extras Panel Dark Mode Styles */
-        .dark-mode #extras-panel {
-            background: linear-gradient(to bottom, #1e293b, #334155);
-            border-left-color: #475569;
-            box-shadow: -10px 0 20px rgba(0, 0, 0, 0.2);
-        }
-        
-        .dark-mode #extras-panel h2 {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #extras-panel .bg-gray-50 {
-            background-color: #475569;
-        }
-        
-        .dark-mode #extras-panel .hover\:bg-gray-100:hover {
-            background-color: #64748b;
-        }
-        
-        .dark-mode #extras-panel h3 {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #extras-panel .text-gray-600 {
-            color: #cbd5e1;
-        }
-        
-        .dark-mode #extras-panel .hover\:bg-gray-100 {
-            background-color: #64748b;
-        }
-        
-        .dark-mode #extras-panel .border-gray-200\/80 {
-            border-color: #475569;
-        }
-        
-        .dark-mode #extras-panel .border-b {
-            border-color: #475569;
-        }
-        
-        /* Action Buttons Dark Mode Styles */
-        .dark-mode .bg-gray-50 {
-            background-color: #374151;
-        }
-        
-        .dark-mode .hover\:bg-gray-100:hover {
-            background-color: #4b5563;
-        }
-        
-        .dark-mode .border-gray-200 {
-            border-color: #4b5563;
-        }
-        
-        /* Notifications Panel Dark Mode Styles */
-        .dark-mode #notifications-panel {
-            background: linear-gradient(to bottom, #1e293b, #334155);
-            border-left-color: #475569;
-            box-shadow: -10px 0 20px rgba(0, 0, 0, 0.2);
-        }
-        
-        .dark-mode #notifications-panel h2 {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #notifications-panel .bg-white {
-            background-color: #374151;
-            border-color: #4b5563;
-        }
-        
-        .dark-mode #notifications-panel .text-gray-800 {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #notifications-panel .text-gray-600 {
-            color: #cbd5e1;
-        }
-        
-        .dark-mode #notifications-panel .text-gray-500 {
-            color: #9ca3af;
-        }
-        
-        .dark-mode #notifications-panel .border-gray-100 {
-            border-color: #4b5563;
-        }
-        
-        .dark-mode #notifications-panel .hover\:bg-gray-100:hover {
-            background-color: #4b5563;
-        }
-        
-        /* Sidebar Dark Mode Styles */
-        .dark-mode #sidebar {
-            background: linear-gradient(to bottom, #1e293b, #334155);
-            border-right-color: #475569;
-        }
-        
-        .dark-mode #sidebar .border-b {
-            border-color: #475569;
-        }
-        
-        /* Logo Dark Mode Visibility */
-        .dark-mode #sidebar img {
-            filter: brightness(1.2) contrast(1.1);
-            opacity: 1 !important;
-            visibility: visible !important;
-            display: block !important;
-        }
-        
-        /* Ensure logo is always visible */
-        #sidebar img {
-            opacity: 1 !important;
-            visibility: visible !important;
-            display: block !important;
-            min-height: 36px !important;
-            max-height: 45px !important;
-        }
-        
-        /* Logo Container and Image Styles */
-        .logo-container {
-            width: 100%;
-            height: 100%;
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        
-        .logo-image {
-            height: 30px !important;
-            width: auto !important;
-            max-width: 115px !important;
-            max-height: 36px !important;
-            object-fit: contain !important;
-            display: block !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            z-index: 10;
-        }
-        
-        .fallback-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 5;
-        }
-        
-        /* Dark mode logo adjustments */
-        .dark-mode .logo-image {
-            filter: brightness(1.2) contrast(1.1) !important;
-        }
-        
-        .dark-mode .fallback-logo {
-            background: linear-gradient(135deg, #60a5fa, #3b82f6) !important;
-        }
-        
-        /* Language Dropdown Dark Mode Styles */
-        .dark-mode #language-dropdown-container button {
-            background-color: #374151;
-            border-color: #4b5563;
-            color: #f8fafc;
-        }
-        
-        .dark-mode #language-dropdown-container button:hover {
-            background-color: #4b5563;
-        }
-        
-        .dark-mode #language-dropdown-container button span {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #language-dropdown-menu {
-            background-color: #374151;
-            border-color: #4b5563;
-        }
-        
-        .dark-mode #language-dropdown-menu a {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #language-dropdown-menu a:hover {
-            background-color: #4b5563;
-        }
-        
-        .dark-mode #language-dropdown-menu a .text-gray-800 {
-            color: #f8fafc !important;
-        }
-        
-        .dark-mode #language-dropdown-menu a .text-gray-500 {
-            color: #9ca3af !important;
-        }
-        
-        /* Mobile Language Dropdown Dark Mode Styles */
-        .dark-mode #mobile-language-dropdown-container button {
-            background-color: #374151;
-            border-color: #4b5563;
-            color: #f8fafc;
-        }
-        
-        .dark-mode #mobile-language-dropdown-container button:hover {
-            background-color: #4b5563;
-        }
-        
-        .dark-mode #mobile-language-dropdown-container button span {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #mobile-language-dropdown-menu {
-            background-color: #374151;
-            border-color: #4b5563;
-        }
-        
-        .dark-mode #mobile-language-dropdown-menu a {
-            color: #f8fafc;
-        }
-        
-        .dark-mode #mobile-language-dropdown-menu a:hover {
-            background-color: #4b5563;
-        }
-        
-        .dark-mode #mobile-language-dropdown-menu a .text-gray-800 {
-            color: #f8fafc !important;
-        }
-        
-        .dark-mode #mobile-language-dropdown-menu a .text-gray-500 {
-            color: #9ca3af !important;
-        }
-        .tools-dropdown-active #tools-dropdown-inner {
-            display: flex;
-        }
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
-    </style>
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/tw.css?v={{ TW_VER }}">
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-2.css?v=1">
 </head>
 <body class="overflow-x-hidden bg-white text-gray-700" id="body-element">
 <!-- Page Loader -->
@@ -1967,6 +1175,56 @@
                         <a href="https://t.me/SmmExclusive" target="_blank" class="relative w-9 h-9 rounded-full border border-gray-200/80 flex items-center justify-center text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-colors hidden lg:flex" aria-label="Open Telegram">
                             <i class="ri-telegram-fill text-lg"></i>
                         </a>
+
+                        {% if site['languages']|length > 1 %}
+                            {% set currentLangCode = user['lang']|default(site['iso_lang_code']|default('en')) %}
+                            {% set currentLangName = currentLangCode|upper %}
+                            {% for language in site['languages'] %}
+                                {% if language['code'] == user['lang'] %}
+                                    {% set currentLangCode = language['code'] %}
+                                    {% set currentLangName = language['name'] %}
+                                {% endif %}
+                            {% endfor %}
+                            <div class="relative" id="language-dropdown-container">
+                                <button type="button" id="language-dropdown-toggle" class="h-9 px-2.5 rounded-full border border-gray-200/80 flex items-center justify-center gap-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer" aria-haspopup="true" aria-expanded="false" title="{{ currentLangName }}">
+                                    <i class="ri-global-line text-[15px] text-blue-600"></i>
+                                    <span class="text-[11px] font-bold uppercase tracking-wide text-gray-700">{{ currentLangCode }}</span>
+                                    <i class="ri-arrow-down-s-line text-xs text-gray-400 transition-transform duration-200" id="language-arrow-icon"></i>
+                                </button>
+                                <div id="language-dropdown-menu" class="absolute top-full right-0 mt-2 w-48 bg-white/95 backdrop-blur-md rounded-xl border border-gray-200/80 shadow-lg z-50 hidden origin-top-right">
+                                    {% if site['languages']|length > 5 %}
+                                    <div class="p-2 border-b border-gray-200/50">
+                                        <div class="relative">
+                                            <input type="text" id="language-search" placeholder="Search..." data-t-ph class="w-full pl-7 pr-2.5 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                            <i class="ri-search-line absolute left-2.5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    <div class="max-h-56 overflow-y-auto custom-scrollbar p-1.5">
+                                        {% for language in site['languages'] %}
+                                            {% set isCurrentLang = (language['code'] == user['lang']) %}
+                                            <a href="#"
+                                               class="language-item flex items-center justify-between gap-x-2 p-2 rounded-lg transition-colors {% if isCurrentLang %}bg-gray-900/5{% else %}hover:bg-gray-900/5{% endif %} {% if not loop.first %}mt-0.5{% endif %}"
+                                               data-lang-code="{{ language['code'] }}"
+                                               data-search-text="{{ language['name']|lower }} {{ language['code']|lower }}">
+                                                <div class="flex items-center gap-x-2 min-w-0">
+                                                    <span class="w-6 h-5 rounded bg-gray-100 text-[10px] font-bold uppercase flex items-center justify-center text-gray-700 shrink-0">{{ language['code'] }}</span>
+                                                    <strong class="font-semibold text-xs text-gray-800 truncate">{{ language['name'] }}</strong>
+                                                </div>
+                                                {% if isCurrentLang %}
+                                                    <i class="ri-check-line text-blue-600 text-sm shrink-0"></i>
+                                                {% endif %}
+                                            </a>
+                                        {% endfor %}
+                                        <div id="no-language-results" class="p-3 text-center text-gray-500 text-xs hidden">
+                                            <i class="ri-search-line text-lg mb-1 block"></i>
+                                            <span data-t>No results found</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+
                         <button id="notifications-toggle" class="relative w-9 h-9 rounded-full border border-gray-200/80 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors" aria-label="Open notifications panel">
                             <i class="ri-notification-3-line text-[15px]"></i>
                             <span class="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">1</span>
@@ -2613,6 +1871,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 item.addEventListener('click', function(event) {
                     event.preventDefault();
                     
+                    const langCode = this.getAttribute('data-lang-code');
+                    const csrfToken = "{{ csrftoken }}";
+
+                    if (window.__markManualLanguage && langCode) {
+                        window.__markManualLanguage(langCode);
+                    }
+
                     // Update active state
                     languageItems.forEach(i => i.classList.remove('bg-gray-900/5'));
                     this.classList.add('bg-gray-900/5');
@@ -2628,8 +1893,38 @@ document.addEventListener('DOMContentLoaded', function() {
                         dropdownIcon.classList.remove('rotate-180');
                     }
                     
-                    // You can add navigation logic here
-                    // window.location.href = this.getAttribute('href');
+                    if (!langCode) return;
+
+                    $.ajax({
+                        type: "POST",
+                        url: "/account",
+                        data: {
+                            "SettingsFrom[lang]": langCode,
+                            "_csrf": csrfToken
+                        },
+                        success: function() {
+                            location.reload();
+                        },
+                        error: function() {
+                            // Fallback form submit to /account
+                            const form = document.createElement('form');
+                            form.method = 'POST';
+                            form.action = '/account';
+                            form.style.display = 'none';
+                            const inputLang = document.createElement('input');
+                            inputLang.type = 'hidden';
+                            inputLang.name = 'SettingsFrom[lang]';
+                            inputLang.value = langCode;
+                            const inputCsrf = document.createElement('input');
+                            inputCsrf.type = 'hidden';
+                            inputCsrf.name = '_csrf';
+                            inputCsrf.value = csrfToken;
+                            form.appendChild(inputLang);
+                            form.appendChild(inputCsrf);
+                            document.body.appendChild(form);
+                            form.submit();
+                        }
+                    });
                 });
             });
         }
@@ -3128,57 +2423,7 @@ $(document).ready(function() {
     {% set mbActive = '' %}
     {% for menu in site['menu'] %}{% if menu['active'] %}{% set mbActive = menu['link'] %}{% endif %}{% endfor %}
 
-    <style>
-        @media (max-width: 1023px) {
-            #sidebar-toggle, #sidebar, #sidebar-overlay { display: none !important; }
-            #main-content { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-        }
-        #mobile-bottom-nav {
-            background: rgba(255,255,255,0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid #e5e7eb;
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-        #mobile-bottom-nav .mb-item { color: #6b7280; }
-        #mobile-bottom-nav .mb-item.mb-active { color: #134de2; }
-        #mobile-bottom-nav .mb-item.mb-active .mb-dot { opacity: 1; }
-        #mobile-bottom-nav .mb-center {
-            background: linear-gradient(0deg, rgba(255,255,255,0.16) 6.48%, rgba(255,255,255,0) 100%), #134de2;
-            border: 1px solid #4580f7;
-            box-shadow: 0 6px 16px rgba(19,77,226,0.35);
-            color: #fff;
-        }
-        #mb-sheet-backdrop { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
-        #mb-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-        #mb-sheet { transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom); }
-        #mb-sheet.open { transform: translateY(0); }
-        #mb-sheet .mb-sheet-item { color: #374151; border: 1px solid #f1f5f9; background: #f8fafc; }
-        #mb-sheet .mb-sheet-item i { color: #4b5563; }
-        #mb-sheet .mb-sheet-item.mb-active { border-color: #c7d7fe; background: #eef3ff; color: #134de2; }
-        #mb-sheet .mb-sheet-item.mb-active i { color: #134de2; }
-
-        /* Desktop: sidebar 10% bigger (216px -> ~238px), content shifted to match */
-        @media (min-width: 1024px) {
-            #sidebar { zoom: 1.1; height: calc(100vh / 1.1) !important; }
-            #main-content { margin-left: 238px !important; }
-        }
-        @media (max-width: 1023px) {
-            /* Keep the mobile header tidy: logo left, actions right */
-            #top-bar header { gap: 8px; }
-            #top-bar header > div:last-child { gap: 8px; min-width: 0; }
-        }
-        html.dark-mode .mobile-header-logo { filter: brightness(1.2) contrast(1.1); }
-        html.dark-mode #mobile-bottom-nav { background: rgba(15,23,42,0.96); border-top-color: #1f2a3c; }
-        html.dark-mode #mobile-bottom-nav .mb-item { color: #94a3b8; }
-        html.dark-mode #mobile-bottom-nav .mb-item.mb-active { color: #7aa2fa; }
-        html.dark-mode #mb-sheet { background: #0f172a; border-color: #1f2a3c; }
-        html.dark-mode #mb-sheet .mb-sheet-title { color: #e2e8f0; }
-        html.dark-mode #mb-sheet .mb-sheet-item { background: #111827; border-color: #1f2a3c; color: #cbd5e1; }
-        html.dark-mode #mb-sheet .mb-sheet-item i { color: #94a3b8; }
-        html.dark-mode #mb-sheet .mb-sheet-item.mb-active { background: rgba(69,128,247,0.15); border-color: rgba(69,128,247,0.4); color: #9db8fb; }
-        html.dark-mode #mb-sheet .mb-sheet-item.mb-active i { color: #9db8fb; }
-    </style>
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-3.css?v=1">
 
     <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-[70]" aria-label="Mobile navigation" data-active="{{ mbActive }}">
         <div class="grid grid-cols-5 items-end h-[64px] px-1">
@@ -3302,65 +2547,13 @@ $(document).ready(function() {
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind: prebuilt tw.css is linked at the end of <head> (was cdn.tailwindcss.com) -->
     <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
     <script src="https://storage.perfectcdn.com/libs/jquery/1.12.4/jquery.min.js"></script>
 
-    <style>
-        /* Page Loader Styles */
-        .loader-container-unauth {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .spinner-ring-unauth {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 3px solid rgba(69, 128, 247, 0.2);
-            border-top: 3px solid #2563eb;
-            border-radius: 50%;
-            animation: spin-unauth 1.5s linear infinite;
-        }
-
-        .loader-logo-unauth {
-            width: 35px;
-            height: 35px;
-            object-fit: contain;
-            animation: pulse-spin-unauth 2s ease-in-out infinite;
-        }
-        
-        @keyframes spin-unauth {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes pulse-spin-unauth {
-            0% { transform: scale(0.9) rotate(0deg); }
-            50% { transform: scale(1.1) rotate(180deg); }
-            100% { transform: scale(0.9) rotate(360deg); }
-        }
-        
-        /* Mobile responsive loader */
-        @media (max-width: 768px) {
-            .loader-container-unauth { width: 60px; height: 60px; }
-            .loader-logo-unauth { width: 25px; height: 25px; }
-            .spinner-ring-unauth { border-width: 2.5px; }
-        }
-        
-        @media (max-width: 480px) {
-            .loader-container-unauth { width: 50px; height: 50px; }
-            .loader-logo-unauth { width: 20px; height: 20px; }
-            .spinner-ring-unauth { border-width: 2px; }
-        }
-    </style>
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-4.css?v=1">
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/tw.css?v={{ TW_VER }}">
 </head>
 <body class="overflow-x-hidden bg-mesh-premium">
     <!-- Page Loader -->
@@ -3374,91 +2567,7 @@ $(document).ready(function() {
     <div class="page-wrapper">
         <!-- Background effects (grid and orbs) removed as requested -->
         <!-- Override External Navbar Styles -->
-        <style>
-            .header {
-                position: relative !important; /* Prevents it from sticking when scrolling */
-                top: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 1.5rem 0 !important;
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-            }
-            .header .container {
-                max-width: 1280px !important; /* Proper max width instead of 100% */
-                margin: 0 auto !important;
-                padding: 0 2rem !important; /* Healthy edge spacing */
-            }
-            .header-inner {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                border-radius: 0 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            
-            /* Navbar Typography & Links Integration */
-            .main-nav ul {
-                gap: 2rem !important;
-            }
-            .main-nav ul li a {
-                font-family: 'Outfit', sans-serif !important;
-                font-weight: 600 !important;
-                color: #4b5563 !important; /* gray-600 */
-                font-size: 0.95rem !important;
-                letter-spacing: -0.01em !important;
-                transition: color 0.2s ease !important;
-            }
-            .main-nav ul li a:hover {
-                color: #2563eb !important; /* blue-600 */
-            }
-            .main-nav ul li.separator {
-                display: none !important; /* Remove old dot separators */
-            }
-            .main-nav ul li a i {
-                display: none !important; /* Hide old feather icons if they look clunky */
-            }
-            
-            /* Modern Button Styling */
-            .header-actions .btn-secondary {
-                font-family: 'Outfit', sans-serif !important;
-                font-weight: 600 !important;
-                background-color: transparent !important;
-                border: 2px solid #e5e7eb !important;
-                color: #374151 !important;
-                border-radius: 999px !important;
-                box-shadow: none !important;
-                padding: 0.5rem 1.5rem !important;
-                transition: all 0.2s ease !important;
-                font-size: 0.95rem !important;
-            }
-            .header-actions .btn-secondary:hover {
-                background-color: #f3f4f6 !important;
-                border-color: #d1d5db !important;
-            }
-            
-            .header-actions .btn-primary {
-                font-family: 'Outfit', sans-serif !important;
-                font-weight: 600 !important;
-                background-color: #2563eb !important;
-                border: 2px solid #2563eb !important;
-                color: white !important;
-                border-radius: 999px !important;
-                box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3) !important;
-                padding: 0.5rem 1.5rem !important;
-                transition: all 0.2s ease !important;
-                font-size: 0.95rem !important;
-            }
-            .header-actions .btn-primary:hover {
-                background-color: #1d4ed8 !important;
-                border-color: #1d4ed8 !important;
-                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
-                transform: translateY(-1px);
-            }
-        </style>
+        <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-5.css?v=1">
         <header class="header">
             <div class="container">
                 <div class="header-inner">

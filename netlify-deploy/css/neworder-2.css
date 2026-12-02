@@ -1,0 +1,95 @@
+/* from html/neworder.twig (moved out of an inline <style> block) */
+/* Scrollbar gizleme - Webkit tarayıcılar için */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Scrollbar gizleme - Firefox için */
+.scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Spinner animasyonu */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite !important;
+}
+
+/* Remix icon spinner için özel class */
+.spinner-icon {
+    animation: spin 1s linear infinite !important;
+    display: inline-block !important;
+}
+
+/* Mode Switcher & Filter Bar Styles */
+.order-mode-active {
+    border: 1px solid #4580f7;
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.16) 6.48%, rgba(255, 255, 255, 0) 100%), #134de2;
+    box-shadow: 0 2px 8px -2px rgba(19, 77, 226, 0.45);
+    color: #ffffff !important;
+}
+
+#order-filter-bar .filter-btn.filter-btn-active {
+    border-radius: 11px;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px -2px rgba(19, 77, 226, 0.4);
+}
+
+@media (min-width: 768px) {
+    #order-filter-bar .filter-btn.filter-btn-active {
+        border-radius: 10px;
+    }
+}
+
+#order-filter-bar .filter-btn.filter-btn-active .platform-x-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Dark mode support for filter bar */
+html.dark-mode #order-mode-tabs {
+    background-color: #0f172a !important;
+    border-color: #1f2a3c !important;
+}
+
+html.dark-mode #order-mode-tabs .order-mode-btn:not(.order-mode-active) {
+    color: #94a3b8 !important;
+}
+
+html.dark-mode #order-mode-tabs .order-mode-btn:not(.order-mode-active):hover {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+html.dark-mode #order-filter-divider-mobile,
+html.dark-mode #order-filter-divider-desktop {
+    background-color: #1f2a3c !important;
+}
+
+html.dark-mode #order-filter-bar .filter-btn:not(.filter-btn-active) {
+    background-color: #0f172a !important;
+    border-color: #1f2a3c !important;
+    color: #cbd5e1 !important;
+}
+
+html.dark-mode #order-filter-bar .filter-btn:not(.filter-btn-active):hover {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+html.dark-mode #order-filter-bar .platform-x-icon {
+    filter: brightness(0) invert(1);
+}
+
+html.dark-mode #more-platforms-dropdown .platform-option.bg-blue-100 {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #60a5fa !important;
+}

@@ -1,0 +1,53 @@
+/* from html/layout.twig (moved out of an inline <style> block) */
+        /* Page Loader Styles */
+        .loader-container-unauth {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .spinner-ring-unauth {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid rgba(69, 128, 247, 0.2);
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            animation: spin-unauth 1.5s linear infinite;
+        }
+
+        .loader-logo-unauth {
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
+            animation: pulse-spin-unauth 2s ease-in-out infinite;
+        }
+        
+        @keyframes spin-unauth {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-spin-unauth {
+            0% { transform: scale(0.9) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+            100% { transform: scale(0.9) rotate(360deg); }
+        }
+        
+        /* Mobile responsive loader */
+        @media (max-width: 768px) {
+            .loader-container-unauth { width: 60px; height: 60px; }
+            .loader-logo-unauth { width: 25px; height: 25px; }
+            .spinner-ring-unauth { border-width: 2.5px; }
+        }
+        
+        @media (max-width: 480px) {
+            .loader-container-unauth { width: 50px; height: 50px; }
+            .loader-logo-unauth { width: 20px; height: 20px; }
+            .spinner-ring-unauth { border-width: 2px; }
+        }
+    

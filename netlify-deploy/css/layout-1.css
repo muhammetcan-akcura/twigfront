@@ -1,0 +1,91 @@
+/* from html/layout.twig (moved out of an inline <style> block) */
+        html.dark-mode { color-scheme: dark; }
+        html.dark-mode body,
+        html.dark-mode #body-element { background-color: #0b1120 !important; color: #cbd5e1 !important; }
+
+        /* Arka planlar */
+        html.dark-mode .bg-white,
+        html.dark-mode .bg-white\/80,
+        html.dark-mode .bg-white\/90,
+        html.dark-mode .bg-white\/95 { background-color: #111827 !important; }
+        html.dark-mode .bg-gray-50,
+        html.dark-mode .bg-slate-50,
+        html.dark-mode .bg-gray-100,
+        html.dark-mode .bg-slate-100 { background-color: #0f172a !important; }
+        html.dark-mode .bg-gray-200,
+        html.dark-mode .bg-slate-200 { background-color: #1e293b !important; }
+        html.dark-mode .bg-blue-50,
+        html.dark-mode .bg-indigo-50,
+        html.dark-mode .bg-sky-50 { background-color: rgba(59, 130, 246, 0.12) !important; }
+        html.dark-mode .bg-green-50 { background-color: rgba(34, 197, 94, 0.12) !important; }
+        html.dark-mode .bg-red-50 { background-color: rgba(239, 68, 68, 0.12) !important; }
+        html.dark-mode .bg-yellow-50,
+        html.dark-mode .bg-orange-50 { background-color: rgba(234, 179, 8, 0.12) !important; }
+        html.dark-mode .bg-purple-50 { background-color: rgba(139, 92, 246, 0.12) !important; }
+
+        /* Hover arka planları */
+        html.dark-mode .hover\:bg-gray-50:hover,
+        html.dark-mode .hover\:bg-gray-100:hover,
+        html.dark-mode .hover\:bg-slate-50:hover,
+        html.dark-mode .hover\:bg-slate-100:hover,
+        html.dark-mode .hover\:bg-gray-900\/5:hover { background-color: #1e293b !important; }
+        html.dark-mode .hover\:bg-indigo-50:hover,
+        html.dark-mode .hover\:bg-blue-50:hover { background-color: rgba(59, 130, 246, 0.15) !important; }
+        html.dark-mode .bg-gray-900\/5 { background-color: rgba(255, 255, 255, 0.06) !important; }
+
+        /* Yazı renkleri */
+        html.dark-mode .text-black,
+        html.dark-mode .text-gray-900,
+        html.dark-mode .text-slate-900 { color: #f8fafc !important; }
+        html.dark-mode .text-gray-800,
+        html.dark-mode .text-slate-800 { color: #e2e8f0 !important; }
+        html.dark-mode .text-gray-700,
+        html.dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+        html.dark-mode .text-gray-600,
+        html.dark-mode .text-slate-600 { color: #94a3b8 !important; }
+        html.dark-mode .text-gray-500,
+        html.dark-mode .text-slate-500 { color: #8b9ab0 !important; }
+        html.dark-mode .hover\:text-gray-900:hover,
+        html.dark-mode .hover\:text-gray-800:hover { color: #ffffff !important; }
+        html.dark-mode h1, html.dark-mode h2, html.dark-mode h3,
+        html.dark-mode h4, html.dark-mode h5, html.dark-mode h6 { color: #f1f5f9; }
+
+        /* Kenarlıklar */
+        html.dark-mode .border-gray-100,
+        html.dark-mode .border-gray-200,
+        html.dark-mode .border-gray-300,
+        html.dark-mode .border-slate-200,
+        html.dark-mode .border-gray-200\/80 { border-color: #1f2a3c !important; }
+        html.dark-mode .divide-gray-100 > * + *,
+        html.dark-mode .divide-gray-200 > * + * { border-color: #1f2a3c !important; }
+
+        /* Form elemanları */
+        html.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        html.dark-mode select,
+        html.dark-mode textarea {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+            border-color: #26334a !important;
+        }
+        html.dark-mode input::placeholder,
+        html.dark-mode textarea::placeholder { color: #64748b !important; }
+        html.dark-mode option { background-color: #0f172a; color: #e2e8f0; }
+
+        /* Tablolar */
+        html.dark-mode table thead { background-color: #0f172a !important; }
+        html.dark-mode table tbody tr:hover { background-color: #162033 !important; }
+
+        /* Gölgeler */
+        html.dark-mode .shadow-sm,
+        html.dark-mode .shadow,
+        html.dark-mode .shadow-md,
+        html.dark-mode .shadow-lg { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important; }
+
+        /* Scrollbar */
+        html.dark-mode .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+
+        /* Tema butonu ikonları: açık modda güneş, koyu modda ay */
+        html.dark-mode .theme-toggle-btn .light-icon { display: none !important; }
+        html.dark-mode .theme-toggle-btn .dark-icon { display: inline-block !important; }
+        html.dark-mode .theme-toggle-btn { color: #fbbf24 !important; }
+    

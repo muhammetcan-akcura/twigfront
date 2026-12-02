@@ -4,72 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Top SMM Services</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #f9fafb;
-        }
-        .service-card {
-            transition: all 0.3s ease;
-            border: 1px solid #e5e7eb;
-            opacity: 1;
-            transform: translateY(0);
-            cursor: pointer;
-        }
-        .service-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
-            border-color: #3b82f6;
-            background-color: #f8fafc;
-        }
-        .badge {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: .8; }
-        }
-        .quality-stars {
-            position: relative;
-            cursor: pointer;
-        }
-        .quality-stars:hover .sample-tooltip {
-            display: block;
-        }
-        .sample-tooltip {
-            display: none;
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1f2937;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            white-space: nowrap;
-            margin-bottom: 8px;
-            z-index: 10;
-        }
-        .sample-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 6px solid transparent;
-            border-top-color: #1f2937;
-        }
-        .platform-icon {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 8px;
-        }
-    </style>
+    <!-- Tailwind comes from tw.css in layout.twig (was cdn.tailwindcss.com) -->
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/recommendedservices.css?v=1">
 </head>
 <body class="bg-gray-50">
     <!-- Header Section -->

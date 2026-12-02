@@ -1,0 +1,223 @@
+/* from html/createinvoice.twig (moved out of an inline <style> block) */
+/* Nice Select Styles */
+.nice-select {
+    position: relative;
+    display: block;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.nice-select:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.nice-select.open {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.nice-select .current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #374151;
+    min-height: 48px;
+}
+
+.nice-select .current.placeholder {
+    color: #9ca3af;
+}
+
+.nice-select .list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.nice-select.open .list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nice-select .option {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.nice-select .option:last-child {
+    border-bottom: none;
+}
+
+.nice-select .option:hover {
+    background-color: #f8fafc;
+}
+
+.nice-select .option.selected {
+    background-color: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+}
+
+.nice-select .option.disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+    background-color: #f9fafb;
+}
+
+.nice-select .arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #6b7280;
+    transition: transform 0.2s ease;
+}
+
+.nice-select.open .arrow {
+    transform: rotate(180deg);
+}
+
+/* Custom scrollbar for dropdown */
+.nice-select .list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.nice-select .list::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.nice-select .list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.nice-select .list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Focus styles */
+.nice-select:focus-within {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Animation for options */
+.nice-select .option {
+    transform: translateX(-10px);
+    opacity: 0;
+    animation: slideIn 0.2s ease forwards;
+}
+
+.nice-select .option:nth-child(1) { animation-delay: 0.05s; }
+.nice-select .option:nth-child(2) { animation-delay: 0.1s; }
+.nice-select .option:nth-child(3) { animation-delay: 0.15s; }
+.nice-select .option:nth-child(4) { animation-delay: 0.2s; }
+.nice-select .option:nth-child(5) { animation-delay: 0.25s; }
+.nice-select .option:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes slideIn {
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Alert Styles */
+.alert-success {
+    background-color: #f0fdf4;
+    border-color: #16a34a;
+    color: #15803d;
+}
+
+.alert-success .alert-icon {
+    color: #16a34a;
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.alert-danger .alert-icon {
+    color: #dc2626;
+}
+
+.alert-warning {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    color: #92400e;
+}
+
+.alert-warning .alert-icon {
+    color: #d97706;
+}
+
+.alert-info {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.alert-info .alert-icon {
+    color: #2563eb;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+.alert-slide-in {
+    animation: slideDown 0.3s ease-out;
+}
+
+.alert-slide-out {
+    animation: slideUp 0.3s ease-in;
+}

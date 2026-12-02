@@ -1,0 +1,498 @@
+/* from html/layout.twig (moved out of an inline <style> block) */
+        /* compiled from the former <style type="text/tailwindcss"> block (its @apply rules) */
+        .user-dropdown-menu {
+          visibility: hidden;
+          --tw-translate-y: 0.5rem;
+          transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+          opacity: 0;
+          transition-property: all;
+          transition-duration: 200ms;
+          transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .user-dropdown-menu.active {
+          visibility: visible;
+          --tw-translate-y: 0px;
+          transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+          opacity: 1;
+        }
+        
+        #sidebar-overlay.user-dropdown-menu.active {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        
+        .user-profile-container.active .dropdown-icon {
+          --tw-rotate: 180deg;
+          transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+          transform: rotate(180deg);
+        }
+        
+        .btn-custom-active {
+          border: 1px solid #4580f7;
+          background: linear-gradient(
+                        0deg,
+                        rgba(255, 255, 255, 0.16) 6.48%,
+                        rgba(255, 255, 255, 0) 100%
+                    ),
+                    #134de2;
+          box-shadow: 0px 0px 0px 1px #4580f7;
+        }
+        
+        .btn-custom-active:hover {
+          background: #103fad;
+          border-color: #103fad;
+        }
+        
+        .avatar-custom-style {
+          border: 1px solid #4580f7;
+          background: radial-gradient(
+                      92.44% 92.44% at 53.86% 101.1%,
+                      #4580f7 0%,
+                      #145ff5 52.51%
+                    );
+        }
+        
+        #top-bar::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-color: rgb(0 0 0 / 0.5);
+          opacity: 0;
+          transition: opacity 300ms ease-in-out;
+          pointer-events: none;
+          z-index: 2;
+        }
+        
+        #top-bar.top-bar-overlayed::after {
+          opacity: 1;
+        }
+        
+        #sidebar-overlay {
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 300ms ease-in-out;
+        }
+        
+        #sidebar-overlay.visible {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        
+        /* Custom Scrollbar */
+        
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: #d1d5db;
+          border-radius: 10px;
+        }
+        
+        /* Tab Button Styles */
+        
+        .tab-button {
+          transition: all 0.3s ease;
+        }
+        
+        .tab-button.active-tab {
+          background-color: var(--primary-blue);
+          color: white;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .tab-button.active-tab .tab-icon {
+          color: white !important;
+        }
+        
+        .tab-button.active-tab .tab-title {
+          color: white !important;
+        }
+        
+        .tab-button.active-tab .tab-subtitle {
+          color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        .tab-button.inactive-tab {
+          background-color: transparent;
+          color: var(--text-dark);
+        }
+        
+        .tab-button.inactive-tab .tab-icon {
+          color: #8b5cf6 !important;
+        }
+        
+        .tab-button.inactive-tab .tab-title {
+          color: var(--text-dark) !important;
+        }
+        
+        .tab-button.inactive-tab .tab-subtitle {
+          color: var(--text-dark) !important;
+        }
+        
+        /* Custom Development tab when active */
+        
+        .tab-button.active-tab[id="custom-dev-tab"] {
+          background-color: #8b5cf6 !important;
+        }
+        
+        .tab-button.active-tab[id="custom-dev-tab"] .tab-icon {
+          color: white !important;
+        }
+        
+        /* WordPress tab when inactive */
+        
+        .tab-button.inactive-tab[id="wordpress-tab"] .tab-icon {
+          color: var(--primary-blue) !important;
+        }
+        
+        /* Dark mode hover styles */
+        
+        .dark-mode .tab-button.inactive-tab:hover {
+          background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        .dark-mode .tab-button.inactive-tab:hover .tab-icon {
+          color: #8b5cf6 !important;
+        }
+        
+        .dark-mode .tab-button.inactive-tab:hover .tab-title {
+          color: white !important;
+        }
+        
+        .dark-mode .tab-button.inactive-tab:hover .tab-subtitle {
+          color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        /* Light mode hover styles */
+        
+        .tab-button.inactive-tab:hover {
+          background-color: #f8fafc !important;
+        }
+        
+        .tab-button.inactive-tab:hover .tab-icon {
+          color: #8b5cf6 !important;
+        }
+        
+        .tab-button.inactive-tab:hover .tab-title {
+          color: var(--text-dark) !important;
+        }
+        
+        .tab-button.inactive-tab:hover .tab-subtitle {
+          color: var(--text-dark) !important;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #9ca3af;
+        }
+        
+        .filter-btn-active {
+          border: 1px solid #4580f7;
+          background: linear-gradient(0deg, rgba(255, 255, 255, 0.16) 6.48%, rgba(255, 255, 255, 0) 100%), #134de2;
+          box-shadow: 0px 0px 0px 1px #4580f7;
+          color: white;
+          border-radius: 25px;
+        }
+        
+        /* Page Loader Styles */
+        
+        .loader-spinner {
+          position: relative;
+          width: 60px;
+          height: 60px;
+          margin: 0 auto;
+        }
+        
+        .spinner-ring {
+          width: 100%;
+          height: 100%;
+          border: 3px solid rgba(69, 128, 247, 0.2);
+          border-top: 3px solid var(--primary-blue);
+          border-radius: 50%;
+          animation: spin 1.2s linear infinite;
+        }
+        
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+        
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+        
+        /* Mobile responsive loader */
+        
+        @media (max-width: 768px) {
+          .loader-spinner {
+            width: 50px;
+            height: 50px;
+          }
+        
+          .spinner-ring {
+            border-width: 2.5px;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .loader-spinner {
+            width: 40px;
+            height: 40px;
+          }
+        
+          .spinner-ring {
+            border-width: 2px;
+          }
+        }
+        
+        /* Extras Panel Dark Mode Styles */
+        
+        .dark-mode #extras-panel {
+          background: linear-gradient(to bottom, #1e293b, #334155);
+          border-left-color: #475569;
+          box-shadow: -10px 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark-mode #extras-panel h2 {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #extras-panel .bg-gray-50 {
+          background-color: #475569;
+        }
+        
+        .dark-mode #extras-panel .hover\:bg-gray-100:hover {
+          background-color: #64748b;
+        }
+        
+        .dark-mode #extras-panel h3 {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #extras-panel .text-gray-600 {
+          color: #cbd5e1;
+        }
+        
+        .dark-mode #extras-panel .hover\:bg-gray-100 {
+          background-color: #64748b;
+        }
+        
+        .dark-mode #extras-panel .border-gray-200\/80 {
+          border-color: #475569;
+        }
+        
+        .dark-mode #extras-panel .border-b {
+          border-color: #475569;
+        }
+        
+        /* Action Buttons Dark Mode Styles */
+        
+        .dark-mode .bg-gray-50 {
+          background-color: #374151;
+        }
+        
+        .dark-mode .hover\:bg-gray-100:hover {
+          background-color: #4b5563;
+        }
+        
+        .dark-mode .border-gray-200 {
+          border-color: #4b5563;
+        }
+        
+        /* Notifications Panel Dark Mode Styles */
+        
+        .dark-mode #notifications-panel {
+          background: linear-gradient(to bottom, #1e293b, #334155);
+          border-left-color: #475569;
+          box-shadow: -10px 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark-mode #notifications-panel h2 {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #notifications-panel .bg-white {
+          background-color: #374151;
+          border-color: #4b5563;
+        }
+        
+        .dark-mode #notifications-panel .text-gray-800 {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #notifications-panel .text-gray-600 {
+          color: #cbd5e1;
+        }
+        
+        .dark-mode #notifications-panel .text-gray-500 {
+          color: #9ca3af;
+        }
+        
+        .dark-mode #notifications-panel .border-gray-100 {
+          border-color: #4b5563;
+        }
+        
+        .dark-mode #notifications-panel .hover\:bg-gray-100:hover {
+          background-color: #4b5563;
+        }
+        
+        /* Sidebar Dark Mode Styles */
+        
+        .dark-mode #sidebar {
+          background: linear-gradient(to bottom, #1e293b, #334155);
+          border-right-color: #475569;
+        }
+        
+        .dark-mode #sidebar .border-b {
+          border-color: #475569;
+        }
+        
+        /* Logo Dark Mode Visibility */
+        
+        .dark-mode #sidebar img {
+          filter: brightness(1.2) contrast(1.1);
+          opacity: 1 !important;
+          visibility: visible !important;
+          display: block !important;
+        }
+        
+        /* Ensure logo is always visible */
+        
+        #sidebar img {
+          opacity: 1 !important;
+          visibility: visible !important;
+          display: block !important;
+          min-height: 36px !important;
+          max-height: 45px !important;
+        }
+        
+        /* Logo Container and Image Styles */
+        
+        .logo-container {
+          width: 100%;
+          height: 100%;
+          display: flex !important;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+        }
+        
+        .logo-image {
+          height: 30px !important;
+          width: auto !important;
+          max-width: 115px !important;
+          max-height: 36px !important;
+          -o-object-fit: contain !important;
+             object-fit: contain !important;
+          display: block !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+          z-index: 10;
+        }
+        
+        .fallback-logo {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 5;
+        }
+        
+        /* Dark mode logo adjustments */
+        
+        .dark-mode .logo-image {
+          filter: brightness(1.2) contrast(1.1) !important;
+        }
+        
+        .dark-mode .fallback-logo {
+          background: linear-gradient(135deg, #60a5fa, #3b82f6) !important;
+        }
+        
+        /* Language Dropdown Dark Mode Styles */
+        
+        .dark-mode #language-dropdown-container button {
+          background-color: #374151;
+          border-color: #4b5563;
+          color: #f8fafc;
+        }
+        
+        .dark-mode #language-dropdown-container button:hover {
+          background-color: #4b5563;
+        }
+        
+        .dark-mode #language-dropdown-container button span {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #language-dropdown-menu {
+          background-color: #374151;
+          border-color: #4b5563;
+        }
+        
+        .dark-mode #language-dropdown-menu a {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #language-dropdown-menu a:hover {
+          background-color: #4b5563;
+        }
+        
+        .dark-mode #language-dropdown-menu a .text-gray-800 {
+          color: #f8fafc !important;
+        }
+        
+        .dark-mode #language-dropdown-menu a .text-gray-500 {
+          color: #9ca3af !important;
+        }
+        
+        /* Mobile Language Dropdown Dark Mode Styles */
+        
+        .dark-mode #mobile-language-dropdown-container button {
+          background-color: #374151;
+          border-color: #4b5563;
+          color: #f8fafc;
+        }
+        
+        .dark-mode #mobile-language-dropdown-container button:hover {
+          background-color: #4b5563;
+        }
+        
+        .dark-mode #mobile-language-dropdown-container button span {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #mobile-language-dropdown-menu {
+          background-color: #374151;
+          border-color: #4b5563;
+        }
+        
+        .dark-mode #mobile-language-dropdown-menu a {
+          color: #f8fafc;
+        }
+        
+        .dark-mode #mobile-language-dropdown-menu a:hover {
+          background-color: #4b5563;
+        }
+        
+        .dark-mode #mobile-language-dropdown-menu a .text-gray-800 {
+          color: #f8fafc !important;
+        }
+        
+        .dark-mode #mobile-language-dropdown-menu a .text-gray-500 {
+          color: #9ca3af !important;
+        }
+        
+        .tools-dropdown-active #tools-dropdown-inner {
+          display: flex;
+        }
+        
+        .rotate-180 {
+          transform: rotate(180deg);
+        }
+    

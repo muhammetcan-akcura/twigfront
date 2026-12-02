@@ -1,0 +1,85 @@
+/* from html/layout.twig (moved out of an inline <style> block) */
+            .header {
+                position: relative !important; /* Prevents it from sticking when scrolling */
+                top: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 1.5rem 0 !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .header .container {
+                max-width: 1280px !important; /* Proper max width instead of 100% */
+                margin: 0 auto !important;
+                padding: 0 2rem !important; /* Healthy edge spacing */
+            }
+            .header-inner {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            
+            /* Navbar Typography & Links Integration */
+            .main-nav ul {
+                gap: 2rem !important;
+            }
+            .main-nav ul li a {
+                font-family: 'Outfit', sans-serif !important;
+                font-weight: 600 !important;
+                color: #4b5563 !important; /* gray-600 */
+                font-size: 0.95rem !important;
+                letter-spacing: -0.01em !important;
+                transition: color 0.2s ease !important;
+            }
+            .main-nav ul li a:hover {
+                color: #2563eb !important; /* blue-600 */
+            }
+            .main-nav ul li.separator {
+                display: none !important; /* Remove old dot separators */
+            }
+            .main-nav ul li a i {
+                display: none !important; /* Hide old feather icons if they look clunky */
+            }
+            
+            /* Modern Button Styling */
+            .header-actions .btn-secondary {
+                font-family: 'Outfit', sans-serif !important;
+                font-weight: 600 !important;
+                background-color: transparent !important;
+                border: 2px solid #e5e7eb !important;
+                color: #374151 !important;
+                border-radius: 999px !important;
+                box-shadow: none !important;
+                padding: 0.5rem 1.5rem !important;
+                transition: all 0.2s ease !important;
+                font-size: 0.95rem !important;
+            }
+            .header-actions .btn-secondary:hover {
+                background-color: #f3f4f6 !important;
+                border-color: #d1d5db !important;
+            }
+            
+            .header-actions .btn-primary {
+                font-family: 'Outfit', sans-serif !important;
+                font-weight: 600 !important;
+                background-color: #2563eb !important;
+                border: 2px solid #2563eb !important;
+                color: white !important;
+                border-radius: 999px !important;
+                box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3) !important;
+                padding: 0.5rem 1.5rem !important;
+                transition: all 0.2s ease !important;
+                font-size: 0.95rem !important;
+            }
+            .header-actions .btn-primary:hover {
+                background-color: #1d4ed8 !important;
+                border-color: #1d4ed8 !important;
+                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+                transform: translateY(-1px);
+            }
+        

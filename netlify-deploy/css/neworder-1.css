@@ -1,0 +1,100 @@
+/* from html/neworder.twig (moved out of an inline <style> block) */
+#order_check .dark-mode .bg-white:not(input, select, textarea) {
+background-color: #4a586f !important;
+}
+
+  #order_average_time{
+	 display:none !important;
+  }
+  .form-group{
+    --tw-space-y-reverse: 0;
+    margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+  }
+.row {
+display: grid;
+grid-template-columns: 1fr; /* Mobil: tek sütun */
+gap: 8px;
+}
+
+/* md ve üzeri */
+@media (min-width: 768px) {
+.row { grid-template-columns: repeat(12, 1fr); }
+.col-md-6 { grid-column: span 6; }
+.col-md-4 { grid-column: span 4; }
+}
+
+
+.input-group {
+display: flex;
+align-items: stretch;
+width: 100%;
+}
+
+/* Tipik input (isteğe bağlı – elinde başka .form-control stili varsa bunu kaldır) */
+.input-group .form-control {
+flex: 1 1 auto;
+width: 1%;
+margin: 0;
+border: 1px solid #ccc;
+border-right: 0;
+border-radius: 4px 0 0 4px;
+padding: 5px 10px;
+font-size: 12.5px;
+line-height: 1.4;
+}
+.input-group .form-control:focus {
+border-color: #66afe9;
+outline: 0;
+box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102,175,233,.6);
+}
+
+/* input-group-btn ve içindeki buton */
+.input-group-btn {
+display: flex;
+white-space: nowrap;
+}
+.input-group-btn > .btn {
+    position: relative;
+    z-index: 2;
+    margin-left: 4px;
+    background-color: #ff00003b;
+    color: #ff0000;
+    padding: 7px 13px;
+    font-size: 12.5px;
+}
+
+/* Compact (~20% smaller) sizing for dynamically injected #fields inside New Order */
+#neworder-page #fields .form-group {
+    margin-top: 0.9rem !important;
+}
+#neworder-page #fields label {
+    font-size: 11.5px !important;
+    margin-bottom: 0.375rem !important;
+    line-height: 1.35 !important;
+}
+#neworder-page #fields input:not([type="checkbox"]):not([type="radio"]),
+#neworder-page #fields select,
+#neworder-page #fields textarea {
+    font-size: 12.5px !important;
+    padding: 0.525rem 0.75rem !important;
+    border-radius: 12px !important;
+    line-height: 1.4 !important;
+}
+#neworder-page #fields .help-block,
+#neworder-page #fields small,
+#neworder-page #fields .form-group > p {
+    font-size: 11px !important;
+    margin-top: 0.25rem !important;
+    line-height: 1.35 !important;
+}
+#neworder-page #fields #dripfeed .my-4 {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+#neworder-page #fields #dripfeed span {
+    font-size: 11.5px !important;
+}
+#neworder-page #fields #dripfeed-options .gap-4 {
+    gap: 0.75rem !important;
+}
