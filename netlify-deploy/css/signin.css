@@ -77,3 +77,76 @@
         }
 
 
+
+/* Non-English hero layout fixes (longer translated headlines & stat labels) */
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 {
+    gap: 1.25rem;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 h1 {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    font-size: clamp(1.75rem, 2.1vw, 2.3rem) !important;
+    line-height: 1.15 !important;
+    row-gap: 0.15rem;
+    margin-bottom: 1.125rem !important;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 h1 > div {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 h1 img {
+    height: 1.12em !important;
+}
+
+/* Keep stats card from colliding with the form and prevent number/word mid-breaks */
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin-top: auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 1.25rem !important;
+    padding: 1rem 1.25rem !important;
+}
+
+@media (min-width: 1280px) {
+    html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: max-content !important;
+        max-width: calc(100% + 5.5rem) !important;
+        gap: 1.25rem !important;
+        padding: 1.1rem 1.5rem !important;
+    }
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 > div {
+    flex: 0 1 auto;
+    gap: 0.625rem !important;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 > div > div:first-child {
+    flex-shrink: 0;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 .font-outfit {
+    white-space: nowrap !important;
+    font-size: 15px !important;
+}
+
+html:not([lang="en"]):not([lang^="en-"]) .hero .lg\:order-1 > .absolute.bottom-0 [data-t]:not(span) {
+    line-height: 1.2 !important;
+    font-size: 11px !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}

@@ -26,9 +26,9 @@
 .st-canceled   { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
 .st-default    { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
 
-/* Live statuses get a soft pulsing dot */
-.st-inprogress .st-dot, .st-processing .st-dot, .st-pending .st-dot { animation: st-pulse 1.8s ease-in-out infinite; }
-@keyframes st-pulse { 0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 0 3px transparent; opacity: .55; } }
+/* Live statuses get a soft pulsing dot (GPU-composited, no box-shadow repaint) */
+.st-inprogress .st-dot, .st-processing .st-dot, .st-pending .st-dot { animation: st-pulse 1.8s ease-in-out infinite; will-change: opacity, transform; }
+@keyframes st-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .st-badge .st-dot { animation: none !important; } }
 
 html.dark-mode .st-pending    { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.30); color: #fbbf24; }
@@ -80,6 +80,16 @@ html.dark-mode .st-remains    { color: #fdba74; }
 }
 .orders-desktop-table tbody tr:last-child td:last-child {
     border-bottom-right-radius: 14px;
+}
+
+/* Skip layout/paint for off-screen rows & mobile cards on initial load */
+.orders-desktop-table tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 56px;
+}
+.orders-page .md\:hidden .order-item-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
 }
 
 /* Selected row highlight */

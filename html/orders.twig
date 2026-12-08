@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/orders.css?v=2">
 {# Status labels in the active language (same texts as the status tabs) - used to color badges in any language #}
 {% set stL = {
     'pending':    lang('orders.status.pending')|lower|trim,
@@ -164,9 +165,21 @@
                                 {% if order['start_count'] != '' %}{{ order['start_count'] }}{% else %}<span class="text-gray-400">-</span>{% endif %}
                             </td>
                             <td class="px-2 xl:px-3 py-2.5 whitespace-nowrap text-[10px] xl:text-[11px] font-medium text-gray-900 truncate">{{ order['quantity'] }}</td>
-                            <td class="px-2 xl:px-3 py-2.5 text-[10px] xl:text-[11px] font-medium text-gray-900" data-service-name="{{ order['service'] }}">
+                            <td class="px-2 xl:px-3 py-2.5 text-[10px] xl:text-[11px] font-medium text-gray-900">
+                                {% set svcLow = order['service']|lower %}
+                                {% if 'instagram' in svcLow %}{% set svcIcon = 'ri-instagram-line text-pink-500' %}
+                                {% elseif 'facebook' in svcLow %}{% set svcIcon = 'ri-facebook-box-fill text-blue-600' %}
+                                {% elseif 'twitter' in svcLow or ' x ' in svcLow %}{% set svcIcon = 'ri-twitter-x-line text-gray-900' %}
+                                {% elseif 'tiktok' in svcLow %}{% set svcIcon = 'ri-tiktok-fill text-gray-900' %}
+                                {% elseif 'telegram' in svcLow %}{% set svcIcon = 'ri-telegram-fill text-sky-500' %}
+                                {% elseif 'youtube' in svcLow %}{% set svcIcon = 'ri-youtube-fill text-red-600' %}
+                                {% elseif 'spotify' in svcLow %}{% set svcIcon = 'ri-spotify-fill text-green-500' %}
+                                {% elseif 'linkedin' in svcLow %}{% set svcIcon = 'ri-linkedin-box-fill text-blue-700' %}
+                                {% elseif 'twitch' in svcLow %}{% set svcIcon = 'ri-twitch-fill text-purple-600' %}
+                                {% elseif 'discord' in svcLow %}{% set svcIcon = 'ri-discord-fill text-indigo-500' %}
+                                {% else %}{% set svcIcon = 'ri-star-fill text-yellow-500' %}{% endif %}
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <i class="ri-star-fill text-[15px] xl:text-[18px] text-yellow-500 flex-shrink-0"></i>
+                                    <i class="{{ svcIcon }} text-[15px] xl:text-[18px] flex-shrink-0"></i>
                                     <div class="flex-1 min-w-0">
                                         <div class="leading-snug break-words" title="{{ order['service_id'] }} - {{ order['service'] }}">
                                             <span class="orders-service-badge inline-flex items-center px-1 py-[1px] text-[9.5px] xl:text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded mr-1 align-middle">{{ order['service_id'] }}</span><span class="align-middle font-semibold text-gray-900">{{ order['service'] }}</span>
@@ -523,50 +536,14 @@
         }, 2500);
     }
 
-    function getRemixIconForCategory(categoryName) {
-        categoryName = categoryName.toLowerCase();
-        if (categoryName.includes('instagram')) {
-            return { icon: 'ri-instagram-line', color: 'text-pink-500' };
-        } else if (categoryName.includes('facebook')) {
-            return { icon: 'ri-facebook-box-fill', color: 'text-blue-600' };
-        } else if (categoryName.includes('twitter') || categoryName.includes(' x ')) {
-            return { icon: 'ri-twitter-x-line', color: 'text-gray-900' };
-        } else if (categoryName.includes('tiktok')) {
-            return { icon: 'ri-tiktok-fill', color: 'text-gray-900' };
-        } else if (categoryName.includes('telegram')) {
-            return { icon: 'ri-telegram-fill', color: 'text-sky-500' };
-        } else if (categoryName.includes('youtube')) {
-            return { icon: 'ri-youtube-fill', color: 'text-red-600' };
-        } else if (categoryName.includes('spotify')) {
-            return { icon: 'ri-spotify-fill', color: 'text-green-500' };
-        } else if (categoryName.includes('linkedin')) {
-            return { icon: 'ri-linkedin-box-fill', color: 'text-blue-700' };
-        } else if (categoryName.includes('twitch')) {
-            return { icon: 'ri-twitch-fill', color: 'text-purple-600' };
-        } else if (categoryName.includes('discord')) {
-            return { icon: 'ri-discord-fill', color: 'text-indigo-500' };
-        }
-        return { icon: 'ri-star-fill', color: 'text-yellow-500' };
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
         // Translate "X left" under Partial badges
         document.querySelectorAll('.st-remains[data-remains]').forEach(function(el) {
             el.textContent = T('{n} left', { n: el.getAttribute('data-remains') });
         });
 
-        // Set service icons
-        const serviceCells = document.querySelectorAll('[data-service-name]');
-        serviceCells.forEach(cell => {
-            const serviceName = cell.getAttribute('data-service-name');
-            const iconElement = cell.querySelector('i');
-            if (iconElement && serviceName) {
-                const iconData = getRemixIconForCategory(serviceName);
-                iconElement.className = `${iconData.icon} text-[15px] xl:text-[18px] flex-shrink-0 ${iconData.color}`;
-            }
-        });
-
         // Multi-Select Orders & Inline Actions Dropdown Logic
+        const ordersRoot = document.querySelector('.orders-page');
         const selectedOrders = new Map(); // orderId -> { id, serviceId, serviceName, link }
         const selectAllCheckboxes = Array.from(document.querySelectorAll('.select-all-orders-cb'));
         const selectedLabels = Array.from(document.querySelectorAll('.selected-orders-label'));
@@ -588,19 +565,23 @@
             });
         }
 
-        // Collect unique order metadata in page order
+        // Collect unique order metadata in page order + O(1) lookup map
         const pageOrders = [];
-        const seenIds = new Set();
+        const orderById = new Map();
+        const desktopIdxMap = new Map();
+        desktopCheckboxes.forEach((cb, idx) => desktopIdxMap.set(cb, idx));
+
         allCheckboxes.forEach(cb => {
             const id = cb.getAttribute('data-order-id');
-            if (id && !seenIds.has(id)) {
-                seenIds.add(id);
-                pageOrders.push({
+            if (id && !orderById.has(id)) {
+                const orderObj = {
                     id: id,
                     serviceId: cb.getAttribute('data-service-id') || '',
                     serviceName: cb.getAttribute('data-service-name') || '',
                     link: cb.getAttribute('data-order-link') || ''
-                });
+                };
+                orderById.set(id, orderObj);
+                pageOrders.push(orderObj);
             }
         });
 
@@ -655,11 +636,15 @@
             }
         }
 
-        allCheckboxes.forEach(cb => {
-            cb.addEventListener('click', function(e) {
+        // Single delegated click listener for all order checkboxes
+        if (ordersRoot) {
+            ordersRoot.addEventListener('click', function(e) {
+                const cb = e.target.closest('.order-select-checkbox');
+                if (!cb) return;
+
                 const id = cb.getAttribute('data-order-id');
                 const shouldSelect = cb.checked;
-                const desktopIdx = desktopCheckboxes.indexOf(cb);
+                const desktopIdx = desktopIdxMap.has(cb) ? desktopIdxMap.get(cb) : -1;
 
                 // Shift + Click range selection on desktop table
                 if (e.shiftKey && desktopIdx !== -1 && lastClickedDesktopIdx !== -1) {
@@ -667,12 +652,10 @@
                     const end = Math.max(lastClickedDesktopIdx, desktopIdx);
                     for (let i = start; i <= end; i++) {
                         const rangeId = desktopCheckboxes[i].getAttribute('data-order-id');
-                        const item = pageOrders.find(o => o.id === rangeId);
-                        setOrderSelected(item, shouldSelect);
+                        setOrderSelected(orderById.get(rangeId), shouldSelect);
                     }
                 } else {
-                    const item = pageOrders.find(o => o.id === id);
-                    setOrderSelected(item, shouldSelect);
+                    setOrderSelected(orderById.get(id), shouldSelect);
                 }
 
                 if (desktopIdx !== -1) {
@@ -681,7 +664,7 @@
 
                 syncSelectionUI();
             });
-        });
+        }
 
         selectAllCheckboxes.forEach(cb => {
             cb.addEventListener('change', function() {
@@ -770,5 +753,3 @@
         });
     });
 </script>
-
-<link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/orders.css?v=1">

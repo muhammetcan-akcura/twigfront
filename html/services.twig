@@ -389,6 +389,82 @@ $(function() {
     let searchTimeout;
     let filteredServices = [];
     let showAllCategories = false; // İlk yüklemede 10 kategori göstermek için false
+    let allExpanded = false;
+    let bgLoadTimer = null;
+    let bgLoadGeneration = 0;
+    let expandBatchTimer = null;
+
+    function cancelBackgroundLoading() {
+        bgLoadGeneration++;
+        if (bgLoadTimer !== null) {
+            if (bgLoadTimer.isIdle && typeof cancelIdleCallback === 'function') {
+                cancelIdleCallback(bgLoadTimer.id);
+            } else {
+                clearTimeout(bgLoadTimer.id);
+            }
+            bgLoadTimer = null;
+        }
+        if (expandBatchTimer !== null) {
+            cancelAnimationFrame(expandBatchTimer);
+            expandBatchTimer = null;
+        }
+    }
+
+    function scheduleBackgroundLoad(isFiltered) {
+        const gen = bgLoadGeneration;
+        const batchSize = 20;
+
+        function scheduleNext() {
+            if (gen !== bgLoadGeneration) return;
+            if (typeof requestIdleCallback === 'function') {
+                bgLoadTimer = {
+                    isIdle: true,
+                    id: requestIdleCallback(runBatch, { timeout: 200 })
+                };
+            } else {
+                bgLoadTimer = {
+                    isIdle: false,
+                    id: setTimeout(runBatch, 50)
+                };
+            }
+        }
+
+        function runBatch() {
+            bgLoadTimer = null;
+            if (gen !== bgLoadGeneration) return;
+
+            const source = isFiltered ? window.filteredServicesByCategory : window.allServicesByCategory;
+            if (!source) return;
+
+            const entries = Object.entries(source);
+            const loaded = isFiltered ? window.loadedFilteredCategories : window.loadedCategories;
+
+            if (loaded >= entries.length) {
+                allServicesLoaded = true;
+                if (entries.length > 0) $endOfList.show();
+                return;
+            }
+
+            const batch = entries.slice(loaded, loaded + batchSize);
+            appendCategories(batch);
+
+            const nextLoaded = loaded + batch.length;
+            if (isFiltered) {
+                window.loadedFilteredCategories = nextLoaded;
+            } else {
+                window.loadedCategories = nextLoaded;
+            }
+
+            if (nextLoaded >= entries.length) {
+                allServicesLoaded = true;
+                $endOfList.show();
+            } else {
+                scheduleNext();
+            }
+        }
+
+        scheduleNext();
+    }
 
     // Configuration
     const itemsPerPage = servicesData.config.pagination.items_per_page || 20;
@@ -410,8 +486,13 @@ $(function() {
         categoryEntries.forEach(([categoryName, categoryServices]) => {
             const category = categoryByName.get(categoryName);
             if (!category) return;
-            pendingServices.set(String(category.id), categoryServices);
-            html += renderCategoryHeader(category);
+            if (allExpanded) {
+                const servicesHtml = categoryServices.map(s => renderService(s)).join('');
+                html += renderCategoryHeader(category, true, servicesHtml);
+            } else {
+                pendingServices.set(String(category.id), categoryServices);
+                html += renderCategoryHeader(category, false, '');
+            }
         });
         if (html) {
             $servicesList[0].insertAdjacentHTML('beforeend', html);
@@ -528,7 +609,7 @@ $(function() {
     }
 
     // Render functions
-    function renderCategoryHeader(category) {
+    function renderCategoryHeader(category, isExpanded = false, servicesHtml = '') {
         const iconData = getRemixIconForCategory(category.name);
         let iconHtml = '';
         // Admin panelden gelen ikon öncelikli
@@ -547,19 +628,19 @@ $(function() {
         
         return `
             <div class="service-category-container bg-white border border-gray-200 rounded-[10px] mb-3" data-category-id="${category.id}" data-category-name="${category.name}">
-                <div class="category-toggle-button relative overflow-hidden border-gray-200 px-3.5 py-2.5 cursor-pointer group transition-all duration-300 hover:bg-gray-50">
+                <div class="category-toggle-button relative overflow-hidden border-gray-200 px-3.5 py-2.5 cursor-pointer group transition-all duration-300 hover:bg-gray-50${isExpanded ? ' border-b' : ''}">
                     <div class="flex items-center justify-between relative z-10">
                         <h2 class="text-[13.5px] md:text-[15px] font-semibold text-gray-800 flex items-center gap-2">
                             ${iconHtml}
                             ${category.name}
                         </h2>
                         <button class="flex items-center gap-1.5 text-gray-600 hover:text-gray-800 transition-colors shrink-0">
-                            <span class="expand-text text-[11px] font-medium">Expand</span>
-                            <i class="ri-arrow-right-s-line expand-icon text-[14px] transform transition-transform"></i>
+                            <span class="${isExpanded ? '' : 'expand-text '}text-[11px] font-medium">${isExpanded ? 'Collapse' : 'Expand'}</span>
+                            <i class="ri-arrow-right-s-line ${isExpanded ? 'rotate-90' : 'expand-icon'} text-[14px] transform transition-transform"></i>
                         </button>
                     </div>
                 </div>
-                <div class="services-table-content" style="display: none;">
+                <div class="services-table-content" style="display: ${isExpanded ? 'block' : 'none'};">
                     <div class="hidden md:flex px-3.5 py-2 text-[10.5px] xl:text-[11px] font-semibold text-gray-500 border-b bg-gray-50">
                         <div class="flex-1">ID/ Service</div>
                         <div class="flex items-center justify-between flex-1 ml-3">
@@ -573,7 +654,7 @@ $(function() {
                         </div>
                     </div>
                     <div class="category-services-list" data-category-id="${category.id}">
-                        <!-- Services will be populated here -->
+                        ${servicesHtml}
                     </div>
                 </div>
             </div>
@@ -824,6 +905,8 @@ $(function() {
     }
 
     function applyFiltersAndReload() {
+        cancelBackgroundLoading();
+
         // Her durumda false olsun - her zaman ilk 10 kategori göster
         showAllCategories = false;
         
@@ -849,7 +932,7 @@ $(function() {
         
         // Global değişkenleri güncelle
         window.filteredServicesByCategory = servicesByCategory;
-        window.loadedFilteredCategories = 25;
+        window.loadedFilteredCategories = categoryEntries.length;
         
         // Eğer 25'ten az kategori varsa bitmiş demektir
         const totalCategories = Object.keys(servicesByCategory).length;
@@ -860,6 +943,7 @@ $(function() {
             }
         } else {
             allServicesLoaded = false;
+            scheduleBackgroundLoad(true);
         }
         
         if (filteredServices.length === 0) {
@@ -871,6 +955,7 @@ $(function() {
     
     // İlk yükleme için özel fonksiyon
     function initialLoad() {
+        cancelBackgroundLoading();
         
         // İlk yüklemede kesinlikle showAllCategories false olsun
         showAllCategories = false;
@@ -896,15 +981,26 @@ $(function() {
         });
         
         // İlk 25 kategoriyi al
-        const categoryEntries = Object.entries(servicesByCategory).slice(0, 25);
+        const allEntries = Object.entries(servicesByCategory);
+        const categoryEntries = allEntries.slice(0, 25);
         
         // Sadece kategori başlıklarını tek seferde bas (servisler açılınca)
         pendingServices.clear();
         appendCategories(categoryEntries);
         
-        // Kategorileri global değişkene kaydet scroll için
+        // Kategorileri global değişkene kaydet
         window.allServicesByCategory = servicesByCategory;
-        window.loadedCategories = 25;
+        window.loadedCategories = categoryEntries.length;
+
+        // Kalan kategorileri arka planda 20'şer 20'şer yükle
+        if (allEntries.length > categoryEntries.length) {
+            scheduleBackgroundLoad(false);
+        } else {
+            allServicesLoaded = true;
+            if (allEntries.length > 0) {
+                $endOfList.show();
+            }
+        }
     }
 
     // Yeni kategorileri yüklemek için fonksiyon
@@ -1242,14 +1338,21 @@ $(function() {
     });
 
     // Collapse/Expand All functionality
-    let allExpanded = false;
-    
     $('#collapse-expand-all-button').on('click', function() {
         const $button = $(this);
         const $icon = $button.find('i');
         const $text = $('#collapse-expand-text');
         
+        if (expandBatchTimer !== null) {
+            cancelAnimationFrame(expandBatchTimer);
+            expandBatchTimer = null;
+        }
+        
         if (allExpanded) {
+            allExpanded = false;
+            $icon.removeClass('ri-arrow-up-s-line').addClass('ri-arrow-down-s-line');
+            $text.text('Expand All');
+            
             // Collapse all categories
             $('.service-category-container').each(function() {
                 const $container = $(this);
@@ -1267,33 +1370,46 @@ $(function() {
                     $content.hide();
                 }
             });
-            
-            $icon.removeClass('ri-arrow-up-s-line').addClass('ri-arrow-down-s-line');
-            $text.text('Expand All');
-            allExpanded = false;
         } else {
-            // Expand all categories
-            $('.service-category-container').each(function() {
-                const $container = $(this);
-                const $toggleButton = $container.find('.category-toggle-button');
-                const $content = $container.find('.services-table-content');
-                const $toggleIcon = $toggleButton.find('button i');
-                const $toggleText = $toggleButton.find('button span');
-                
-                if (!$content.is(':visible')) {
-                    ensureServicesRendered(this);
-                    $toggleIcon.removeClass('expand-icon').addClass('rotate-90');
-                    $toggleButton.addClass('border-b');
-                    if ($toggleText.length) {
-                        $toggleText.text('Collapse').removeClass('expand-text');
-                    }
-                    $content.show();
-                }
-            });
-            
+            allExpanded = true;
             $icon.removeClass('ri-arrow-down-s-line').addClass('ri-arrow-up-s-line');
             $text.text('Collapse All');
-            allExpanded = true;
+            
+            // Expand loaded categories in chunks of 20 per frame so the UI stays responsive
+            const gen = bgLoadGeneration;
+            const containers = Array.from(document.querySelectorAll('.service-category-container'));
+            let idx = 0;
+            const chunkSize = 20;
+
+            function expandNextChunk() {
+                expandBatchTimer = null;
+                if (!allExpanded || gen !== bgLoadGeneration) return;
+
+                const end = Math.min(idx + chunkSize, containers.length);
+                for (; idx < end; idx++) {
+                    const containerEl = containers[idx];
+                    const $container = $(containerEl);
+                    const $content = $container.find('.services-table-content');
+                    if (!$content.is(':visible')) {
+                        ensureServicesRendered(containerEl);
+                        const $toggleButton = $container.find('.category-toggle-button');
+                        const $toggleIcon = $toggleButton.find('button i');
+                        const $toggleText = $toggleButton.find('button span');
+                        $toggleIcon.removeClass('expand-icon').addClass('rotate-90');
+                        $toggleButton.addClass('border-b');
+                        if ($toggleText.length) {
+                            $toggleText.text('Collapse').removeClass('expand-text');
+                        }
+                        $content.show();
+                    }
+                }
+
+                if (idx < containers.length) {
+                    expandBatchTimer = requestAnimationFrame(expandNextChunk);
+                }
+            }
+
+            expandNextChunk();
         }
     });
 

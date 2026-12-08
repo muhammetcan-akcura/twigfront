@@ -33,10 +33,13 @@
 <body class="bg-slate-50 text-slate-700 {% if site['rtl'] %}rtl{% endif %}">
     
     <div class="relative z-10 flex min-h-screen flex-col">
+        {% set _idx = page_url('index') == '/' ? '' : page_url('index')|trim('/') %}
+        {% set langPrefix = (_idx and 'http' not in _idx) ? '/' ~ _idx : _idx %}
+        {% set howItWorksUrl = langPrefix ~ '/howitworks' %}
         <!-- Signup top bar: back | centered logo | how it works -->
         <div class="signup-topbar w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 lg:pt-6 lg:pb-4 relative z-20">
             <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3">
-                <a href="/" aria-label="Go Back to Website" class="inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-11 md:px-5 rounded-full border border-blue-200 bg-white/80 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 hover:shadow-md">
+                <a href="{{ page_url('index') }}" aria-label="Go Back to Website" class="inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-11 md:px-5 rounded-full border border-blue-200 bg-white/80 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 hover:shadow-md">
                     <i class="ri-arrow-left-line text-lg"></i>
                     <span class="hidden md:inline" data-t>Go Back to Website</span>
                 </a>
@@ -48,7 +51,7 @@
                         <span class="logo-text truncate">{{ site['name'] }}</span>
                     {% endif %}
                 </a>
-                <a href="/howitworks" aria-label="How it Works" class="inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-11 md:px-5 rounded-full border border-blue-200 bg-white/80 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 hover:shadow-md">
+                <a href="{{ howItWorksUrl }}" aria-label="How it Works" class="inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-11 md:px-5 rounded-full border border-blue-200 bg-white/80 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 hover:shadow-md">
                     <i class="ri-question-line text-lg"></i>
                     <span class="hidden md:inline" data-t>How it Works</span>
                 </a>
@@ -265,12 +268,12 @@ Also you can get 24/7 VIP support from ticket, telegram and whatsapp.
                             
                             <!-- Action Buttons -->
                             <div class="flex flex-wrap items-center gap-3 mb-6 mt-6 lg:mt-[24px] xl:mt-[40px]">
-                                <a href="https://smmexclusive.com/signup" class="btn-gradient-blue text-white text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                                <a href="{{ page_url('signup') }}" class="btn-gradient-blue text-white text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
                                     <i class="ri-rocket-line"></i>
                                     <span data-t>Get Started</span>
                                     <i class="ri-arrow-right-line ml-1"></i>
                                 </a>
-                                <a href="https://smmexclusive.com/services" class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:bg-slate-50 hover:shadow-md transition-all duration-300">
+                                <a href="{{ page_url('services') }}" class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold font-outfit rounded-full px-6 py-2.5 flex items-center gap-2 hover:bg-slate-50 hover:shadow-md transition-all duration-300">
                                     <i class="ri-list-check-2"></i>
                                     <span data-t>View Services</span>
                                 </a>

@@ -86,10 +86,48 @@
         <!-- Service List -->
         <div class="space-y-4">
             {% for update in updatesList %}
-        
-            <div class="update-item bg-white border border-gray-200/80 rounded-[25px] p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-lg hover:border-gray-300/80 transition-all duration-200">
-                <div class="w-12 h-12 bg-gray-100 rounded-lg rounded-[25px] flex items-center justify-center flex-shrink-0 service-icon-container">
-                    <i class="ri-layout-grid-fill text-gray-500 text-2xl"></i>
+            {% set svc_lower = update['service']|lower %}
+            {% if 'instagram' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/hhzsztp4pjw79lq6.svg' %}
+            {% elseif 'facebook' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/fcxdcr0rcj7yy89q.svg' %}
+            {% elseif 'twitter' in svc_lower or ' x ' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/oihba445llengou2.svg' %}
+            {% elseif 'tiktok' in svc_lower %}
+                {% set svc_icon = 'https://i.hizliresim.com/cjkftds.png' %}
+            {% elseif 'telegram' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/yp1fm63ad8prc97k.svg' %}
+            {% elseif 'youtube' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/613d1l69p0oz9rzr.svg' %}
+            {% elseif 'spotify' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/3xwmuk6fdihz3oec.svg' %}
+            {% elseif 'soundcloud' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/mx742d328ixt2q25.svg' %}
+            {% elseif 'linkedin' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/f3b92e/di7o1f3alp4q8t6j.svg' %}
+            {% elseif 'twitch' in svc_lower %}
+                {% set svc_icon = 'https://i.hizliresim.com/nhbvs75.png' %}
+            {% elseif 'discord' in svc_lower %}
+                {% set svc_icon = 'https://i.hizliresim.com/in44apl.png' %}
+            {% elseif 'threads' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/fxm1jrdli8ajwbxw.jpeg' %}
+            {% elseif 'rumble' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/qca62hwq1k70riht.png' %}
+            {% elseif 'kwai' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/6w1735blhfq5ce4f.png' %}
+            {% elseif 'snack' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/rs4mesfy5mjlfilr.png' %}
+            {% elseif 'rednote' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/zzhlpxzlmzao00r6.png' %}
+            {% elseif 'kick' in svc_lower %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/05ep5op2cpx59fs9.svg' %}
+            {% else %}
+                {% set svc_icon = 'https://storage.perfectcdn.com/ed17j7/snoz2ubzdwbqghgs.png' %}
+            {% endif %}
+
+            <div class="update-item bg-white border border-gray-200/80 rounded-[25px] p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-lg hover:border-gray-300/80 transition-shadow duration-200">
+                <div class="w-12 h-12 bg-gray-100 rounded-[25px] p-1.5 flex items-center justify-center flex-shrink-0 service-icon-container">
+                    <img src="{{ svc_icon }}" alt="Service Icon" width="28" height="28" {% if loop.index > 10 %}loading="lazy"{% endif %} decoding="async" class="w-full h-full object-contain rounded-lg" style="max-height: 28px; max-width: 28px;">
                 </div>
                 <div class="flex-grow">
                     <h3 class="font-semibold text-gray-800 service-name">{{ update['service'] }}</h3>
@@ -197,6 +235,11 @@
 /* Updates page: 25% smaller overall, layout unchanged */
 .updates-page { zoom: 0.75; }
 @media (max-width: 767px) { .updates-page { zoom: 0.9; } }
+/* Instant initial paint: skip layout/paint for off-screen cards */
+.updates-page .update-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 84px;
+}
 /* Plain status: single-color icon + uncolored text, no pill */
 .updates-page .upd-status { color: #4b5563; }
 .updates-page .upd-status-icon { color: #134de2; }
@@ -212,46 +255,3 @@ html.dark-mode .updates-page .upd-status-icon.upd-tone-up   { color: #f87171; }
 html.dark-mode .updates-page .upd-status-icon.upd-tone-new  { color: #facc15; }
 html.dark-mode .updates-page .upd-status-icon.upd-tone-off  { color: #c084fc; }
 </style>
-
-<script>
-$(document).ready(function() {
-    function getIconForService(serviceName) {
-      serviceName = serviceName.toLowerCase();
-    
-      if (serviceName.includes('instagram')) {
-        return 'https://storage.perfectcdn.com/f3b92e/hhzsztp4pjw79lq6.svg';
-      } else if (serviceName.includes('facebook')) {
-        return 'https://storage.perfectcdn.com/f3b92e/fcxdcr0rcj7yy89q.svg';
-      } else if (serviceName.includes('twitter')) {
-        return 'https://storage.perfectcdn.com/f3b92e/oihba445llengou2.svg';
-      } else if (serviceName.includes('tiktok')) {
-        return 'https://i.hizliresim.com/cjkftds.png';
-      } else if (serviceName.includes('telegram')) {
-        return 'https://storage.perfectcdn.com/f3b92e/yp1fm63ad8prc97k.svg';
-      } else if (serviceName.includes('youtube')) {
-        return 'https://storage.perfectcdn.com/f3b92e/613d1l69p0oz9rzr.svg';
-      } else if (serviceName.includes('spotify')) {
-        return 'https://storage.perfectcdn.com/f3b92e/3xwmuk6fdihz3oec.svg';
-      } else if (serviceName.includes('soundcloud')) {
-        return 'https://storage.perfectcdn.com/f3b92e/mx742d328ixt2q25.svg';
-      } else if (serviceName.includes('linkedin')) {
-        return 'https://storage.perfectcdn.com/f3b92e/di7o1f3alp4q8t6j.svg';
-      } else if (serviceName.includes('twitch')) {
-        return 'https://i.hizliresim.com/nhbvs75.png';
-      } else if (serviceName.includes('discord')) {
-        return 'https://i.hizliresim.com/in44apl.png';
-      } else {
-        return 'https://storage.perfectcdn.com/ed17j7/snoz2ubzdwbqghgs.png';
-      }
-    }
-
-    $('.service-icon-container').each(function() {
-        var serviceName = $(this).closest('.update-item').find('.service-name').text();
-        var iconUrl = getIconForService(serviceName);
-        $(this).html('<img src="' + iconUrl + '" alt="Service Icon" class="w-full h-full object-contain rounded-lg" style="max-height: 28px; max-width: 28px;">');
-        $(this).addClass('p-1.5');
-    });
-
-    // Service status badges are now handled in Twig template
-});
-</script>

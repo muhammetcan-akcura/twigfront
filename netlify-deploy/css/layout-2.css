@@ -496,3 +496,47 @@
           transform: rotate(180deg);
         }
     
+
+        /* Form control & label styles (replaces JS MutationObserver in layout.twig) */
+        label.control-label {
+          display: block;
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+          font-weight: 600;
+          color: #374151;
+          margin-bottom: 0.5rem;
+          text-transform: uppercase;
+          letter-spacing: 0.025em;
+        }
+
+        html.dark-mode label.control-label {
+          color: #cbd5e1;
+        }
+
+        input.form-control,
+        select.form-control,
+        textarea.form-control {
+          width: 100%;
+          height: auto;
+          border: 1px solid #d1d5db;
+          border-radius: 15px;
+          padding: 0.75rem;
+          font-weight: 500;
+          box-shadow: none;
+        }
+
+        input.form-control:focus,
+        select.form-control:focus,
+        textarea.form-control:focus {
+          border-color: #3b82f6;
+          outline: none;
+          box-shadow: 0 0 0 1px #3b82f6;
+        }
+
+        select.form-control {
+          background-color: #ffffff;
+        }
+
+        textarea.form-control {
+          resize: vertical;
+        }

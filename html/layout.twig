@@ -28,8 +28,8 @@
     {% set I18N_VER = '1' %}
     {% set TW_VER = '1' %}{# raise after uploading a rebuilt tw.css #}
     {% set i18nLang = (user['lang']|default(site['iso_lang_code']|default('')))|lower|slice(0, 2) %}
-    {% if i18nLang == 'cn' %}{% set i18nLang = 'zh' %}{% elseif i18nLang == 'br' or i18nLang == 'bp' %}{% set i18nLang = 'pt' %}{% elseif i18nLang == 'kr' %}{% set i18nLang = 'ko' %}{% elseif i18nLang == 'jp' %}{% set i18nLang = 'ja' %}{% endif %}
-    {% if i18nLang in ['zh', 'pt', 'ko', 'pl', 'tr', 'ja', 'es', 'hi', 'ru', 'fr', 'ar', 'de'] %}
+    {% if i18nLang == 'cn' %}{% set i18nLang = 'zh' %}{% elseif i18nLang == 'br' or i18nLang == 'bp' %}{% set i18nLang = 'pt' %}{% elseif i18nLang == 'kr' %}{% set i18nLang = 'ko' %}{% elseif i18nLang == 'jp' %}{% set i18nLang = 'ja' %}{% elseif i18nLang == 'in' %}{% set i18nLang = 'id' %}{% endif %}
+    {% if i18nLang in ['zh', 'pt', 'ko', 'pl', 'tr', 'ja', 'es', 'hi', 'ru', 'fr', 'ar', 'de', 'id'] %}
     <script src="https://stellular-entremet-72cec4.netlify.app/i18n/{{ i18nLang }}.js?v={{ I18N_VER }}"></script>
     {% endif %}
     <!-- ================= SITE TRANSLATIONS (hand-written texts) =================
@@ -266,6 +266,19 @@
                     .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'تعويض $1 يوم')
                     .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'تعويض: $1 يوم')
                     .replace(/\bR(\d+)\b/g, 'تعويض $1 يوم');
+            } else if (lang === 'id') {
+                out = out
+                    .replace(/\bper\s+days?\b|\/\s*days?\b|(\d[\d.,KkMm]*)\s*\/\s*[dD]\b/gi, function(m, g1) { return g1 ? (g1 + '/Hari') : '/Hari'; })
+                    .replace(/\bper\s+hours?\b|\/\s*hours?\b|\/\s*hrs?\b|(\d[\d.,KkMm]*)\s*\/\s*[hH]\b/gi, function(m, g1) { return g1 ? (g1 + '/Jam') : '/Jam'; })
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*days?\b/gi, '$1 Hari')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:hours?|hrs?)\b/gi, '$1 Jam')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:minutes?|mins?|min)\b/gi, '$1 Menit')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*(?:seconds?|secs?|sec)\b/gi, '$1 Detik')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*months?\b/gi, '$1 Bulan')
+                    .replace(/(\d+\s*(?:-|~|to)\s*\d+|\d+)\s*years?\b/gi, '$1 Tahun')
+                    .replace(/\b(\d+)\s*[dD]\s+Refill\b/gi, 'Isi Ulang $1 Hari')
+                    .replace(/\bRefill\s*:\s*(\d+)\s*[dD]\b/gi, 'Isi Ulang: $1 Hari')
+                    .replace(/\bR(\d+)\b/g, 'Isi Ulang $1 Hari');
             }
 
             // 4) Single-word SMM terms
@@ -282,7 +295,7 @@
             return out;
         }
 
-        var SMM_LANGS = { zh: 1, pt: 1, ko: 1, pl: 1, tr: 1, ja: 1, es: 1, hi: 1, ru: 1, fr: 1, ar: 1 };
+        var SMM_LANGS = { zh: 1, pt: 1, ko: 1, pl: 1, tr: 1, ja: 1, es: 1, hi: 1, ru: 1, fr: 1, ar: 1, id: 1 };
         if (PACK_LANG) SMM_LANGS[PACK_LANG] = 1;
         function translateSMMText(text, lang, d) {
             if (!text || !SMM_LANGS[lang] || !/[A-Za-z]/.test(text)) return text;
@@ -402,6 +415,7 @@
             if (c === 'br' || c === 'bp') return 'pt';
             if (c === 'kr') return 'ko';
             if (c === 'jp') return 'ja';
+            if (c === 'in') return 'id';
             return c;
         }
         function detectLang() {
@@ -430,6 +444,7 @@
             else if (/\b(novo pedido|pedidos|serviços|adicionar saldo|entrar|sair|pesquisar|assinaturas|reembolsos|afiliados|atualizações)\b/i.test(txt)) LANG = 'pt';
             else if (/[ğışİĞŞ]/.test(txt) || /(yeni sipariş|siparişler|hizmetler|bakiye|çıkış)/i.test(txt)) LANG = 'tr';
             else if (/[ąćęłńśźżĄĆĘŁŃŚŹŻ]/.test(txt) || /(nowe zamówienie|zamówienia|usługi|doładuj|wyloguj)/i.test(txt)) LANG = 'pl';
+            else if (/\b(pesanan baru|pesanan|layanan|tambah dana|tambah saldo|keluar|masuk|langganan|pengembalian dana|afiliasi|pembaruan)\b/i.test(txt)) LANG = 'id';
             else LANG = 'en';
             return LANG;
         }
@@ -640,7 +655,7 @@
             IN: ['hi', 'en'],
             PK: ['ur', 'en'],
             BD: ['bn', 'en'],
-            ID: ['id'],
+            ID: ['id', 'in'],
             MY: ['ms', 'en', 'zh'],
             VN: ['vi', 'vn'],
             TH: ['th'],
@@ -697,6 +712,9 @@
             'asia/calcutta': 'IN',
             'asia/karachi': 'PK',
             'asia/jakarta': 'ID',
+            'asia/makassar': 'ID',
+            'asia/jayapura': 'ID',
+            'asia/pontianak': 'ID',
             'asia/kuala_lumpur': 'MY',
             'asia/ho_chi_minh': 'VN',
             'asia/saigon': 'VN',
@@ -943,13 +961,128 @@
       })();
       </script>
     <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/tw.css?v={{ TW_VER }}">
-    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-2.css?v=1">
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-2.css?v=2">
+    <style id="mobile-overflow-fix">
+        html, body, #main-content { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+        #main-content { min-width: 0; }
+        @media (max-width: 1023px) {
+            #top-bar { width: 100%; max-width: 100vw; }
+            #top-bar header { gap: 6px; padding-left: 12px; padding-right: 12px; max-width: 100%; }
+            #top-bar header > div:first-child { min-width: 0; flex-shrink: 1; }
+            #top-bar header > div:last-child { gap: 6px; min-width: 0; flex-shrink: 0; }
+        }
+        @media (max-width: 639px) {
+            #top-bar { height: 60px !important; }
+            #top-bar header { padding-left: 10px !important; padding-right: 10px !important; gap: 4px !important; }
+            .mobile-header-logo { max-width: 82px !important; height: 22px !important; }
+            #top-bar header > div:last-child { gap: 4px !important; }
+            #top-bar header > div:last-child > div { gap: 4px !important; }
+            #balance-currency-toggle { padding: 4px 5px !important; gap: 5px !important; }
+            #balance-currency-toggle > div:first-child { width: 20px !important; height: 20px !important; }
+            #balance-currency-toggle > div:first-child span { font-size: 11px !important; }
+            #balance-currency-toggle strong { font-size: 11px !important; }
+            #balance-currency-toggle > div:last-child > span:first-child { font-size: 9px !important; }
+            #language-dropdown-toggle { height: 30px !important; padding: 0 7px !important; gap: 3px !important; }
+            #language-dropdown-toggle i.ri-global-line { font-size: 13px !important; }
+            #language-dropdown-toggle span { font-size: 10px !important; }
+            #notifications-toggle, #theme-toggle { width: 30px !important; height: 30px !important; }
+            #notifications-toggle i, #theme-toggle i { font-size: 13px !important; }
+            #user-dropdown-toggle { padding: 2px !important; }
+            #user-dropdown-toggle > div:first-child { width: 26px !important; height: 26px !important; font-size: 11px !important; }
+            #balance-currency-menu { left: auto !important; right: -40px !important; max-width: calc(100vw - 20px); }
+        }
+        @media (max-width: 400px) {
+            .mobile-header-logo { max-width: 68px !important; height: 19px !important; }
+            #language-arrow-icon { display: none !important; }
+            #balance-currency-toggle > div:last-child > span:first-child { display: none !important; }
+        }
+        /* Sleek Top Progress Bar + Delayed Frosted Loader (no flicker on fast loads) */
+        #page-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            z-index: 99999;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(90deg, #134de2 0%, #3b82f6 55%, #60a5fa 100%);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+            transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+        }
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            background: rgba(248, 250, 252, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: opacity 220ms ease, visibility 220ms ease;
+        }
+        #page-loader.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        html.dark-mode #page-loader {
+            background: rgba(11, 17, 32, 0.55);
+        }
+        #page-loader .loader-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.16);
+            transform: scale(0.96);
+            transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #page-loader.is-visible .loader-pill {
+            transform: scale(1);
+        }
+        html.dark-mode #page-loader .loader-pill {
+            background: rgba(17, 24, 39, 0.96);
+            border-color: rgba(51, 65, 85, 0.9);
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+        }
+        #page-loader .loader-dot-ring {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            border: 2px solid rgba(59, 130, 246, 0.22);
+            border-top-color: #2563eb;
+            animation: smm-spin 0.7s linear infinite;
+            flex-shrink: 0;
+        }
+        html.dark-mode #page-loader .loader-dot-ring {
+            border-color: rgba(96, 165, 250, 0.25);
+            border-top-color: #60a5fa;
+        }
+        #page-loader .loader-brand-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        @keyframes smm-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 <body class="overflow-x-hidden bg-white text-gray-700" id="body-element">
-<!-- Page Loader -->
-    <div id="page-loader" class="fixed inset-0 z-[9999] flex items-center justify-center transition-all duration-300" style="background-color: var(--light-bg);">
-        <div class="loader-spinner">
-            <div class="spinner-ring"></div>
+<!-- Sleek Top Progress Bar + Delayed Loader -->
+    <div id="page-progress-bar" aria-hidden="true"></div>
+    <div id="page-loader" aria-hidden="true">
+        <div class="loader-pill">
+            <img src="https://storage.perfectcdn.com/ed17j7/pbbaj5xaof1yfx3d.png" alt="" class="loader-brand-logo">
+            <div class="loader-dot-ring"></div>
         </div>
     </div>
 
@@ -1518,26 +1651,75 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Page Loader Logic
+    // Sleek Top Progress Bar + Delayed Loader Logic (zero flicker on fast loads)
+    const progressBar = document.getElementById('page-progress-bar');
     const pageLoader = document.getElementById('page-loader');
-    
-    // Hide loader when page is fully loaded
-    function hideLoader() {
-        if (pageLoader) {
-            pageLoader.style.opacity = '0';
-            pageLoader.style.pointerEvents = 'none';
-            setTimeout(() => {
-                pageLoader.style.display = 'none';
-            }, 300);
+    let loaderDelayTimer = null;
+    let progressTrickleTimer = null;
+    let progressValue = 0;
+
+    function startPageTransition() {
+        clearTimeout(loaderDelayTimer);
+        clearInterval(progressTrickleTimer);
+        if (progressBar) {
+            progressValue = 18;
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+            progressBar.style.opacity = '1';
+            // Force paint before animating
+            progressBar.offsetWidth;
+            progressBar.style.transition = 'width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+            progressBar.style.width = progressValue + '%';
+            progressTrickleTimer = setInterval(function() {
+                if (progressValue < 85) {
+                    progressValue += (88 - progressValue) * 0.18;
+                    progressBar.style.width = progressValue.toFixed(1) + '%';
+                }
+            }, 180);
+        }
+        // Show frosted center pill ONLY if navigation takes > 420ms
+        loaderDelayTimer = setTimeout(function() {
+            if (pageLoader) pageLoader.classList.add('is-visible');
+        }, 420);
+    }
+
+    function finishPageTransition() {
+        clearTimeout(loaderDelayTimer);
+        clearInterval(progressTrickleTimer);
+        if (pageLoader) pageLoader.classList.remove('is-visible');
+        if (progressBar && progressBar.style.opacity === '1') {
+            progressBar.style.width = '100%';
+            setTimeout(function() {
+                progressBar.style.opacity = '0';
+                setTimeout(function() {
+                    progressBar.style.width = '0%';
+                }, 240);
+            }, 120);
         }
     }
-    
-    // Hide loader when page is ready
+
+    // Trigger smooth progress bar when navigating between internal pages
+    document.addEventListener('click', function(e) {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.getAttribute('target') === '_blank' || link.hasAttribute('download')) return;
+        try {
+            const url = new URL(href, window.location.origin);
+            if (url.origin === window.location.origin && url.href !== window.location.href) {
+                startPageTransition();
+            }
+        } catch (err) {}
+    });
+
+    // Clear loader on load and browser back/forward cache restore
     if (document.readyState === 'complete') {
-        hideLoader();
+        finishPageTransition();
     } else {
-        window.addEventListener('load', hideLoader);
+        window.addEventListener('load', finishPageTransition);
     }
+    window.addEventListener('pageshow', finishPageTransition);
     
     // Responsive Sidebar Logic
     const sidebar = document.getElementById('sidebar');
@@ -2000,34 +2182,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
   <script>
 $(document).ready(function() {
-    // Mevcut control-label classına sahip elementleri dönüştür
-    function convertControlLabels() {
-        $('label.control-label').each(function() {
-            $(this).removeClass('control-label')
-                   .addClass('block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide');
-        });
-    }
-    
-    // Mevcut form-control classına sahip input elementleri dönüştür
-    function convertFormControls() {
-        $('input.form-control').each(function() {
-            $(this).removeClass('form-control')
-                   .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium');
-        });
-        
-        // Select elementleri için de aynı işlemi yap
-        $('select.form-control').each(function() {
-            $(this).removeClass('form-control')
-                   .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium bg-white');
-        });
-        
-        // Textarea elementleri için de aynı işlemi yap
-        $('textarea.form-control').each(function() {
-            $(this).removeClass('form-control')
-                   .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium resize-vertical');
-        });
-    }
-    
     // Arrow icon'u güncelle
     function updateArrowIcon($link) {
         var $arrowIcon = $link.find('.ri-arrow-right-s-line');
@@ -2074,100 +2228,6 @@ $(document).ready(function() {
             transformBadge($(this));
         });
     }
-    
-    // Sayfa yüklendiğinde mevcut elementleri dönüştür
-    convertControlLabels();
-    convertFormControls();
-    convertBadges();
-    
-    // DOM'da değişiklikleri izlemek için MutationObserver kullan
-    const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            // Yeni eklenen node'ları kontrol et
-            mutation.addedNodes.forEach(function(node) {
-                if (node.nodeType === 1) { // Element node
-                    // Eklenen element label ise ve control-label classına sahipse
-                    if (node.tagName === 'LABEL' && $(node).hasClass('control-label')) {
-                        $(node).removeClass('control-label')
-                               .addClass('block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide');
-                    }
-                    
-                    // Eklenen element input ise ve form-control classına sahipse
-                    if (node.tagName === 'INPUT' && $(node).hasClass('form-control')) {
-                        $(node).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium');
-                    }
-                    
-                    // Eklenen element select ise ve form-control classına sahipse
-                    if (node.tagName === 'SELECT' && $(node).hasClass('form-control')) {
-                        $(node).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium bg-white');
-                    }
-                    
-                    // Eklenen element textarea ise ve form-control classına sahipse
-                    if (node.tagName === 'TEXTAREA' && $(node).hasClass('form-control')) {
-                        $(node).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium resize-vertical');
-                    }
-                    
-                    // Eklenen element içinde control-label classına sahip label'lar varsa
-                    $(node).find('label.control-label').each(function() {
-                        $(this).removeClass('control-label')
-                               .addClass('block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide');
-                    });
-                    
-                    // Eklenen element içinde form-control classına sahip input'lar varsa
-                    $(node).find('input.form-control').each(function() {
-                        $(this).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium');
-                    });
-                    
-                    // Eklenen element içinde form-control classına sahip select'ler varsa
-                    $(node).find('select.form-control').each(function() {
-                        $(this).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium bg-white');
-                    });
-                    
-                    // Eklenen element içinde form-control classına sahip textarea'lar varsa
-                    $(node).find('textarea.form-control').each(function() {
-                        $(this).removeClass('form-control')
-                               .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium resize-vertical');
-                    });
-                    
-                    // Eklenen element span ise ve badge classına sahipse (tickets linkinde ise)
-                    if (node.tagName === 'SPAN' && $(node).hasClass('badge') && $(node).closest('a[href*="tickets"], a[href*="ticket"]').length > 0) {
-                        transformBadge($(node));
-                    }
-                    
-                    // Eklenen element içinde badge classına sahip spanlar varsa (tickets linkinde)
-                    $(node).find('a[href*="tickets"] .badge, a[href*="ticket"] .badge').each(function() {
-                        transformBadge($(this));
-                    });
-                }
-            });
-            
-            // Class değişikliklerini kontrol et
-            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                const target = $(mutation.target);
-                if (target.is('label') && target.hasClass('control-label')) {
-                    target.removeClass('control-label')
-                          .addClass('block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide');
-                }
-                if (target.is('input') && target.hasClass('form-control')) {
-                    target.removeClass('form-control')
-                          .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium');
-                }
-                if (target.is('select') && target.hasClass('form-control')) {
-                    target.removeClass('form-control')
-                          .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium bg-white');
-                }
-                if (target.is('textarea') && target.hasClass('form-control')) {
-                    target.removeClass('form-control')
-                          .addClass('w-full border border-gray-300 rounded-[15px] p-3 focus:ring-blue-500 focus:border-blue-500 font-medium resize-vertical');
-                }
-            }
-        });
-    });
     
     // Dripfeed checkbox'ını toggle switch'e dönüştür
     function convertDripfeedToToggle() {
@@ -2248,40 +2308,9 @@ $(document).ready(function() {
     }
     
     // Sayfa yüklendiğinde mevcut elementleri dönüştür
-    convertControlLabels();
-    convertFormControls();
     convertBadges();
     convertDripfeedToToggle();
     setupDripfeedToggle();
-    
-    // Observer'ı başlat
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class']
-    });
-    
-    // DOM'da yeni dripfeed elementleri eklenirse onları da dönüştür
-    const dripfeedObserver = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            mutation.addedNodes.forEach(function(node) {
-                if (node.nodeType === 1) {
-                    if ($(node).is('#dripfeed') || $(node).find('#dripfeed').length > 0) {
-                        setTimeout(function() {
-                            convertDripfeedToToggle();
-                            setupDripfeedToggle();
-                        }, 100);
-                    }
-                }
-            });
-        });
-    });
-    
-    dripfeedObserver.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 });
 </script>
 
@@ -2423,7 +2452,7 @@ $(document).ready(function() {
     {% set mbActive = '' %}
     {% for menu in site['menu'] %}{% if menu['active'] %}{% set mbActive = menu['link'] %}{% endif %}{% endfor %}
 
-    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-3.css?v=1">
+    <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-3.css?v=2">
 
     <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-[70]" aria-label="Mobile navigation" data-active="{{ mbActive }}">
         <div class="grid grid-cols-5 items-end h-[64px] px-1">
@@ -2554,20 +2583,35 @@ $(document).ready(function() {
 
     <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-4.css?v=1">
     <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/tw.css?v={{ TW_VER }}">
+    <style>
+        html, body, .page-wrapper { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+        #page-progress-bar-unauth {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            z-index: 99999;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(90deg, #134de2 0%, #3b82f6 55%, #60a5fa 100%);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+            transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+        }
+    </style>
 </head>
 <body class="overflow-x-hidden bg-mesh-premium">
-    <!-- Page Loader -->
-    <div id="page-loader-unauth" class="fixed inset-0 z-[9999] flex items-center justify-center transition-all duration-300 bg-white">
-        <div class="loader-container-unauth">
-            <div class="spinner-ring-unauth"></div>
-            <img src="https://storage.perfectcdn.com/ed17j7/pbbaj5xaof1yfx3d.png" alt="E" class="loader-logo-unauth">
-        </div>
-    </div>
+    <!-- Sleek Top Progress Bar (no blocking full-screen flash) -->
+    <div id="page-progress-bar-unauth" aria-hidden="true"></div>
 
     <div class="page-wrapper">
         <!-- Background effects (grid and orbs) removed as requested -->
         <!-- Override External Navbar Styles -->
         <link rel="stylesheet" href="https://stellular-entremet-72cec4.netlify.app/css/layout-5.css?v=1">
+        {% set _idx = page_url('index') == '/' ? '' : page_url('index')|trim('/') %}
+        {% set langPrefix = (_idx and 'http' not in _idx) ? '/' ~ _idx : _idx %}
+        {% set howItWorksUrl = langPrefix ~ '/howitworks' %}
+        {% set contactUrl = langPrefix ~ '/contact' %}
         <header class="header">
             <div class="container">
                 <div class="header-inner">
@@ -2600,14 +2644,14 @@ $(document).ready(function() {
                             </li>
                             <li class="separator"></li>
                             <li>
-                                <a href="https://smmexclusive.com/howitworks">
+                                <a href="{{ howItWorksUrl }}">
                                     <i class="ri-question-line"></i>
                                     <span data-t>How It Works</span>
                                 </a>
                             </li>
                             <li class="separator"></li>
                             <li>
-                                <a href="https://smmexclusive.com/contact">
+                                <a href="{{ contactUrl }}">
                                     <i class="ri-mail-line"></i>
                                     <span data-t>Contact</span>
                                 </a>
@@ -2644,11 +2688,11 @@ $(document).ready(function() {
                             <i class="ri-list-check"></i>
                             <span data-t>Services</span>
                         </a>
-                        <a href="{{ page_url('howitworks') }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
+                        <a href="{{ howItWorksUrl }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
                             <i class="ri-question-line"></i>
                             <span data-t>How It Works</span>
                         </a>
-                        <a href="{{ page_url('contact') }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
+                        <a href="{{ contactUrl }}" class="flex items-center gap-2 text-gray-700 hover:text-blue-600">
                             <i class="ri-mail-line"></i>
                             <span data-t>Contact</span>
                         </a>
@@ -2714,7 +2758,7 @@ $(document).ready(function() {
                         <ul>
                             <li><a href="{{ page_url('signup') }}" data-t>Sign up</a></li>
                             <li><a href="{{ page_url('terms') }}" data-t>Terms</a></li>
-                            <li><a href="{{ page_url('howitworks') }}" data-t>How it Works</a></li>
+                            <li><a href="{{ howItWorksUrl }}" data-t>How it Works</a></li>
                             <li><a href="{{ page_url('blog') }}" data-t>Blogs</a></li>
                             <li><a href="https://smmexclusive.net" target="_blank" rel="noopener" data-t>SMMExclusive.net</a></li>
                         </ul>
@@ -2774,20 +2818,45 @@ $(document).ready(function() {
     
 <script>
     (function() {
-        var hideLoader = function() {
-            const loader = document.getElementById('page-loader-unauth');
-            if (loader) {
-                setTimeout(() => {
-                    loader.style.opacity = '0';
-                    setTimeout(() => {
-                        loader.style.display = 'none';
-                    }, 300);
-                }, 250);
-            }
-        };
-        window.addEventListener('load', hideLoader);
-        // Fallback in case load takes too long
-        setTimeout(hideLoader, 2000);
+        var bar = document.getElementById('page-progress-bar-unauth');
+        var trickle = null;
+        var val = 0;
+        function start() {
+            if (!bar) return;
+            clearInterval(trickle);
+            val = 20;
+            bar.style.transition = 'none';
+            bar.style.width = '0%';
+            bar.style.opacity = '1';
+            bar.offsetWidth;
+            bar.style.transition = 'width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+            bar.style.width = val + '%';
+            trickle = setInterval(function() {
+                if (val < 85) { val += (88 - val) * 0.18; bar.style.width = val.toFixed(1) + '%'; }
+            }, 180);
+        }
+        function done() {
+            clearInterval(trickle);
+            if (!bar || bar.style.opacity !== '1') return;
+            bar.style.width = '100%';
+            setTimeout(function() {
+                bar.style.opacity = '0';
+                setTimeout(function() { bar.style.width = '0%'; }, 240);
+            }, 120);
+        }
+        document.addEventListener('click', function(e) {
+            if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.getAttribute('target') === '_blank') return;
+            try {
+                var u = new URL(href, window.location.origin);
+                if (u.origin === window.location.origin && u.href !== window.location.href) start();
+            } catch (err) {}
+        });
+        window.addEventListener('load', done);
+        window.addEventListener('pageshow', done);
     })();
 
     // Mobile Language Dropdown Logic
